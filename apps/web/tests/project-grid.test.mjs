@@ -2,19 +2,38 @@ import { expect, test } from "bun:test";
 import {
   closestCell,
   gridCells,
-  isPrimaryCell,
+  primaryCells,
   projectIndex,
   stagger,
 } from "../src/lib/project-grid";
 
-const projects = [0, 1, 2, 3, 4, 5];
+const projects = [0, 1, 2, 3, 4, 5, 6];
 
-test("the six pinned projects appear once around every center", () => {
+test("the seven pinned projects occupy the center and its six neighbors", () => {
   for (const center of gridCells({ column: 0, row: 0 }, 5, 5)) {
-    const visible = gridCells(center, 3, 3)
-      .filter((cell) => isPrimaryCell(cell, center))
-      .map((cell) => projectIndex(cell, projects.length));
-    expect(visible.sort()).toEqual(projects);
+    const cells = gridCells(center, 3, 3);
+    const primary = primaryCells(cells, center, projects.length);
+    const centerY = center.row + stagger(center.column);
+    const neighbors = cells.filter(
+      ({ column, row }) =>
+        Math.abs(column - center.column) <= 1 &&
+        Math.abs(row + stagger(column) - centerY) <= 1,
+    );
+    expect(primary).toEqual(new Set(neighbors));
+    const indices = neighbors.map((cell) => projectIndex(cell, projects.length));
+    expect(indices.sort()).toEqual(projects);
+  }
+});
+
+test("screen readers get one copy per project as the collection changes", () => {
+  const center = { column: -1, row: 2 };
+  const cells = gridCells(center, 3, 3);
+  for (const count of [5, 6, 7, 8, 9]) {
+    const primary = primaryCells(cells, center, count);
+    expect(primary.size).toBe(count);
+    const indices = Array.from(primary, (cell) => projectIndex(cell, count));
+    expect(new Set(indices).size).toBe(count);
+    expect([...primary]).toContainEqual(center);
   }
 });
 
@@ -30,8 +49,9 @@ test("vertical scrolling reaches every project in a single column", () => {
 test("distant positive and negative cells preserve the same stagger and project", () => {
   for (const cell of gridCells({ column: 0, row: 0 }, 5, 5)) {
     for (const direction of [-1, 1]) {
-      const column = cell.column + direction * 1_000_000;
-      const row = cell.row - direction * 500_000;
+      const offset = direction * projects.length * 100_000;
+      const column = cell.column + 2 * offset;
+      const row = cell.row - offset;
       expect(stagger(column)).toBe(stagger(cell.column));
       expect(closestCell(column, row + stagger(column))).toEqual({
         column,

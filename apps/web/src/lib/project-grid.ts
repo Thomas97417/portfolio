@@ -8,8 +8,8 @@ export function stagger(column: number) {
 }
 
 export function projectIndex({ column, row }: Cell, count: number) {
-  // Two consecutive rows in each of three adjacent columns cover all six projects.
-  const index = 2 * column + row;
+  // Alternate steps of three and two so a tile and its six neighbors are distinct.
+  const index = Math.ceil(2.5 * column) + row;
   return ((index % count) + count) % count;
 }
 
@@ -18,13 +18,21 @@ export function closestCell(x: number, y: number): Cell {
   return { column, row: Math.round(y - stagger(column)) };
 }
 
-// Expose one copy of each project to screen readers, following the stagger.
-export function isPrimaryCell(cell: Cell, center: Cell) {
-  const topRow = stagger(center.column) ? center.row : center.row - 1;
-  return (
-    Math.abs(cell.column - center.column) <= 1 &&
-    (cell.row === topRow || cell.row === topRow + 1)
-  );
+// Only expose the nearest copy of each project to screen readers.
+export function primaryCells(cells: Cell[], center: Cell, count: number) {
+  const nearest = new Map<number, Cell>();
+  const y = center.row + stagger(center.column);
+  const distance = ({ column, row }: Cell) =>
+    Math.hypot(column - center.column, row + stagger(column) - y);
+
+  for (const cell of cells) {
+    const index = projectIndex(cell, count);
+    const previous = nearest.get(index);
+    if (!previous || distance(cell) < distance(previous)) {
+      nearest.set(index, cell);
+    }
+  }
+  return new Set(nearest.values());
 }
 
 // Include an extra row and column outside each edge for the next frame.

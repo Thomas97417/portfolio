@@ -81,12 +81,14 @@ test("the portfolio never reads a session, even with an existing cookie", async 
   for (const path of ["/", "/en"]) {
     const home = await load(path, "better-auth.session_token=active");
     assert.equal(home.status, 200);
+    assert.match(home.body, /src="\/portfolio\/thomas\.jpg"/);
     for (const slug of [
       "toma-stack",
       "clik",
       "easy-comics",
       "private-cloud",
       "metadata-reader",
+      "kscan",
       "the-page",
     ]) {
       assert.ok(home.body.includes(`/portfolio/${slug}.webp`));
@@ -104,9 +106,11 @@ test("public URLs control the document language even with conflicting preference
   assert.equal(english.status, 200);
   assert.match(english.body, /<html lang="en"/);
   assert.match(english.body, /Drag to explore/);
+  assert.match(english.body, /View Thomas’s profile/);
   assert.equal(french.status, 200);
   assert.match(french.body, /<html lang="fr"/);
   assert.match(french.body, /Glisser pour explorer/);
+  assert.match(french.body, /Voir le profil de Thomas/);
   assert.match(french.body, /rel="canonical" href="https?:\/\/[^/"]+\/"/);
   assert.match(french.body, /hreflang="en" href="https?:\/\/[^/"]+\/en"/i);
   assert.match(english.body, /hreflang="fr" href="https?:\/\/[^/"]+\/"/i);

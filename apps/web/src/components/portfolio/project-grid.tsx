@@ -11,14 +11,14 @@ import {
 import { createGridMotion, type GridMotion } from "@/lib/grid-motion";
 import {
   gridCells,
-  isPrimaryCell,
+  primaryCells,
   projectIndex,
   stagger,
 } from "@/lib/project-grid";
 import { m } from "@/paraglide/messages.js";
 import { minZoom } from "./controls";
 import { bindGridInput } from "./grid-input";
-import { projects, type OpenProject } from "./projects";
+import { projects, type OpenItem } from "./projects";
 import "./project-grid.css";
 
 export interface GridControls {
@@ -30,7 +30,7 @@ interface GridProps {
   visible: boolean;
   paused: boolean;
   zoom: number;
-  onOpen: OpenProject;
+  onOpen: OpenItem;
 }
 
 export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
@@ -39,6 +39,8 @@ export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
   const motion = useRef<GridMotion | null>(null);
   const [center, setCenter] = useState({ column: 0, row: 0 });
   const [range, setRange] = useState({ columns: 2, rows: 2 });
+  const cells = gridCells(center, range.columns, range.rows);
+  const primary = primaryCells(cells, center, projects.length);
 
   useImperativeHandle(
     ref,
@@ -110,7 +112,7 @@ export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
             } as CSSProperties
           }
         >
-          {gridCells(center, range.columns, range.rows).map((cell) => {
+          {cells.map((cell) => {
             const { column, row } = cell;
             const project = projects[projectIndex(cell, projects.length)];
             const current = column === center.column && row === center.row;
@@ -119,7 +121,7 @@ export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
                 key={`${column}:${row}`}
                 type="button"
                 aria-haspopup="dialog"
-                aria-hidden={!isPrimaryCell(cell, center)}
+                aria-hidden={!primary.has(cell)}
                 tabIndex={current ? 0 : -1}
                 className="project-tile absolute flex flex-col text-left outline-offset-6"
                 style={{

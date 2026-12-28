@@ -1,25 +1,26 @@
 import { ArrowUpRight } from "lucide-react";
 import { m } from "@/paraglide/messages.js";
-import { projects, type OpenProject } from "./projects";
+import { projects, type OpenItem } from "./projects";
 
-export function ProjectList({ onOpen }: { onOpen: OpenProject }) {
+export function ProjectList({ onOpen }: { onOpen: OpenItem }) {
   return (
     <section
       aria-label={m.projects()}
       className="portfolio-list absolute inset-x-0 overflow-y-auto overscroll-contain"
     >
-      <div className="mx-auto flex min-h-full w-[min(90%,54rem)] flex-col justify-center py-6">
+      <div className="mx-auto flex min-h-full w-[min(90%,54rem)] flex-col justify-center py-3 sm:py-4">
         {projects.map((project, index) => (
           <button
             key={project.slug}
-            className="group flex w-full cursor-pointer items-center gap-4 border-b border-foreground/15 py-[clamp(0.75rem,2.1dvh,1.5rem)] text-left first:border-t sm:gap-7"
+            aria-haspopup="dialog"
+            className="group flex w-full cursor-pointer items-center gap-4 border-b border-foreground/15 py-[clamp(0.625rem,1.5dvh,1.5rem)] text-left first:border-t sm:gap-7"
             onClick={(event) => onOpen(project, event.currentTarget)}
           >
             <span className="hidden font-mono text-xs text-muted-foreground sm:inline">
               {String(index + 1).padStart(2, "0")}
             </span>
             <img
-              className="aspect-4/3 w-[clamp(4.5rem,11dvh,8rem)] rounded-xl transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
+              className="aspect-4/3 w-[clamp(4rem,9.5dvh,8rem)] rounded-xl transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
               src={`/portfolio/${project.slug}.webp`}
               alt=""
             />

@@ -1,26 +1,44 @@
+import { appConfig } from "@/lib/app";
 import { m } from "@/paraglide/messages.js";
 
 export const githubProfile = "https://github.com/Thomas97417";
 
-export interface Project {
-  slug: string;
+interface Details {
   title: string;
   category: () => string;
   description: () => string;
   stack: string[];
+  github?: string;
   website?: string;
+}
+
+type Project = Details & { slug: string };
+type Profile = Details & { avatar: string };
+export type PortfolioItem = Project | Profile;
+
+export const profile: Profile = {
+  title: appConfig.name,
+  avatar: "/portfolio/thomas.jpg",
+  category: m.home_tagline,
+  description: m.portfolio_profile_description,
+  stack: ["TypeScript", "React", "TanStack Start", "Convex"],
+  github: githubProfile,
+};
+
+function githubProject(slug: string) {
+  return { slug, github: `${githubProfile}/${slug}` };
 }
 
 export const projects: Project[] = [
   {
-    slug: "toma-stack",
+    ...githubProject("toma-stack"),
     title: "Toma Stack",
     category: m.portfolio_toma_category,
     description: m.portfolio_toma_description,
     stack: ["TypeScript", "TanStack Start", "Convex", "Better Auth"],
   },
   {
-    slug: "clik",
+    ...githubProject("clik"),
     title: "Clik",
     category: m.portfolio_clik_category,
     description: m.portfolio_clik_description,
@@ -28,14 +46,14 @@ export const projects: Project[] = [
     website: "https://clik.build/",
   },
   {
-    slug: "easy-comics",
+    ...githubProject("easy-comics"),
     title: "Easy Comics",
     category: m.portfolio_comics_category,
     description: m.portfolio_comics_description,
     stack: ["TypeScript", "React", "Convex", "Cloudflare R2"],
   },
   {
-    slug: "private-cloud",
+    ...githubProject("private-cloud"),
     title: "Private Cloud",
     category: m.portfolio_cloud_category,
     description: m.portfolio_cloud_description,
@@ -43,7 +61,7 @@ export const projects: Project[] = [
     website: "https://fugace.link/",
   },
   {
-    slug: "metadata-reader",
+    ...githubProject("metadata-reader"),
     title: "Metadata Reader",
     category: m.portfolio_metadata_category,
     description: m.portfolio_metadata_description,
@@ -51,7 +69,15 @@ export const projects: Project[] = [
     website: "https://www.metadata-reader.com/",
   },
   {
-    slug: "the-page",
+    slug: "kscan",
+    title: "KSCAN",
+    category: m.portfolio_kscan_category,
+    description: m.portfolio_kscan_description,
+    stack: ["Next.js", "React", "Tailwind CSS"],
+    website: "https://kscan.io/",
+  },
+  {
+    ...githubProject("the-page"),
     title: "The Page",
     category: m.portfolio_page_category,
     description: m.portfolio_page_description,
@@ -59,7 +85,7 @@ export const projects: Project[] = [
   },
 ];
 
-export type OpenProject = (
-  project: Project,
+export type OpenItem = (
+  item: PortfolioItem,
   trigger: HTMLButtonElement,
 ) => void;

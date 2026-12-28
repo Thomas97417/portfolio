@@ -2,6 +2,8 @@
 
 Les couvertures ont été créées avec l’outil intégré ImageGen, puis exportées en WebP à 1 120 × 840 pixels avec Sharp (qualité 87). La grille et les fiches réutilisent les mêmes fichiers. Le symbole orange est un [SVG](../apps/web/public/portfolio/mark.svg).
 
+L’[avatar de Thomas](../apps/web/public/portfolio/thomas.jpg) est une copie locale de sa [photo de profil GitHub](https://github.com/Thomas97417). L’en-tête et la fiche de profil utilisent le même fichier.
+
 Les consignes d’origine sont reproduites ci-dessous en anglais. Chaque image a été générée séparément sur fond opaque.
 
 ## [toma-stack](../apps/web/public/portfolio/toma-stack.webp)
@@ -116,6 +118,31 @@ size. Entire print and magnifier in frame as a centered group, filling about
 above, soft shadows below, softbox light from upper left, polished bevels,
 subtle glass caustics, photoreal Octane render. Generous lilac margin on all
 sides. No words, letters, numbers, logos, UI, people, hands or extra objects.
+```
+
+## [kscan](../apps/web/public/portfolio/kscan.webp)
+
+Le [logo de KSCAN](https://kscan.io/Logo_kscan.png) a servi de référence pour la forme et les couleurs.
+
+```text
+Use case: style-transfer. Create a full-bleed landscape 4:3 portfolio cover
+for KSCAN, a recruitment platform. Use the supplied flat logo as the exact
+silhouette reference for a freestanding studio sculpture. Reproduce its three
+separate components in their original positions and proportions. A continuous
+chunky turquoise bent stroke with a vertical base and a long, rounded, rising
+diagonal, a separate short rounded stroke at bottom right, and one vivid
+tangerine orange sphere suspended above the bend at upper left. Keep the gaps
+open. Translate both cyan pieces into thick, beautifully translucent aqua cast
+glass with satin faces, polished rounded edges and intense teal refractions.
+Give the orange sphere a gently textured glossy ceramic finish. Straight-on
+view turned just enough to see the sculptural depth. Float the whole mark a
+little above a smooth pale mint studio floor on a matching seamless mint
+background. Soft shadows and bright cyan caustics on the floor, sunlight
+from upper left, restrained specular highlights. Premium tactile product
+photography, photorealistic ray tracing. The emblem is centered, takes up
+about 74% of the image height and has ample space all around. Keep the
+background opaque to every edge. No additional text, objects, frames,
+watermarks, platforms, supporting rods or interface.
 ```
 
 ## [the-page](../apps/web/public/portfolio/the-page.webp)

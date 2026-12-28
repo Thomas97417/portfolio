@@ -46,12 +46,13 @@ async function shareImage(
   );
   const tiles = await Promise.all(
     [
-      { slug: "clik", left: 438, top: 82 },
-      { slug: "private-cloud", left: 438, top: 280 },
-      { slug: "toma-stack", left: 690, top: 181 },
-      { slug: "metadata-reader", left: 690, top: 379 },
-      { slug: "easy-comics", left: 942, top: 82 },
-      { slug: "the-page", left: 942, top: 280 },
+      { slug: "clik", left: 438, top: 132 },
+      { slug: "private-cloud", left: 438, top: 330 },
+      { slug: "kscan", left: 690, top: 33 },
+      { slug: "toma-stack", left: 690, top: 231 },
+      { slug: "metadata-reader", left: 690, top: 429 },
+      { slug: "easy-comics", left: 942, top: 132 },
+      { slug: "the-page", left: 942, top: 330 },
     ].map(async ({ slug, left, top }) => ({
       left,
       top,

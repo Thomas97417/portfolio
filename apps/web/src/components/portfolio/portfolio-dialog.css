@@ -2,7 +2,7 @@
   transition: opacity 350ms;
 }
 
-.project-dialog {
+.portfolio-dialog {
   transform-origin: top left;
   clip-path: inset(0 round 2rem);
   transition:
@@ -11,7 +11,7 @@
     opacity 220ms;
 }
 
-.project-dialog[data-from-grid="true"]:is(
+.portfolio-dialog[data-from-grid="true"]:is(
     [data-starting-style],
     [data-ending-style]
   ) {
@@ -27,11 +27,11 @@
   );
 }
 
-.project-dialog[data-from-grid="false"] {
+.portfolio-dialog[data-from-grid="false"] {
   transform-origin: center;
 }
 
-.project-dialog[data-from-grid="false"]:is(
+.portfolio-dialog[data-from-grid="false"]:is(
     [data-starting-style],
     [data-ending-style]
   ) {
@@ -39,48 +39,48 @@
   transform: translateY(12px) scale(0.94);
 }
 
-.project-dialog .project-info,
-.project-dialog button {
+.portfolio-dialog .item-details,
+.portfolio-dialog button {
   transition:
     opacity 260ms 100ms,
     translate 380ms var(--ease-out) 80ms;
 }
 
-.project-dialog:is([data-starting-style], [data-ending-style])
-  :is(.project-info, button),
+.portfolio-dialog:is([data-starting-style], [data-ending-style])
+  :is(.item-details, button),
 .portfolio-backdrop:is([data-starting-style], [data-ending-style]) {
   opacity: 0;
   transition-delay: 0s;
 }
 
-.project-dialog:is([data-starting-style], [data-ending-style]) .project-info {
+.portfolio-dialog:is([data-starting-style], [data-ending-style]) .item-details {
   translate: 0 1rem;
 }
 
-.project-dialog[data-ending-style] {
+.portfolio-dialog[data-ending-style] {
   transition-duration: 340ms;
 }
 
 /* Apply the measured origin immediately, before the opening transition. */
-.project-dialog[data-starting-style] {
+.portfolio-dialog[data-starting-style] {
   transition: none;
 }
 
 @media (min-width: 48rem) {
-  .project-dialog {
+  .portfolio-dialog[data-has-cover="true"] {
     width: min(56rem, 100% - 2rem);
   }
 
-  .project-scroll {
+  .portfolio-dialog[data-has-cover="true"] .portfolio-scroll {
     display: grid;
     grid-template-columns: 52% 1fr;
   }
 
-  .project-scroll img {
+  .portfolio-scroll > img {
     height: 100%;
   }
 
-  .project-info {
+  .item-details {
     align-self: center;
     padding: 1.5rem;
   }

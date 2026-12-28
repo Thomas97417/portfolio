@@ -10,26 +10,35 @@ import {
 
 import { GitHubIcon } from "@/components/github-icon";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { appConfig } from "@/lib/app";
 import { getLocale, localizeHref } from "@/paraglide/runtime.js";
 import { m } from "@/paraglide/messages.js";
-import { githubProfile } from "./projects";
+import { ProfileAvatar } from "./profile-avatar";
+import { githubProfile, profile, type OpenItem } from "./projects";
 
-export function PortfolioHeader() {
+export function PortfolioHeader({ onOpen }: { onOpen: OpenItem }) {
   const language = getLocale() === "fr" ? "en" : "fr";
 
   return (
     <header className="portfolio-edge top-0">
-      <h1 className="flex items-center gap-2.5 sm:gap-3">
-        <img className="size-9 sm:size-11" src={appConfig.logo} alt="" />
-        <span className="flex flex-col gap-1">
-          <span className="text-xl leading-none font-bold tracking-[-0.055em] sm:text-[1.4rem]">
-            {appConfig.name}
+      <h1>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={m.portfolio_profile_open({ name: profile.title })}
+          className="group flex cursor-pointer items-center gap-2.5 rounded-xl text-left sm:gap-3"
+          onClick={(event) => onOpen(profile, event.currentTarget)}
+        >
+          <ProfileAvatar className="size-10 transition-transform group-hover:scale-105 sm:size-12" />
+          <span className="flex flex-col gap-1">
+            <span className="flex items-center gap-1 text-xl leading-none font-bold tracking-[-0.055em] sm:text-[1.4rem]">
+              {profile.title}
+              <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+            <span className="text-xs leading-none font-medium tracking-[-0.015em] text-muted-foreground sm:text-sm">
+              {profile.category()}
+            </span>
           </span>
-          <span className="text-xs leading-none font-medium tracking-[-0.015em] text-muted-foreground sm:text-sm">
-            {m.home_tagline()}
-          </span>
-        </span>
+        </button>
       </h1>
       <nav
         className="flex items-center gap-2 sm:gap-5"
@@ -45,14 +54,15 @@ export function PortfolioHeader() {
         </a>
         <a
           className={buttonVariants({
-            className: "h-10 gap-2 px-4 sm:h-11 sm:px-5",
+            className:
+              "h-10 gap-2 px-4 max-[24rem]:size-11 max-[24rem]:px-0 sm:h-11 sm:px-5",
           })}
           href={githubProfile}
           target="_blank"
           rel="noopener noreferrer"
         >
           <GitHubIcon className="size-[1.125rem]" />
-          <span className="max-[370px]:sr-only">GitHub</span>
+          <span className="max-[24rem]:sr-only">GitHub</span>
           <ArrowUpRight className="size-4 max-sm:hidden" />
         </a>
       </nav>
