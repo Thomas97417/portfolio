@@ -8,8 +8,8 @@ export function stagger(column: number) {
 }
 
 export function projectIndex({ column, row }: Cell, count: number) {
-  // Diagonal bands keep the five nearest covers distinct, including left of zero.
-  const index = 3 * column + 2 * (row + stagger(column));
+  // Two consecutive rows in each of three adjacent columns cover all six projects.
+  const index = 2 * column + row;
   return ((index % count) + count) % count;
 }
 
@@ -18,11 +18,13 @@ export function closestCell(x: number, y: number): Cell {
   return { column, row: Math.round(y - stagger(column)) };
 }
 
-// Only the center and its four neighbors are needed for screen readers.
+// Expose one copy of each project to screen readers, following the stagger.
 export function isPrimaryCell(cell: Cell, center: Cell) {
-  const dy =
-    cell.row - center.row + stagger(cell.column) - stagger(center.column);
-  return Math.abs(cell.column - center.column) <= 1 && Math.abs(dy) < 1;
+  const topRow = stagger(center.column) ? center.row : center.row - 1;
+  return (
+    Math.abs(cell.column - center.column) <= 1 &&
+    (cell.row === topRow || cell.row === topRow + 1)
+  );
 }
 
 // Include an extra row and column outside each edge for the next frame.

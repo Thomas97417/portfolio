@@ -1,7 +1,7 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "home_tagline": "Full-stack developer",
-  "home_description": "Explore five projects by Thomas, a full-stack developer, from a 3D brick builder to a comics studio. Find the code for each project on GitHub.",
+  "home_description": "Explore six projects by Thomas, a full-stack developer, from a 3D brick builder to a comics studio. Find the code for each project on GitHub.",
   "portfolio_grid": "Grid",
   "portfolio_list": "List",
   "portfolio_view": "Project view",
@@ -20,6 +20,8 @@
   "portfolio_comics_description": "Trame is a studio for making and reading comics, manga and webtoons. Lay out a page panel by panel, add speech bubbles and publish the finished story for readers to enjoy.",
   "portfolio_cloud_category": "File transfer",
   "portfolio_cloud_description": "Fugace moves files between devices using a link, a code or a QR code. Recipients have two hours to download them without an account. Expired files are deleted automatically.",
+  "portfolio_metadata_category": "Image metadata",
+  "portfolio_metadata_description": "Metadata Reader shows the prompt, model and settings saved in an AI-generated image. You can also remove metadata from several images at once. Everything runs in your browser.",
   "portfolio_page_category": "Participatory experiment",
   "portfolio_page_description": "One page, fifty spots, one word per spot. Anyone can buy a spot on a global or national page and attach a link. Each purchase replaces the previous word and raises the price by one euro.",
   "language": "Language",

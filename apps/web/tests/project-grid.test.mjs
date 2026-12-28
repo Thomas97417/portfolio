@@ -7,12 +7,23 @@ import {
   stagger,
 } from "../src/lib/project-grid";
 
-test("the five pinned projects appear once around every center", () => {
+const projects = [0, 1, 2, 3, 4, 5];
+
+test("the six pinned projects appear once around every center", () => {
   for (const center of gridCells({ column: 0, row: 0 }, 5, 5)) {
     const visible = gridCells(center, 3, 3)
       .filter((cell) => isPrimaryCell(cell, center))
-      .map((cell) => projectIndex(cell, 5));
-    expect(visible.sort()).toEqual([0, 1, 2, 3, 4]);
+      .map((cell) => projectIndex(cell, projects.length));
+    expect(visible.sort()).toEqual(projects);
+  }
+});
+
+test("vertical scrolling reaches every project in a single column", () => {
+  for (const column of [-1, 0, 1]) {
+    const indices = projects.map((row) =>
+      projectIndex({ column, row }, projects.length),
+    );
+    expect(indices.sort()).toEqual(projects);
   }
 });
 
@@ -26,7 +37,9 @@ test("distant positive and negative cells preserve the same stagger and project"
         column,
         row,
       });
-      expect(projectIndex({ column, row }, 5)).toBe(projectIndex(cell, 5));
+      expect(projectIndex({ column, row }, projects.length)).toBe(
+        projectIndex(cell, projects.length),
+      );
     }
   }
 });

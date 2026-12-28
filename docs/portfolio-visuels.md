@@ -1,6 +1,6 @@
 # Illustrations du portfolio
 
-Les cinq couvertures ont été créées avec l’outil intégré ImageGen, puis exportées en WebP à 1 120 × 840 pixels avec Sharp (qualité 87). La grille et les fiches réutilisent les mêmes fichiers. Le symbole orange est un [SVG](../apps/web/public/portfolio/mark.svg).
+Les couvertures ont été créées avec l’outil intégré ImageGen, puis exportées en WebP à 1 120 × 840 pixels avec Sharp (qualité 87). La grille et les fiches réutilisent les mêmes fichiers. Le symbole orange est un [SVG](../apps/web/public/portfolio/mark.svg).
 
 Les consignes d’origine sont reproduites ci-dessous en anglais. Chaque image a été générée séparément sur fond opaque.
 
@@ -94,6 +94,28 @@ around all sides. Diffuse subtle shadow below. Soft directional lighting from up
 left. Bright, playful, expensive photoreal Octane render, minimalist and impeccably
 art directed. Blue background to all edges. No other objects, no sheet of paper, no
 symbols, no logos or interface, no lettering or text, no frame.
+```
+
+## [metadata-reader](../apps/web/public/portfolio/metadata-reader.webp)
+
+```text
+Use case: stylized-concept. A single tactile 3D editorial illustration for an
+image metadata reader. Full bleed landscape 4:3 product still life on a smooth
+pastel lilac seamless studio background. A single slightly counterclockwise
+tilted instant photo print with a tactile ivory paper border floats just above
+the surface. The print shows a striking dreamy landscape of deep violet
+mountain ridges receding into coral pink mist, a bright apricot setting sun
+and a peach sky. In front of it, a large magnifying glass with a chunky glossy
+translucent deep violet acrylic rim and a short matching handle pointing
+diagonally down to the right hovers over the photo. The crystal clear circular
+lens reveals a magnified mosaic of distinct square pixels in the same sunset
+colors where the mountain meets the sky. The rest of the photo is sharp and
+smooth. A beautifully simple, compact silhouette, recognizable at thumbnail
+size. Entire print and magnifier in frame as a centered group, filling about
+70% of the width and 78% of the height. Almost straight-on view from slightly
+above, soft shadows below, softbox light from upper left, polished bevels,
+subtle glass caustics, photoreal Octane render. Generous lilac margin on all
+sides. No words, letters, numbers, logos, UI, people, hands or extra objects.
 ```
 
 ## [the-page](../apps/web/public/portfolio/the-page.webp)

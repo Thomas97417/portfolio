@@ -7,7 +7,7 @@ bun install --frozen-lockfile
 bun run dev:web
 ```
 
-Le site s’ouvre [en français](http://localhost:3001/) et [en anglais](http://localhost:3001/en). La grille se déplace à la souris, au doigt, au pavé tactile et avec les flèches du clavier. La vue liste donne accès aux cinq projets sans répétition.
+Le site s’ouvre [en français](http://localhost:3001/) et [en anglais](http://localhost:3001/en). La grille se déplace à la souris, au doigt, au pavé tactile et avec les flèches du clavier. La vue liste présente chaque projet une seule fois.
 
 La sélection des projets épinglés est conservée dans [projects.ts](apps/web/src/components/portfolio/projects.ts). Les textes sont dans [les catalogues de traduction](apps/web/messages) et les [illustrations](apps/web/public/portfolio) sont servies localement. Les [instructions de génération](docs/portfolio-visuels.md) permettent de les recréer.
 

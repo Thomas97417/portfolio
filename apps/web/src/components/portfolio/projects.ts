@@ -43,6 +43,14 @@ export const projects: Project[] = [
     website: "https://fugace.link/",
   },
   {
+    slug: "metadata-reader",
+    title: "Metadata Reader",
+    category: m.portfolio_metadata_category,
+    description: m.portfolio_metadata_description,
+    stack: ["TypeScript", "Next.js", "React", "exifr"],
+    website: "https://www.metadata-reader.com/",
+  },
+  {
     slug: "the-page",
     title: "The Page",
     category: m.portfolio_page_category,

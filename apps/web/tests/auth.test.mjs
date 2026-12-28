@@ -81,7 +81,14 @@ test("the portfolio never reads a session, even with an existing cookie", async 
   for (const path of ["/", "/en"]) {
     const home = await load(path, "better-auth.session_token=active");
     assert.equal(home.status, 200);
-    for (const slug of ["toma-stack", "clik", "easy-comics", "private-cloud", "the-page"]) {
+    for (const slug of [
+      "toma-stack",
+      "clik",
+      "easy-comics",
+      "private-cloud",
+      "metadata-reader",
+      "the-page",
+    ]) {
       assert.ok(home.body.includes(`/portfolio/${slug}.webp`));
     }
     assert.doesNotMatch(home.body, /href="\/sign-in/);
