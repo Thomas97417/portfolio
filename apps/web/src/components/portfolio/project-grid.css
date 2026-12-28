@@ -1,0 +1,132 @@
+.project-grid {
+  --tile: clamp(14.5rem, min(25vw, 40dvh), 34rem);
+  --gap: calc(var(--tile) * 0.2);
+  --clear: calc(var(--edge) * 0.37);
+  --fade: calc(var(--edge) * 1.45);
+  background: radial-gradient(circle, var(--dot) 0.8px, transparent 1px)
+    center / 22px 22px;
+  mask-image: linear-gradient(
+    transparent var(--clear),
+    #0001 calc(var(--edge) * 0.68),
+    #000d calc(var(--edge) * 1.15),
+    black var(--fade),
+    black calc(100% - var(--fade)),
+    #000d calc(100% - var(--edge) * 1.15),
+    #0001 calc(100% - var(--edge) * 0.68),
+    transparent calc(100% - var(--clear))
+  );
+  clip-path: inset(var(--clear) 0);
+  touch-action: pinch-zoom;
+  -webkit-touch-callout: none;
+  transition:
+    opacity 300ms,
+    visibility 300ms;
+}
+
+.project-grid[data-visible="false"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.grid-zoom {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  transition: scale 400ms var(--ease-out);
+  animation: grid-in 600ms var(--ease-out);
+}
+
+.grid-plane {
+  position: absolute;
+  width: calc(var(--tile) + var(--gap));
+  height: calc(var(--tile) * 0.75 + var(--gap) + 2.25rem);
+  will-change: transform;
+}
+
+.project-tile {
+  width: var(--tile);
+  translate: -50% -50%;
+  font-size: clamp(1rem, 1.22vw, 1.25rem);
+  line-height: 1.5rem;
+  border-radius: 1.1rem;
+  cursor: pointer;
+  transition:
+    scale 380ms var(--ease-out),
+    transform 320ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.project-art {
+  border-radius: clamp(0.95rem, 1.45vw, 1.5rem);
+  box-shadow:
+    0 1px 2px #1e1e1e0a,
+    0 5px 12px -6px #1e1e1e14;
+  transition: box-shadow 380ms;
+}
+
+.project-tile svg {
+  transition:
+    translate 300ms var(--ease-out),
+    color 300ms;
+}
+
+@media (hover: hover) {
+  .project-grid:not([data-dragging])
+    .grid-plane:not([data-moving])
+    .project-tile:is(:hover, :focus-visible) {
+    scale: 1.04;
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover {
+        transform: translate(var(--pull, 0, 0));
+      }
+    }
+
+    .project-art {
+      box-shadow: 0 12px 26px -10px #1e1e1e38;
+    }
+    svg {
+      translate: 2px -2px;
+      color: var(--foreground);
+    }
+  }
+}
+
+.project-grid[data-dragging],
+.project-grid[data-dragging] .project-tile {
+  cursor: grabbing;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .project-grid {
+    --tile: clamp(14rem, 45vw, 23rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .project-grid {
+    --clear: calc(var(--edge) * 0.64);
+    --tile: clamp(12.75rem, min(62vw, 27dvh), 18rem);
+    --gap: clamp(1.5rem, 3.5dvh, 2rem);
+  }
+}
+
+@media (max-height: 31rem) and (orientation: landscape) {
+  .project-grid {
+    --clear: calc(var(--edge) * 0.78);
+    --tile: clamp(10rem, 48dvh, 14rem);
+    --gap: 2.25rem;
+  }
+}
+
+@keyframes grid-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+.project-tile[data-expanded] {
+  opacity: 0;
+}

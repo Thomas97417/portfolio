@@ -1,0 +1,82 @@
+.portfolio {
+  --background: #f9f9f7;
+  --foreground: #191918;
+  --card: white;
+  --card-foreground: var(--foreground);
+  --muted: #f3f3f1;
+  --muted-foreground: #70706c;
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --accent: #efefed;
+  --accent-foreground: var(--foreground);
+  --input: #e2e2df;
+  --ring: #fe6429;
+  --dot: #23232221;
+  --edge: clamp(4.5rem, 11dvh, 8rem);
+  --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.dark .portfolio {
+  --background: #161615;
+  --foreground: #fafaf8;
+  --card: #232322;
+  --muted: #30302f;
+  --muted-foreground: #b4b4af;
+  --accent: #383836;
+  --input: #424241;
+  --dot: #ffffff24;
+}
+
+.portfolio-edge {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--edge);
+  padding-inline: clamp(1.25rem, 3.2vw, 4rem);
+  pointer-events: none;
+}
+
+.portfolio-edge > * {
+  pointer-events: auto;
+}
+
+.portfolio-panel {
+  align-items: center;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  box-shadow:
+    0 2px 5px #00000005,
+    0 6px 18px #00000006;
+}
+
+.portfolio-panel[role="group"] {
+  display: flex;
+}
+
+.portfolio-list {
+  inset-block: var(--edge);
+  animation: list-in 360ms var(--ease-out);
+}
+
+@media (max-width: 40rem) {
+  .portfolio {
+    --edge: 5rem;
+  }
+}
+
+@media (max-height: 31rem) and (orientation: landscape) {
+  .portfolio {
+    --edge: 4.25rem;
+  }
+}
+
+@keyframes list-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}

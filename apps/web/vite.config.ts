@@ -15,6 +15,21 @@ export default defineConfig({
     viteReact(),
   ],
   resolve: { tsconfigPaths: true },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Keep React cacheable across changes to the portfolio content.
+        codeSplitting: {
+          groups: [
+            {
+              name: "react",
+              test: /node_modules\/(react|react-dom|scheduler)\//,
+            },
+          ],
+        },
+      },
+    },
+  },
   server: {
     port: appConfig.devPort,
   },

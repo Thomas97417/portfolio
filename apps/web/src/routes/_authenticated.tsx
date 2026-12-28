@@ -2,6 +2,7 @@ import {
   createFileRoute,
   Navigate,
   Outlet,
+  notFound,
   redirect,
   useMatches,
 } from "@tanstack/react-router";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/_authenticated")({
     "Cache-Control": "private, no-store",
   }),
   beforeLoad: ({ context, location }) => {
+    if (!context.convexQueryClient) throw notFound();
     if (import.meta.env.SSR && !context.initialToken) {
       throw redirect({ to: guestDestination(location.pathname) });
     }

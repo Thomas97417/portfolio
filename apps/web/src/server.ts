@@ -7,6 +7,12 @@ function localeEntry(request: Request) {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+  if (url.pathname === "/fr") {
+    return new Response(null, {
+      status: 308,
+      headers: { Location: "/" + url.search },
+    });
+  }
   const locale = url.searchParams.get("lang");
   if (!isLocaleEntryPath(url.pathname) || !isLocale(locale)) return;
 

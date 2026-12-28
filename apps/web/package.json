@@ -8,7 +8,8 @@
     "check-types": "bun run i18n:compile && tsc --noEmit",
     "i18n:compile": "paraglide-js compile --project ./project.inlang",
     "serve": "vite preview",
-    "test:auth": "vite build && node --test tests/auth.test.mjs",
+    "test:auth": "VITE_CONVEX_URL=https://test.convex.cloud VITE_CONVEX_SITE_URL=https://test.convex.site vite build && node --test tests/auth.test.mjs",
+    "test:portfolio": "bun test tests/project-grid.test.mjs",
     "dev": "vite dev"
   },
   "dependencies": {
