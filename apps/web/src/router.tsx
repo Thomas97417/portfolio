@@ -1,4 +1,3 @@
-import { ConvexQueryClient } from "@convex-dev/react-query";
 import { env } from "@my-better-t-app/env/web";
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
@@ -16,25 +15,30 @@ import {
 } from "./paraglide/runtime.js";
 import { routeTree } from "./routeTree.gen";
 
-export function getRouter() {
+async function createConvexClient() {
+  if (!env.VITE_CONVEX_URL) return null;
+  const { ConvexQueryClient } = await import("@convex-dev/react-query");
+  return new ConvexQueryClient(env.VITE_CONVEX_URL);
+}
+
+export async function getRouter() {
   if (!import.meta.env.SSR) {
     // Keep hydration and client navigation in the language of this document.
     const locale = toLocale(document.documentElement.lang) ?? baseLocale;
     overwriteGetLocale(() => locale);
   }
 
-  const convexUrl = env.VITE_CONVEX_URL;
-  const convexQueryClient = new ConvexQueryClient(convexUrl);
+  const convexQueryClient = await createConvexClient();
 
   const queryClient: QueryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        queryKeyHashFn: convexQueryClient.hashFn(),
-        queryFn: convexQueryClient.queryFn(),
+        queryKeyHashFn: convexQueryClient?.hashFn(),
+        queryFn: convexQueryClient?.queryFn(),
       },
     },
   });
-  convexQueryClient.connect(queryClient);
+  convexQueryClient?.connect(queryClient);
 
   const router = createTanStackRouter({
     routeTree,
@@ -58,6 +62,6 @@ export function getRouter() {
 
 declare module "@tanstack/react-router" {
   interface Register {
-    router: ReturnType<typeof getRouter>;
+    router: Awaited<ReturnType<typeof getRouter>>;
   }
 }

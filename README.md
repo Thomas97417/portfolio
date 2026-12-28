@@ -1,4 +1,19 @@
-# Toma Stack
+# Portfolio de Thomas
+
+Le portfolio se lance sans configuration Convex, avec Bun 1.4.5 depuis la racine du dépôt.
+
+```bash
+bun install --frozen-lockfile
+bun run dev:web
+```
+
+Le site s’ouvre [en français](http://localhost:3001/) et [en anglais](http://localhost:3001/en). La grille se déplace à la souris, au doigt, au pavé tactile et avec les flèches du clavier. La vue liste donne accès aux cinq projets sans répétition.
+
+La sélection des projets épinglés est conservée dans [projects.ts](apps/web/src/components/portfolio/projects.ts). Les textes sont dans [les catalogues de traduction](apps/web/messages) et les [illustrations](apps/web/public/portfolio) sont servies localement. Les [instructions de génération](docs/portfolio-visuels.md) permettent de les recréer.
+
+Utilisez `bun run --filter web test:portfolio` pour tester la grille et `bun run build` pour compiler le site. Les deux variables Convex de [l’exemple de configuration](apps/web/.env.example) activent les routes de compte de la boilerplate. Le guide ci-dessous documente ces fonctionnalités facultatives.
+
+## Toma Stack
 
 Un starter full-stack pour créer votre application avec **React, TanStack Start et Convex**. Il inclut l’inscription par email, un espace privé et une liste de projets que vous pouvez créer, modifier et filtrer en temps réel. L’interface utilise Tailwind CSS et shadcn/ui.
 

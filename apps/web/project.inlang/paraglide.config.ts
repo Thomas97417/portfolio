@@ -1,6 +1,6 @@
 import { defineConfig } from "@inlang/paraglide-js";
 
-export const homePaths = { en: "/", fr: "/fr" } as const;
+export const homePaths = { fr: "/", en: "/en" } as const;
 
 export default defineConfig({
   outdir: "./src/paraglide",

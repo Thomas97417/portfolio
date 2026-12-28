@@ -2,6 +2,7 @@ import {
   createFileRoute,
   Navigate,
   Outlet,
+  notFound,
   redirect,
 } from "@tanstack/react-router";
 
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/_guest")({
     "Cache-Control": "private, no-store",
   }),
   beforeLoad: ({ context }) => {
+    if (!context.convexQueryClient) throw notFound();
     if (import.meta.env.SSR && context.initialToken) {
       throw redirect({ to: "/dashboard" });
     }

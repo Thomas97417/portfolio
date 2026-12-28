@@ -77,27 +77,37 @@ test("session checks are isolated per request, including secure cookies", async 
   assert.deepEqual(calls, ["/api/auth/convex/token"]);
 });
 
+test("the portfolio never reads a session, even with an existing cookie", async () => {
+  for (const path of ["/", "/en"]) {
+    const home = await load(path, "better-auth.session_token=active");
+    assert.equal(home.status, 200);
+    for (const slug of ["toma-stack", "clik", "easy-comics", "private-cloud", "the-page"]) {
+      assert.ok(home.body.includes(`/portfolio/${slug}.webp`));
+    }
+    assert.doesNotMatch(home.body, /href="\/sign-in/);
+    assert.deepEqual(calls, []);
+  }
+});
+
 test("public URLs control the document language even with conflicting preferences", async () => {
   const [english, french] = await Promise.all([
-    load("/", "toma_locale=fr", "fr-FR"),
-    load("/fr", "toma_locale=en", "en-US"),
+    load("/en", "toma_locale=fr", "fr-FR"),
+    load("/", "toma_locale=en", "en-US"),
   ]);
   assert.equal(english.status, 200);
   assert.match(english.body, /<html lang="en"/);
-  assert.match(english.body, /Your next project/);
+  assert.match(english.body, /Drag to explore/);
   assert.equal(french.status, 200);
   assert.match(french.body, /<html lang="fr"/);
-  assert.match(french.body, /Votre prochain projet/);
-  assert.match(french.body, /rel="canonical" href="https?:\/\/[^/"]+\/fr"/);
-  assert.match(french.body, /hreflang="en" href="https?:\/\/[^/"]+\/"/i);
-  assert.match(english.body, /hreflang="fr" href="https?:\/\/[^/"]+\/fr"/i);
+  assert.match(french.body, /Glisser pour explorer/);
+  assert.match(french.body, /rel="canonical" href="https?:\/\/[^/"]+\/"/);
+  assert.match(french.body, /hreflang="en" href="https?:\/\/[^/"]+\/en"/i);
+  assert.match(english.body, /hreflang="fr" href="https?:\/\/[^/"]+\/"/i);
+  assertRedirect(await load("/fr"), "/");
   assert.deepEqual(calls, []);
 });
 
-test("the public sign-in link carries French to the unprefixed form", async () => {
-  const home = await load("/fr", "", "en-US");
-  assert.match(home.body, /href="\/sign-in\?lang=fr"/);
-
+test("an explicit language carries French to the unprefixed sign-in form", async () => {
   const handoff = await load("/sign-in?lang=fr");
   assertRedirect(handoff, "/sign-in");
   assert.equal(handoff.headers.get("location"), "/sign-in");
@@ -114,8 +124,9 @@ test("the public sign-in link carries French to the unprefixed form", async () =
 test("unprefixed routes respect browser language, session preference, and reset query", async () => {
   assert.match((await load("/sign-in", "", "fr-CA")).body, /<html lang="fr"/);
   assert.match((await load("/sign-in", "toma_locale=en", "fr-CA")).body, /<html lang="en"/);
-  assert.match((await load("/sign-in", "", "pt-BR")).body, /<html lang="en"/);
-  assertRedirect(await load("/dashboard", "toma_locale=fr"), "/fr");
+  assert.match((await load("/sign-in", "", "pt-BR")).body, /<html lang="fr"/);
+  assertRedirect(await load("/dashboard", "toma_locale=fr"), "/");
+  assertRedirect(await load("/dashboard", "toma_locale=en"), "/en");
 
   const reset = await load("/reset-password?lang=fr&token=test-token");
   assert.equal(reset.headers.get("location"), "/reset-password?token=test-token");
@@ -132,5 +143,5 @@ test("the sitemap contains both public home URLs", async () => {
   const paths = [...sitemap.body.matchAll(/<loc>(.*?)<\/loc>/g)]
     .map(([, url]) => new URL(url).pathname)
     .sort();
-  assert.deepEqual(paths, ["/", "/fr"]);
+  assert.deepEqual(paths, ["/", "/en"]);
 });

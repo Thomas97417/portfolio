@@ -3,15 +3,20 @@ import { env } from "@my-better-t-app/env/web";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { getSessionCookie } from "better-auth/cookies";
 
-const { handler, getToken } = convexBetterAuthReactStart({
-  convexUrl: env.VITE_CONVEX_URL,
-  convexSiteUrl: env.VITE_CONVEX_SITE_URL,
-});
+const auth =
+  env.VITE_CONVEX_URL && env.VITE_CONVEX_SITE_URL
+    ? convexBetterAuthReactStart({
+        convexUrl: env.VITE_CONVEX_URL,
+        convexSiteUrl: env.VITE_CONVEX_SITE_URL,
+      })
+    : null;
 
-export { handler };
+export function handler(request: Request) {
+  return auth ? auth.handler(request) : new Response(null, { status: 404 });
+}
 
 export async function getInitialToken() {
   // Cookie presence alone never authorizes a redirect or a private query.
-  if (!getSessionCookie(getRequestHeaders())) return null;
-  return (await getToken()) ?? null;
+  if (!auth || !getSessionCookie(getRequestHeaders())) return null;
+  return (await auth.getToken()) ?? null;
 }
