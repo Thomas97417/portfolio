@@ -82,7 +82,7 @@ export function ItemDetails({
         {isProject ? (
           <img
             alt=""
-            className="project-cover aspect-square w-12 shrink-0 rounded-xl object-cover"
+            className="project-cover size-14 shrink-0 rounded-sm object-cover"
             src={`/portfolio/${item.slug}.webp`}
           />
         ) : (
