@@ -1,0 +1,177 @@
+.project-details {
+  display: grid;
+  grid-template-areas:
+    "heading heading heading"
+    "preview preview preview"
+    "prev    features next"
+    "caption caption caption"
+    "summary summary summary"
+    "links   links   links";
+  grid-template-columns: minmax(3.125rem, 1fr) minmax(0, 23rem) minmax(
+      3.125rem,
+      1fr
+    );
+  row-gap: var(--inset);
+  padding-block: var(--inset);
+}
+
+.project-details .item-heading {
+  grid-area: heading;
+  gap: 0.75rem;
+  padding-right: 2.5rem;
+}
+
+.project-details h2 {
+  font-size: clamp(1.375rem, 2.1vw, 2rem);
+  line-height: 1.08;
+}
+
+.project-details .item-summary {
+  grid-area: summary;
+}
+
+.project-details .item-links {
+  grid-area: links;
+}
+
+.project-details :is(.item-heading, .item-summary, .item-links) {
+  margin-inline: var(--inset);
+}
+
+.project-preview {
+  grid-area: preview;
+}
+
+.project-caption {
+  grid-area: caption;
+}
+
+.feature-list {
+  grid-area: features;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 7rem));
+  place-content: center;
+  gap: 0.875rem;
+}
+
+/* Place the arrows on either side of the thumbnails on smaller screens. */
+@media (width < 60rem) {
+  .project-stage,
+  .project-stage .gallery-controls {
+    display: contents;
+  }
+
+  .project-stage .gallery-previous {
+    grid-area: prev;
+    place-self: center end;
+    margin-right: 0.375rem;
+  }
+
+  .project-stage .gallery-next {
+    grid-area: next;
+    place-self: center start;
+    margin-left: 0.375rem;
+  }
+
+  .project-stage .gallery-position {
+    display: none;
+  }
+
+  .project-caption {
+    margin-inline: var(--inset);
+    padding-block: 0.375rem var(--inset);
+    border-bottom: 1px solid var(--input);
+  }
+
+  .feature-zoom {
+    grid-area: caption;
+    place-self: start end;
+    margin-right: calc(var(--inset) - 0.5rem);
+    z-index: 1;
+  }
+}
+
+@media (40rem <= width < 60rem) and (orientation: landscape) {
+  .project-details {
+    grid-template-areas:
+      "preview heading heading  heading"
+      "preview prev    features next"
+      "preview caption caption  caption"
+      "summary links   links    links";
+    grid-template-columns: minmax(0, 1fr) 3rem 30% 3rem;
+    padding-top: 0;
+  }
+
+  .project-details .item-heading {
+    margin-top: var(--inset);
+  }
+
+  .project-preview {
+    align-self: start;
+    border-bottom-right-radius: 1rem;
+  }
+
+  .project-caption {
+    border: 0;
+  }
+
+  .project-details .item-links {
+    align-self: start;
+  }
+}
+
+@media (min-width: 60rem) {
+  .project-details {
+    grid-template-areas:
+      "stage heading"
+      "stage summary"
+      "stage features"
+      "stage links";
+    grid-template-columns: minmax(0, 1fr) var(--info-width);
+    grid-template-rows: auto auto 1fr auto;
+    padding: 0;
+  }
+
+  .project-details .item-heading {
+    margin-top: var(--inset);
+  }
+
+  .project-details .item-links {
+    margin-bottom: var(--inset);
+  }
+
+  .project-stage {
+    grid-area: stage;
+    display: grid;
+    grid-template-areas:
+      "preview preview  preview"
+      "caption controls zoom";
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    border-right: 1px solid var(--input);
+  }
+
+  .project-preview {
+    border-bottom: 1px solid var(--input);
+  }
+
+  .project-caption {
+    padding: 1.25rem 1rem 1.25rem var(--inset);
+  }
+
+  .project-stage .gallery-controls {
+    grid-area: controls;
+  }
+
+  .feature-zoom {
+    grid-area: zoom;
+    margin-inline: 0.25rem var(--inset);
+  }
+
+  .feature-list {
+    margin-inline: var(--inset);
+    grid-template-columns: 1fr;
+    gap: clamp(0.875rem, 1.4vw, 1.25rem);
+  }
+}

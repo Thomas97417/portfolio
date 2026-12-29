@@ -7,11 +7,13 @@ bun install --frozen-lockfile
 bun run dev:web
 ```
 
-Le site s’ouvre [en français](http://localhost:3001/) et [en anglais](http://localhost:3001/en). La grille se déplace à la souris, au doigt, au pavé tactile et avec les flèches du clavier. La vue liste donne accès aux cinq projets sans répétition.
+Le site s’ouvre [en français](http://localhost:3001/) et [en anglais](http://localhost:3001/en). La grille se déplace à la souris, au doigt, au pavé tactile et avec les flèches du clavier. La vue liste présente chaque projet une seule fois.
 
-La sélection des projets épinglés est conservée dans [projects.ts](apps/web/src/components/portfolio/projects.ts). Les textes sont dans [les catalogues de traduction](apps/web/messages) et les [illustrations](apps/web/public/portfolio) sont servies localement. Les [instructions de génération](docs/portfolio-visuels.md) permettent de les recréer.
+Dans les deux vues, cliquez sur l’avatar pour consulter le profil de Thomas ou sur un projet pour ouvrir sa fiche. Les flèches gauche et droite et le balayage sur le visuel permettent de parcourir les fonctionnalités. Un clic sur l’image l’agrandit. Échap revient à la fiche, puis à la grille ou à la liste.
 
-Utilisez `bun run --filter web test:portfolio` pour tester la grille et `bun run build` pour compiler le site. Les deux variables Convex de [l’exemple de configuration](apps/web/.env.example) activent les routes de compte de la boilerplate. Le guide ci-dessous documente ces fonctionnalités facultatives.
+Le profil et les projets sont définis dans [projects.ts](apps/web/src/components/portfolio/projects.ts) et les galeries dans [project-features.ts](apps/web/src/components/portfolio/project-features.ts). Les textes se trouvent dans [les catalogues de traduction](apps/web/messages). Le [guide des visuels](docs/portfolio-visuels.md) indique la provenance des captures et des illustrations.
+
+Utilisez `bun run --filter web test:portfolio` pour tester la grille, les visuels et leurs légendes et `bun run build` pour compiler le site. Les deux variables Convex de [l’exemple de configuration](apps/web/.env.example) activent les routes de compte de la boilerplate. Le guide ci-dessous documente ces fonctionnalités facultatives.
 
 ## Toma Stack
 

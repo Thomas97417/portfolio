@@ -1,6 +1,24 @@
-# Illustrations du portfolio
+# Visuels du portfolio
 
-Les cinq couvertures ont été créées avec l’outil intégré ImageGen, puis exportées en WebP à 1 120 × 840 pixels avec Sharp (qualité 87). La grille et les fiches réutilisent les mêmes fichiers. Le symbole orange est un [SVG](../apps/web/public/portfolio/mark.svg).
+## Galeries des projets
+
+Les visuels de chaque fonctionnalité sont servis depuis `apps/web/public/portfolio/<slug>/<image>.webp`. Leur ordre et leurs légendes sont définis dans [project-features.ts](../apps/web/src/components/portfolio/project-features.ts) et les [catalogues français et anglais](../apps/web/messages). Les captures conservent la langue de l’interface d’origine.
+
+| Projet | Origine des visuels |
+| --- | --- |
+| Toma Stack | [Espace de travail de démonstration](images/premiers-projets.webp), puis écrans de connexion et palette de commandes de la version locale du starter. |
+| Clik | Atelier 3D, galerie et défi du jour sur [clik.build](https://clik.build/). |
+| Trame | [Illustrations originales](https://github.com/Thomas97417/easy-comics/tree/main/apps/web/public/comic/atelier) pour les cases, les bulles et la publication. |
+| Fugace | Étapes du partage et saisie du code de transfert sur [fugace.link](https://fugace.link/). |
+| Metadata Reader | Lecture et nettoyage sur [Metadata Reader](https://www.metadata-reader.com/), avec des images de démonstration contenant des paramètres d’exemple. |
+| KSCAN | Recherche d’offres et présentation publique de la comparaison avec le CV et du suivi des candidatures sur [KSCAN](https://kscan.io/fr). |
+| The Page | Composants de [The Page](https://github.com/Thomas97417/the-page) exécutés localement avec cinquante mots de démonstration, sans achat. |
+
+## Couvertures et profil
+
+Les couvertures ont été créées avec l’outil intégré ImageGen, puis exportées en WebP à 1 120 × 840 pixels avec Sharp (qualité 87). La grille et les fiches réutilisent les mêmes fichiers. Le symbole orange est un [SVG](../apps/web/public/portfolio/mark.svg).
+
+L’[avatar de Thomas](../apps/web/public/portfolio/thomas.jpg) est une copie locale de sa [photo de profil GitHub](https://github.com/Thomas97417). L’en-tête et la fiche de profil utilisent le même fichier.
 
 Les consignes d’origine sont reproduites ci-dessous en anglais. Chaque image a été générée séparément sur fond opaque.
 
@@ -94,6 +112,53 @@ around all sides. Diffuse subtle shadow below. Soft directional lighting from up
 left. Bright, playful, expensive photoreal Octane render, minimalist and impeccably
 art directed. Blue background to all edges. No other objects, no sheet of paper, no
 symbols, no logos or interface, no lettering or text, no frame.
+```
+
+## [metadata-reader](../apps/web/public/portfolio/metadata-reader.webp)
+
+```text
+Use case: stylized-concept. A single tactile 3D editorial illustration for an
+image metadata reader. Full bleed landscape 4:3 product still life on a smooth
+pastel lilac seamless studio background. A single slightly counterclockwise
+tilted instant photo print with a tactile ivory paper border floats just above
+the surface. The print shows a striking dreamy landscape of deep violet
+mountain ridges receding into coral pink mist, a bright apricot setting sun
+and a peach sky. In front of it, a large magnifying glass with a chunky glossy
+translucent deep violet acrylic rim and a short matching handle pointing
+diagonally down to the right hovers over the photo. The crystal clear circular
+lens reveals a magnified mosaic of distinct square pixels in the same sunset
+colors where the mountain meets the sky. The rest of the photo is sharp and
+smooth. A beautifully simple, compact silhouette, recognizable at thumbnail
+size. Entire print and magnifier in frame as a centered group, filling about
+70% of the width and 78% of the height. Almost straight-on view from slightly
+above, soft shadows below, softbox light from upper left, polished bevels,
+subtle glass caustics, photoreal Octane render. Generous lilac margin on all
+sides. No words, letters, numbers, logos, UI, people, hands or extra objects.
+```
+
+## [kscan](../apps/web/public/portfolio/kscan.webp)
+
+Le [logo de KSCAN](https://kscan.io/Logo_kscan.png) a servi de référence pour la forme et les couleurs.
+
+```text
+Use case: style-transfer. Create a full-bleed landscape 4:3 portfolio cover
+for KSCAN, a recruitment platform. Use the supplied flat logo as the exact
+silhouette reference for a freestanding studio sculpture. Reproduce its three
+separate components in their original positions and proportions. A continuous
+chunky turquoise bent stroke with a vertical base and a long, rounded, rising
+diagonal, a separate short rounded stroke at bottom right, and one vivid
+tangerine orange sphere suspended above the bend at upper left. Keep the gaps
+open. Translate both cyan pieces into thick, beautifully translucent aqua cast
+glass with satin faces, polished rounded edges and intense teal refractions.
+Give the orange sphere a gently textured glossy ceramic finish. Straight-on
+view turned just enough to see the sculptural depth. Float the whole mark a
+little above a smooth pale mint studio floor on a matching seamless mint
+background. Soft shadows and bright cyan caustics on the floor, sunlight
+from upper left, restrained specular highlights. Premium tactile product
+photography, photorealistic ray tracing. The emblem is centered, takes up
+about 74% of the image height and has ample space all around. Keep the
+background opaque to every edge. No additional text, objects, frames,
+watermarks, platforms, supporting rods or interface.
 ```
 
 ## [the-page](../apps/web/public/portfolio/the-page.webp)

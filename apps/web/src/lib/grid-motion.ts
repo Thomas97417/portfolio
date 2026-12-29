@@ -80,9 +80,8 @@ export function createGridMotion(
       moveTo(column, current.row + dy + stagger(column), 80);
     },
     recenter(count: number) {
-      // The arrangement repeats every two columns per project and every
-      // five rows. Use the closest equivalent origin after a long trip.
-      const period = 2 * count;
+      // An even number of columns preserves the stagger at equivalent origins.
+      const period = count % 2 === 0 ? count : 2 * count;
       moveTo(
         Math.round(x / period) * period,
         Math.round(y / count) * count,
