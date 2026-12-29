@@ -2,6 +2,21 @@
   transition: opacity 350ms;
 }
 
+.image-viewer {
+  width: calc(100% - 1.5rem);
+  max-width: min(112rem, max(38rem, 160dvh - 11rem));
+  max-height: calc(100dvh - 1.5rem);
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+@media (min-width: 40rem) {
+  .image-viewer {
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
 .portfolio-dialog {
   transform-origin: top left;
   clip-path: inset(0 round 2rem);
@@ -51,11 +66,13 @@
   opacity: 1;
 }
 
-.portfolio-dialog .item-details,
-.portfolio-dialog .portfolio-close {
-  transition:
-    opacity 260ms 100ms,
-    translate 380ms var(--ease-out) 80ms;
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-dialog .item-details,
+  .portfolio-dialog .portfolio-close {
+    transition:
+      opacity 260ms 100ms,
+      translate 380ms var(--ease-out) 80ms;
+  }
 }
 
 .portfolio-dialog:is([data-starting-style], [data-ending-style])
@@ -80,15 +97,22 @@
 
 .portfolio-dialog[data-has-cover="true"] {
   width: min(52rem, 100% - 1.5rem);
+  --inset: clamp(1rem, 2vw, 2rem);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   .portfolio-dialog[data-has-cover="true"] {
-    width: min(78rem, 100% - 3rem);
+    --info-width: clamp(20.5rem, 29vw, 26rem);
+    /* Fit a 3:2 visual and its caption before resorting to scrolling. */
+    width: min(
+      90rem,
+      100% - 2.5rem,
+      max(57.5rem, 150dvh - 14.5rem + var(--info-width))
+    );
   }
 
   .portfolio-dialog[data-has-cover="true"] .portfolio-close {
-    top: 2.5rem;
-    right: 1.75rem;
+    top: var(--inset);
+    right: var(--inset);
   }
 }

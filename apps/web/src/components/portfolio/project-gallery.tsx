@@ -1,11 +1,11 @@
 import { Maximize2 } from "lucide-react";
 import { useRef, type Touch, type TouchEvent } from "react";
 
+import { buttonVariants } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { m } from "@/paraglide/messages.js";
 import { GalleryControls } from "./gallery-controls";
 import { ImageViewer } from "./image-viewer";
-import { ItemSummary } from "./item-details";
 import { projectFeatures } from "./project-features";
 import type { Project } from "./projects";
 import "./project-gallery.css";
@@ -19,10 +19,13 @@ export function ProjectGallery({
   index: number;
   onSelect: (index: number) => void;
 }) {
-  const features = projectFeatures[project.slug];
+  const features = projectFeatures[project.slug].map((feature) => ({
+    src: `/portfolio/${project.slug}/${feature.image}.webp`,
+    title: feature.title(),
+    description: feature.description(),
+  }));
   const current = features[index];
   const touch = useRef<Touch | null>(null);
-  const folder = `/portfolio/${project.slug}`;
 
   function move(step: number) {
     onSelect(index + step);
@@ -43,17 +46,12 @@ export function ProjectGallery({
   );
 
   return (
-    <div className="project-gallery">
-      <div className="project-stage relative isolate flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-2xl bg-muted">
-        <img
-          src={`${folder}.webp`}
-          className="absolute inset-0 -z-10 size-full scale-125 object-cover opacity-80 blur-3xl"
-          alt=""
-        />
+    <>
+      <figure className="project-stage">
         <Dialog.Root>
           <Dialog.Trigger
-            aria-label={m.portfolio_enlarge({ title: current.title() })}
-            className="group relative aspect-8/5 w-full touch-pan-y touch-pinch-zoom cursor-zoom-in rounded-xl select-none"
+            aria-label={m.portfolio_enlarge({ title: current.title })}
+            className="project-preview grid w-full touch-pan-y touch-pinch-zoom cursor-zoom-in items-center overflow-hidden bg-muted -outline-offset-4 select-none"
             onTouchStart={(event) => {
               touch.current =
                 event.touches.length === 1 ? event.touches[0] : null;
@@ -62,70 +60,75 @@ export function ProjectGallery({
           >
             {features.map((feature, i) => (
               <img
-                key={feature.image}
-                src={`${folder}/${feature.image}.webp`}
-                alt={feature.title()}
+                key={feature.src}
+                src={feature.src}
+                alt={feature.title}
                 aria-hidden={i !== index}
                 draggable={false}
-                className="absolute inset-0 m-auto max-h-full rounded-lg shadow-xl ring-1 ring-black/10 transition-opacity duration-200 aria-hidden:opacity-0 sm:rounded-xl"
+                className="col-start-1 row-start-1 aspect-[auto_8/5] w-full transition-opacity duration-200 aria-hidden:opacity-0"
               />
             ))}
-            <span className="portfolio-panel absolute top-[calc(100%+var(--stage-gap))] right-0 grid size-11.5 place-items-center transition-transform group-hover:scale-105">
-              <Maximize2 className="size-4" />
-            </span>
           </Dialog.Trigger>
-          <ImageViewer
-            title={current.title()}
-            src={`${folder}/${current.image}.webp`}
+          {controls}
+          <Dialog.Trigger
+            aria-label={m.portfolio_zoom_in()}
+            className={buttonVariants({
+              variant: "ghost",
+              size: "icon",
+              className: "feature-zoom",
+            })}
           >
+            <Maximize2 className="size-[1.125rem]" />
+          </Dialog.Trigger>
+          <ImageViewer title={current.title} src={current.src}>
             {controls}
           </ImageViewer>
         </Dialog.Root>
-        {controls}
-      </div>
-      <div className="flex flex-col-reverse justify-center gap-5 lg:flex-col lg:gap-6">
-        <ItemSummary item={project} />
-        <div
-          role="group"
-          aria-label={m.portfolio_features()}
-          className="hidden space-y-1 lg:block"
-        >
-          {features.map((feature, i) => (
-            <button
-              type="button"
-              key={feature.image}
-              aria-pressed={i === index}
-              onClick={() => onSelect(i)}
-              className="feature-option group flex w-full cursor-pointer gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-muted/60 aria-pressed:bg-muted"
-            >
-              <span
-                aria-hidden="true"
-                className="mt-0.5 font-mono text-sm text-muted-foreground group-aria-pressed:text-foreground"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span>
-                <span className="block font-semibold tracking-tight">
-                  {feature.title()}
-                </span>
-                <span className="mt-1 block text-sm leading-relaxed text-foreground/75">
-                  {feature.description()}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
-        <div
+        <figcaption
+          className="project-caption grid items-start min-[60rem]:items-center"
           aria-live="polite"
           aria-atomic="true"
-          className="border-b border-input pb-4 lg:sr-only"
         >
-          <h3 className="text-lg font-semibold">{current.title()}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-foreground/75">
-            {current.description()}
-          </p>
-        </div>
+          {/* Stack captions so changing slides never moves the controls. */}
+          {features.map((feature, i) => (
+            <div
+              key={feature.src}
+              aria-hidden={i !== index}
+              className="col-start-1 row-start-1 transition-none aria-hidden:invisible"
+            >
+              <h3 className="text-lg leading-tight font-semibold tracking-tight max-[60rem]:pr-10 sm:text-xl">
+                {feature.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground/75">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </figcaption>
+      </figure>
+      <div
+        role="group"
+        aria-label={m.portfolio_features()}
+        className="feature-list"
+      >
+        {features.map((feature, i) => (
+          <button
+            type="button"
+            key={feature.src}
+            aria-pressed={i === index}
+            onClick={() => onSelect(i)}
+            className="feature-option group flex min-w-0 cursor-pointer items-center gap-4 rounded-lg text-left text-[clamp(0.875rem,1.05vw,1rem)] font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground"
+          >
+            <img
+              src={feature.src}
+              alt=""
+              draggable={false}
+              className="aspect-8/5 w-full shrink-0 rounded-[0.6rem] object-cover ring-1 ring-foreground/10 transition-shadow group-hover:ring-foreground/40 group-aria-pressed:ring-2 group-aria-pressed:ring-ring group-aria-pressed:ring-offset-2 group-aria-pressed:ring-offset-card min-[60rem]:w-[clamp(4.5rem,7.5vw,7.5rem)]"
+            />
+            <span className="max-[60rem]:sr-only">{feature.title}</span>
+          </button>
+        ))}
       </div>
-    </div>
+    </>
   );
 }

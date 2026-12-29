@@ -8,9 +8,9 @@ import { m } from "@/paraglide/messages.js";
 import { ProfileAvatar } from "./profile-avatar";
 import type { PortfolioItem } from "./projects";
 
-export function ItemSummary({ item }: { item: PortfolioItem }) {
+function ItemSummary({ item }: { item: PortfolioItem }) {
   return (
-    <div>
+    <div className={"slug" in item ? "item-summary" : "mt-3 mb-6"}>
       <Dialog.Description className="text-[0.96875rem] leading-relaxed text-foreground/80">
         {item.description()}
       </Dialog.Description>
@@ -34,13 +34,14 @@ function ItemLinks({ item }: { item: PortfolioItem }) {
       {item.github && (
         <a
           href={item.github}
-          className={buttonVariants({ className: "grow max-sm:px-3" })}
+          aria-label={m.view_on_github()}
+          className={buttonVariants({ className: "grow px-3" })}
           rel="noopener noreferrer"
           target="_blank"
         >
           <GitHubIcon className="size-[1.125rem]" />
-          {m.view_on_github()}
-          <ArrowUpRight />
+          {item.website ? "GitHub" : m.view_on_github()}
+          {!item.website && <ArrowUpRight />}
         </a>
       )}
       {item.website && (
@@ -48,7 +49,7 @@ function ItemLinks({ item }: { item: PortfolioItem }) {
           href={item.website}
           className={buttonVariants({
             variant: item.github ? "outline" : "default",
-            className: "grow max-sm:px-3",
+            className: "grow px-3",
           })}
           rel="noopener noreferrer"
           target="_blank"
@@ -77,11 +78,11 @@ export function ItemDetails({
           : "item-details p-5 sm:p-7 md:p-6"
       }
     >
-      <div className="flex items-center gap-3 pr-12 sm:gap-4">
+      <div className="item-heading flex items-center gap-3 pr-12 sm:gap-4">
         {isProject ? (
           <img
             alt=""
-            className="project-cover aspect-4/3 w-16 shrink-0 rounded-xl object-cover sm:w-22 sm:rounded-2xl"
+            className="project-cover aspect-square w-12 shrink-0 rounded-xl object-cover"
             src={`/portfolio/${item.slug}.webp`}
           />
         ) : (
@@ -96,13 +97,8 @@ export function ItemDetails({
           </Dialog.Title>
         </div>
       </div>
-      {isProject ? (
-        children
-      ) : (
-        <div className="mt-3 mb-6">
-          <ItemSummary item={item} />
-        </div>
-      )}
+      {children}
+      <ItemSummary item={item} />
       <ItemLinks item={item} />
     </div>
   );

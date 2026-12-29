@@ -13,8 +13,9 @@ export function GalleryControls({
   onMove: (step: number) => void;
 }) {
   return (
-    <div className="portfolio-panel flex w-fit gap-1 p-1">
+    <div className="gallery-controls portfolio-panel flex w-fit gap-1 p-1">
       <Button
+        className="gallery-previous"
         variant="ghost"
         size="icon-sm"
         aria-label={m.portfolio_feature_previous()}
@@ -22,7 +23,7 @@ export function GalleryControls({
       >
         <ChevronLeft className="size-5" />
       </Button>
-      <span className="min-w-13 text-center text-sm font-medium tabular-nums">
+      <span className="gallery-position min-w-13 text-center text-sm font-medium tabular-nums">
         <span className="sr-only">
           {m.portfolio_feature_position({ current: index + 1, total: count })}
         </span>
@@ -32,6 +33,7 @@ export function GalleryControls({
         </span>
       </span>
       <Button
+        className="gallery-next"
         variant="ghost"
         size="icon-sm"
         aria-label={m.portfolio_feature_next()}
