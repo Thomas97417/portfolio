@@ -82,6 +82,8 @@ test("the portfolio never reads a session, even with an existing cookie", async 
     const home = await load(path, "better-auth.session_token=active");
     assert.equal(home.status, 200);
     assert.match(home.body, /src="\/portfolio\/thomas\.jpg"/);
+    // Screenshots are loaded only when a visitor opens a project.
+    assert.doesNotMatch(home.body, /src="\/portfolio\/[^/"]+\/[^"]+\.webp"/);
     for (const slug of [
       "toma-stack",
       "clik",

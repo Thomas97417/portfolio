@@ -39,15 +39,27 @@
   transform: translateY(12px) scale(0.94);
 }
 
+.portfolio-dialog .opening-cover {
+  width: var(--cover-width);
+  height: var(--cover-height);
+  opacity: 0;
+  transition: opacity 230ms;
+}
+
+.portfolio-dialog:is([data-starting-style], [data-ending-style])
+  .opening-cover {
+  opacity: 1;
+}
+
 .portfolio-dialog .item-details,
-.portfolio-dialog button {
+.portfolio-dialog .portfolio-close {
   transition:
     opacity 260ms 100ms,
     translate 380ms var(--ease-out) 80ms;
 }
 
 .portfolio-dialog:is([data-starting-style], [data-ending-style])
-  :is(.item-details, button),
+  :is(.item-details, .portfolio-close),
 .portfolio-backdrop:is([data-starting-style], [data-ending-style]) {
   opacity: 0;
   transition-delay: 0s;
@@ -66,22 +78,17 @@
   transition: none;
 }
 
-@media (min-width: 48rem) {
+.portfolio-dialog[data-has-cover="true"] {
+  width: min(52rem, 100% - 1.5rem);
+}
+
+@media (min-width: 64rem) {
   .portfolio-dialog[data-has-cover="true"] {
-    width: min(56rem, 100% - 2rem);
+    width: min(78rem, 100% - 3rem);
   }
 
-  .portfolio-dialog[data-has-cover="true"] .portfolio-scroll {
-    display: grid;
-    grid-template-columns: 52% 1fr;
-  }
-
-  .portfolio-scroll > img {
-    height: 100%;
-  }
-
-  .item-details {
-    align-self: center;
-    padding: 1.5rem;
+  .portfolio-dialog[data-has-cover="true"] .portfolio-close {
+    top: 2.5rem;
+    right: 1.75rem;
   }
 }

@@ -1,10 +1,12 @@
 import { X } from "lucide-react";
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState, type KeyboardEvent } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { m } from "@/paraglide/messages.js";
 import { ItemDetails } from "./item-details";
+import { projectFeatures } from "./project-features";
+import { ProjectGallery } from "./project-gallery";
 import type { PortfolioItem } from "./projects";
 import "./portfolio-dialog.css";
 
@@ -20,6 +22,25 @@ export function PortfolioDialog({
   fromGrid,
 }: PortfolioDialogProps) {
   const hasCover = "slug" in item;
+  const [index, setIndex] = useState(0);
+  const count = hasCover ? projectFeatures[item.slug].length : 0;
+
+  function select(next: number) {
+    setIndex((next + count) % count);
+  }
+
+  function navigate(event: KeyboardEvent) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    // Let the browser pan a zoomed image while its scroll area has focus.
+    if (
+      event.target instanceof Element &&
+      event.target.closest('[data-zoomed="true"]')
+    )
+      return;
+    event.preventDefault();
+    select(index + (event.key === "ArrowRight" ? 1 : -1));
+  }
 
   useLayoutEffect(() => {
     if (!fromGrid) return;
@@ -32,12 +53,14 @@ export function PortfolioDialog({
   function measure(popup: HTMLDivElement | null) {
     if (!popup || !fromGrid) return;
     const rect = trigger.querySelector("img")!.getBoundingClientRect();
-    const cover = popup.querySelector("img")!;
-    const scale = rect.width / cover.offsetWidth;
+    const scale = Math.max(
+      rect.width / popup.offsetWidth,
+      rect.height / popup.offsetHeight,
+    );
     popup.style.setProperty("--from-x", `${rect.left}px`);
     popup.style.setProperty("--from-y", `${rect.top}px`);
     popup.style.setProperty("--from-scale", String(scale));
-    popup.style.setProperty("--cover-width", `${cover.offsetWidth}px`);
+    popup.style.setProperty("--cover-width", `${rect.width / scale}px`);
     popup.style.setProperty("--cover-height", `${rect.height / scale}px`);
   }
 
@@ -48,6 +71,7 @@ export function PortfolioDialog({
         ref={measure}
         data-from-grid={fromGrid}
         data-has-cover={hasCover}
+        onKeyDownCapture={hasCover ? navigate : undefined}
         finalFocus={() => (trigger.ariaHidden === "true" ? false : trigger)}
         className="portfolio portfolio-dialog fixed top-1/2 left-1/2 z-50 w-[min(31rem,100%-2rem)] -translate-1/2 overflow-hidden rounded-3xl bg-card text-card-foreground shadow-2xl outline-none"
       >
@@ -56,22 +80,26 @@ export function PortfolioDialog({
             variant: "ghost",
             size: "icon",
             className:
-              "absolute top-4 right-4 z-10 bg-card/90 shadow-sm backdrop-blur-md",
+              "portfolio-close absolute top-4 right-4 z-10 bg-card/90 shadow-sm backdrop-blur-md",
           })}
           aria-label={m.close()}
         >
           <X className="size-[1.15rem]" />
         </Dialog.Close>
         <div className="portfolio-scroll max-h-[calc(100dvh-2rem)] overflow-auto overscroll-contain">
-          {hasCover && (
-            <img
-              alt=""
-              className="aspect-4/3 w-full object-cover"
-              src={`/portfolio/${item.slug}.webp`}
-            />
-          )}
-          <ItemDetails item={item} />
+          <ItemDetails item={item}>
+            {hasCover && (
+              <ProjectGallery project={item} index={index} onSelect={select} />
+            )}
+          </ItemDetails>
         </div>
+        {fromGrid && hasCover && (
+          <img
+            alt=""
+            className="opening-cover pointer-events-none absolute top-0 left-0 object-cover"
+            src={`/portfolio/${item.slug}.webp`}
+          />
+        )}
       </Dialog.Popup>
     </Dialog.Portal>
   );

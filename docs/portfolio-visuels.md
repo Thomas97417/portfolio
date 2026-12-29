@@ -1,4 +1,20 @@
-# Illustrations du portfolio
+# Visuels du portfolio
+
+## Galeries des projets
+
+Les visuels de chaque fonctionnalité sont servis depuis `apps/web/public/portfolio/<slug>/<image>.webp`. Leur ordre et leurs légendes sont définis dans [project-features.ts](../apps/web/src/components/portfolio/project-features.ts) et les [catalogues français et anglais](../apps/web/messages). Les captures conservent la langue de l’interface d’origine.
+
+| Projet | Origine des visuels |
+| --- | --- |
+| Toma Stack | [Espace de travail de démonstration](images/premiers-projets.webp), puis écrans de connexion et palette de commandes de la version locale du starter. |
+| Clik | Atelier 3D, galerie et défi du jour sur [clik.build](https://clik.build/). |
+| Trame | [Illustrations originales](https://github.com/Thomas97417/easy-comics/tree/main/apps/web/public/comic/atelier) pour les cases, les bulles et la publication. |
+| Fugace | Étapes du partage et saisie du code de transfert sur [fugace.link](https://fugace.link/). |
+| Metadata Reader | Lecture et nettoyage sur [Metadata Reader](https://www.metadata-reader.com/), avec des images de démonstration contenant des paramètres d’exemple. |
+| KSCAN | Recherche d’offres et présentation publique de la comparaison avec le CV et du suivi des candidatures sur [KSCAN](https://kscan.io/fr). |
+| The Page | Composants de [The Page](https://github.com/Thomas97417/the-page) exécutés localement avec cinquante mots de démonstration, sans achat. |
+
+## Couvertures et profil
 
 Les couvertures ont été créées avec l’outil intégré ImageGen, puis exportées en WebP à 1 120 × 840 pixels avec Sharp (qualité 87). La grille et les fiches réutilisent les mêmes fichiers. Le symbole orange est un [SVG](../apps/web/public/portfolio/mark.svg).
 

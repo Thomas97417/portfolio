@@ -1,5 +1,6 @@
 import { appConfig } from "@/lib/app";
 import { m } from "@/paraglide/messages.js";
+import type { projectFeatures } from "./project-features";
 
 export const githubProfile = "https://github.com/Thomas97417";
 
@@ -12,7 +13,7 @@ interface Details {
   website?: string;
 }
 
-type Project = Details & { slug: string };
+export type Project = Details & { slug: keyof typeof projectFeatures };
 type Profile = Details & { avatar: string };
 export type PortfolioItem = Project | Profile;
 
@@ -25,7 +26,7 @@ export const profile: Profile = {
   github: githubProfile,
 };
 
-function githubProject(slug: string) {
+function githubProject(slug: Project["slug"]) {
   return { slug, github: `${githubProfile}/${slug}` };
 }
 
@@ -47,14 +48,14 @@ export const projects: Project[] = [
   },
   {
     ...githubProject("easy-comics"),
-    title: "Easy Comics",
+    title: "Trame",
     category: m.portfolio_comics_category,
     description: m.portfolio_comics_description,
     stack: ["TypeScript", "React", "Convex", "Cloudflare R2"],
   },
   {
     ...githubProject("private-cloud"),
-    title: "Private Cloud",
+    title: "Fugace",
     category: m.portfolio_cloud_category,
     description: m.portfolio_cloud_description,
     stack: ["TypeScript", "TanStack Start", "Convex", "Cloudflare R2"],
