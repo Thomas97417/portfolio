@@ -35,6 +35,9 @@ export function ProjectTile({
         alt=""
         draggable={false}
         className="project-art pointer-events-none aspect-4/3 w-full"
+        style={{
+          viewTransitionName: primary ? `project-${project.slug}` : undefined,
+        }}
       />
       <span
         data-intro-reveal

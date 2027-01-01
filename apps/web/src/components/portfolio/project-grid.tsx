@@ -156,7 +156,7 @@ export function ProjectGrid({
               key={`${cell.column}:${cell.row}`}
               cell={cell}
               style={position(cell)}
-              primary={primary.has(cell)}
+              primary={visible && primary.has(cell)}
               current={isCurrent(cell)}
               onOpen={onOpen}
             />

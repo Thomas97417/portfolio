@@ -5,9 +5,6 @@
     center / 22px 22px;
   touch-action: pinch-zoom;
   -webkit-touch-callout: none;
-  transition:
-    opacity 300ms,
-    visibility 300ms;
 }
 
 .project-grid[data-visible="false"] {
