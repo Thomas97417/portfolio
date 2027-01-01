@@ -90,7 +90,7 @@ export function ItemDetails({
         <div className="item-heading flex items-center">
           <img
             alt=""
-            className="project-cover size-14 shrink-0 rounded-sm object-cover"
+            className="project-cover aspect-4/3 min-w-14 max-w-18 flex-1 rounded-sm object-contain"
             src={`/portfolio/${item.slug}.webp`}
           />
           <div>
