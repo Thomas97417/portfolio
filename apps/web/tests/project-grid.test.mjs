@@ -75,6 +75,30 @@ test("every position has one nearest control card and seven accessible projects"
   }
 });
 
+test("reusing control slots preserves every copy and the primary tab stop", () => {
+  for (const [columns, rows] of [
+    [2, 2],
+    [3, 3],
+    [4, 3],
+    [2, 5],
+    [6, 4],
+  ]) {
+    let capacity;
+    for (const center of gridCells({ column: 0, row: 0 }, 6, 6)) {
+      const { controls, slots, nearestControl } = gridLayout(
+        center,
+        columns,
+        rows,
+        projects.length,
+      );
+      capacity ??= slots.length;
+      expect(slots).toHaveLength(capacity);
+      expect(slots[0]).toBe(nearestControl);
+      expect(new Set(slots.filter(Boolean))).toEqual(new Set(controls));
+    }
+  }
+});
+
 test("equidistant cards favor the longer axis without moving any tiles", () => {
   const center = { column: 0, row: 2 };
   const portrait = gridLayout(center, 3, 4, projects.length);

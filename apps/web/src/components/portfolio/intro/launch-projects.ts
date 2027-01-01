@@ -17,10 +17,10 @@ export function launchProjects(intro: HTMLElement, avatar: HTMLElement) {
   const ease = style.getPropertyValue("--ease-out").trim();
 
   // Measure before writing. Leave the offscreen buffer of the infinite grid alone.
-  const cards = Array.from(grid.querySelectorAll(".grid-cell"), (cell) => ({
-    cell,
-    rect: cell.getBoundingClientRect(),
-  }));
+  const cards = Array.from(
+    grid.querySelectorAll(".grid-cell:not([hidden])"),
+    (cell) => ({ cell, rect: cell.getBoundingClientRect() }),
+  );
 
   const flights: Animation[] = [];
   function animate(

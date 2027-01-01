@@ -3,15 +3,43 @@ export interface Cell {
   row: number;
 }
 
+interface GridWindow {
+  center: Cell;
+  origin: Cell;
+}
+
+// Keep CSS coordinates small on long trips, but leave the positions of
+// overlapping cells untouched during ordinary navigation.
+export function moveGridWindow(
+  { origin }: GridWindow,
+  center: Cell,
+): GridWindow {
+  const rebase =
+    Math.abs(center.column - origin.column) >= 128 ||
+    Math.abs(center.row - origin.row) >= 128;
+  return { center, origin: rebase ? center : origin };
+}
+
+export function cellPosition({ column, row }: Cell, origin: Cell) {
+  return {
+    left: `${(column - origin.column) * 100}%`,
+    top: `${(row - origin.row + stagger(column)) * 100}%`,
+  };
+}
+
 export function stagger(column: number) {
   return Math.abs(column % 2) / 2;
+}
+
+function modulo(value: number, period: number) {
+  return ((value % period) + period) % period;
 }
 
 export function projectIndex({ column, row }: Cell, count: number) {
   // Alternate steps of three and two so a tile and its six neighbors are distinct.
   // The first project sits just below the controls at the origin.
   const index = Math.ceil(2.5 * column) + row - 1;
-  return ((index % count) + count) % count;
+  return modulo(index, count);
 }
 
 export function closestCell(x: number, y: number): Cell {
@@ -51,6 +79,30 @@ export function gridCells(center: Cell, columns: number, rows: number) {
   return cells;
 }
 
+// Controls occupy every other column and repeat every four rows. Reserve
+// one slot per possible copy so scrolling never remounts the whole card.
+function controlSlots(
+  controls: Cell[],
+  nearest: Cell,
+  columns: number,
+  rows: number,
+) {
+  const across = columns + 1;
+  const down = Math.ceil((2 * rows + 1) / 4);
+  const slots = Array<Cell | null>(across * down).fill(null);
+  for (const cell of controls) {
+    const x = modulo(cell.column / 2, across);
+    const y = modulo(Math.floor(cell.row / 4), down);
+    slots[x * down + y] = cell;
+  }
+  // Keep the focusable controls mounted at the same key, even when zoom
+  // changes the number of copies rendered on either side.
+  const primary = slots.indexOf(nearest);
+  slots[primary] = slots[0];
+  slots[0] = nearest;
+  return slots;
+}
+
 export function gridLayout(
   center: Cell,
   columns: number,
@@ -78,6 +130,7 @@ export function gridLayout(
   });
   return {
     controls,
+    slots: controlSlots(controls, nearestControl, columns, rows),
     nearestControl,
     tiles,
     primary: primaryCells(tiles, center, count),
