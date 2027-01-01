@@ -19,17 +19,21 @@ export function closestCell(x: number, y: number): Cell {
   return { column, row: Math.round(y - stagger(column)) };
 }
 
+function distance(cell: Cell, center: Cell) {
+  return Math.hypot(
+    cell.column - center.column,
+    cell.row - center.row + stagger(cell.column) - stagger(center.column),
+  );
+}
+
 // Only expose the nearest copy of each project to screen readers.
 export function primaryCells(cells: Cell[], center: Cell, count: number) {
   const nearest = new Map<number, Cell>();
-  const y = center.row + stagger(center.column);
-  const distance = ({ column, row }: Cell) =>
-    Math.hypot(column - center.column, row + stagger(column) - y);
 
   for (const cell of cells) {
     const index = projectIndex(cell, count);
     const previous = nearest.get(index);
-    if (!previous || distance(cell) < distance(previous)) {
+    if (!previous || distance(cell, center) < distance(previous, center)) {
       nearest.set(index, cell);
     }
   }
@@ -53,19 +57,29 @@ export function gridLayout(
   rows: number,
   count: number,
 ) {
-  // Wrap a single controls tile beyond the visible edges. Leave at least one
-  // complete run of projects between appearances, even on small screens.
-  function nearestSlot(position: number, radius: number) {
-    const period = Math.max(2 * radius + 1, count + 1);
-    return Math.round(position / period) * period;
+  const controls: Cell[] = [];
+  const tiles: Cell[] = [];
+  for (const cell of gridCells(center, columns, rows)) {
+    // Repeat every four cells, offsetting alternate bands by two.
+    if (cell.column % 2 === 0 && (cell.row + cell.column) % 4 === 0) {
+      controls.push(cell);
+    } else {
+      tiles.push(cell);
+    }
   }
 
-  const controls = {
-    column: nearestSlot(center.column, columns),
-    row: nearestSlot(center.row, rows),
+  const nearestControl = controls.reduce((nearest, cell) => {
+    const delta = distance(cell, center) - distance(nearest, center);
+    if (delta !== 0) return delta < 0 ? cell : nearest;
+
+    // On ties, prefer the row on wide screens and the column on tall ones.
+    const axis = columns > rows ? "row" : "column";
+    return cell[axis] === center[axis] ? cell : nearest;
+  });
+  return {
+    controls,
+    nearestControl,
+    tiles,
+    primary: primaryCells(tiles, center, count),
   };
-  const tiles = gridCells(center, columns, rows).filter(
-    ({ column, row }) => column !== controls.column || row !== controls.row,
-  );
-  return { controls, tiles, primary: primaryCells(tiles, center, count) };
 }

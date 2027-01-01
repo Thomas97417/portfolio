@@ -7,7 +7,7 @@ bun install --frozen-lockfile
 bun run dev:web
 ```
 
-Le site s’ouvre [en français](http://localhost:3001/) et [en anglais](http://localhost:3001/en). La grille se déplace à la souris, au doigt, au pavé tactile et avec les flèches du clavier. La carte centrale regroupe le profil, les liens et les commandes. La touche Début ramène à cette carte et rétablit le zoom à 100 %. La vue liste présente chaque projet une seule fois.
+Le site s’ouvre [en français](http://localhost:3001/) et [en anglais](http://localhost:3001/en). La grille se déplace à la souris, au doigt, au pavé tactile et avec les flèches du clavier. La carte qui regroupe le profil, les liens et les commandes se répète en quinconce toutes les quatre cases. La touche Début ramène à la carte la plus proche et rétablit le zoom à 100 %. La vue liste présente chaque projet une seule fois.
 
 Dans les deux vues, cliquez sur l’avatar pour consulter le profil de Thomas ou sur un projet pour ouvrir sa fiche. Les flèches gauche et droite et le balayage sur le visuel permettent de parcourir les fonctionnalités. Un clic sur l’image l’agrandit. Échap revient à la fiche, puis à la grille ou à la liste.
 

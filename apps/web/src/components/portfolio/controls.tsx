@@ -7,11 +7,19 @@ import { getLocale, localizeHref } from "@/paraglide/runtime.js";
 import { ProfileAvatar } from "./profile-avatar";
 import { githubProfile, profile, type OpenItem } from "./projects";
 
-export function ProfileButton({ onOpen }: { onOpen: OpenItem }) {
+interface ControlProps {
+  tabIndex?: number;
+}
+
+export function ProfileButton({
+  onOpen,
+  tabIndex,
+}: ControlProps & { onOpen: OpenItem }) {
   return (
     <h1>
       <button
         type="button"
+        tabIndex={tabIndex}
         aria-haspopup="dialog"
         aria-label={m.portfolio_profile_open({ name: profile.title })}
         className="profile-button group flex cursor-pointer items-center gap-2.5 rounded-xl text-left @xs/tile:flex-col @xs/tile:gap-[3cqw]"
@@ -32,12 +40,13 @@ export function ProfileButton({ onOpen }: { onOpen: OpenItem }) {
   );
 }
 
-export function PortfolioLinks() {
+export function PortfolioLinks({ tabIndex }: ControlProps) {
   const language = getLocale() === "fr" ? "en" : "fr";
 
   return (
     <nav className="flex items-center gap-2" aria-label={m.navigation()}>
       <a
+        tabIndex={tabIndex}
         className={buttonVariants({ size: "sm" })}
         href={githubProfile}
         target="_blank"
@@ -49,6 +58,7 @@ export function PortfolioLinks() {
         <ArrowUpRight />
       </a>
       <a
+        tabIndex={tabIndex}
         href={localizeHref("/", { locale: language })}
         hrefLang={language}
         aria-label={language === "en" ? "English" : "Français"}
@@ -66,12 +76,12 @@ export function PortfolioLinks() {
   );
 }
 
-interface ViewSwitchProps {
+interface ViewSwitchProps extends ControlProps {
   list: boolean;
   onChange: (list: boolean) => void;
 }
 
-export function ViewSwitch({ list, onChange }: ViewSwitchProps) {
+export function ViewSwitch({ list, onChange, tabIndex }: ViewSwitchProps) {
   return (
     <div
       role="group"
@@ -84,6 +94,7 @@ export function ViewSwitch({ list, onChange }: ViewSwitchProps) {
       ].map(({ label, Icon, value }) => (
         <Button
           key={label}
+          tabIndex={tabIndex}
           variant={list === value ? "default" : "ghost"}
           aria-pressed={list === value}
           aria-label={label}

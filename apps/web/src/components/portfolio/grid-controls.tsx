@@ -10,6 +10,7 @@ export const minZoom = 70;
 const maxZoom = 140;
 
 interface GridControlsProps {
+  primary: boolean;
   onOpen: OpenItem;
   onViewChange: (list: boolean) => void;
   zoom: number;
@@ -18,23 +19,31 @@ interface GridControlsProps {
 }
 
 export function GridControls({
+  primary,
   onOpen,
   onViewChange,
   zoom,
   onZoom,
   onReset,
 }: GridControlsProps) {
+  // All copies respond to clicks, but only the nearest one is a tab stop.
+  const tabIndex = primary ? 0 : -1;
   return (
     <>
       <Card className="project-art aspect-4/3 w-full items-center gap-0 border-input p-0">
         <div className="flex flex-1 flex-col items-center justify-center gap-[4cqw]">
-          <ProfileButton onOpen={onOpen} />
-          <PortfolioLinks />
+          <ProfileButton onOpen={onOpen} tabIndex={tabIndex} />
+          <PortfolioLinks tabIndex={tabIndex} />
         </div>
         <div className="flex w-full items-center justify-between border-t border-input p-[3cqw]">
-          <ViewSwitch list={false} onChange={onViewChange} />
+          <ViewSwitch
+            list={false}
+            onChange={onViewChange}
+            tabIndex={tabIndex}
+          />
           <div className="flex items-center">
             <Button
+              tabIndex={tabIndex}
               variant="ghost"
               size="icon-sm"
               className="@max-[22rem]/tile:size-8"
@@ -48,6 +57,7 @@ export function GridControls({
               {zoom}%
             </output>
             <Button
+              tabIndex={tabIndex}
               variant="ghost"
               size="icon-sm"
               className="@max-[22rem]/tile:size-8"
@@ -59,6 +69,7 @@ export function GridControls({
             </Button>
           </div>
           <Button
+            tabIndex={tabIndex}
             variant="ghost"
             size="icon-sm"
             className="@max-[22rem]/tile:size-8"

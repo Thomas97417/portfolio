@@ -28,51 +28,61 @@ test("the project pattern keeps neighboring tiles distinct", () => {
   }
 });
 
-test("the controls start in the center, leaving all seven projects accessible", () => {
+test("controls repeat every four cells with a two-cell offset between rows", () => {
   const center = { column: 0, row: 0 };
-  const { controls, tiles, primary } = gridLayout(
+  const { controls, nearestControl } = gridLayout(
     center,
     4,
-    3,
+    4,
     projects.length,
   );
-  expect(controls).toEqual(center);
-  expect(tiles).toHaveLength(62);
-  expect(tiles).not.toContainEqual(controls);
+  expect(nearestControl).toEqual(center);
+  expect(
+    controls.filter((cell) => cell.column === 0).map((cell) => cell.row),
+  ).toEqual([-4, 0, 4]);
+  expect(
+    controls.filter((cell) => cell.row === 0).map((cell) => cell.column),
+  ).toEqual([-4, 0, 4]);
+  expect(
+    controls.filter((cell) => cell.row === 2).map((cell) => cell.column),
+  ).toEqual([-2, 2]);
   expect(projectIndex({ column: 0, row: 1 }, projects.length)).toBe(0);
-  const indices = Array.from(primary, (cell) =>
-    projectIndex(cell, projects.length),
-  );
-  expect(indices.sort()).toEqual(projects);
 });
 
-test("the controls wrap offscreen without hiding a project on vertical scroll", () => {
-  for (const rows of [2, 3, 4, 5]) {
-    const indices = new Set();
-    let last;
-    for (let row = 0; row <= 24; row++) {
-      const center = { column: 0, row };
-      const { controls, tiles, primary } = gridLayout(
-        center,
-        3,
-        rows,
-        projects.length,
+test("every position has one nearest control card and seven accessible projects", () => {
+  for (const center of gridCells({ column: 0, row: 0 }, 4, 4)) {
+    const { controls, nearestControl, tiles, primary } = gridLayout(
+      center,
+      2,
+      2,
+      projects.length,
+    );
+    const distance = ({ column, row }) =>
+      Math.hypot(
+        column - center.column,
+        row + stagger(column) - center.row - stagger(center.column),
       );
-      expect(tiles).not.toContainEqual(controls);
-      expect(primary.size).toBe(projects.length);
-      if (last && last.row !== controls.row) {
-        expect(Math.abs(last.row - (row - 1))).toBeGreaterThanOrEqual(rows);
-        expect(Math.abs(controls.row - row)).toBeGreaterThanOrEqual(rows);
-      }
-      if (controls.row === row) {
-        if (last) expect([...indices].sort()).toEqual(projects);
-        indices.clear();
-      } else {
-        indices.add(projectIndex(center, projects.length));
-      }
-      last = controls;
-    }
+    expect(controls).toContain(nearestControl);
+    expect(distance(nearestControl)).toBe(Math.min(...controls.map(distance)));
+    expect(distance(nearestControl)).toBeLessThanOrEqual(2);
+    expect(new Set([...tiles, ...controls])).toEqual(
+      new Set(gridCells(center, 2, 2)),
+    );
+    const indices = Array.from(primary, (cell) =>
+      projectIndex(cell, projects.length),
+    );
+    expect(indices.sort()).toEqual(projects);
   }
+});
+
+test("equidistant cards favor the longer axis without moving any tiles", () => {
+  const center = { column: 0, row: 2 };
+  const portrait = gridLayout(center, 3, 4, projects.length);
+  const landscape = gridLayout(center, 4, 3, projects.length);
+  expect(portrait.nearestControl.column).toBe(center.column);
+  expect(landscape.nearestControl.row).toBe(center.row);
+  expect(landscape.controls).toContainEqual(portrait.nearestControl);
+  expect(portrait.controls).toContainEqual(landscape.nearestControl);
 });
 
 test("screen readers get one copy per project as the collection changes", () => {
@@ -87,12 +97,18 @@ test("screen readers get one copy per project as the collection changes", () => 
   }
 });
 
-test("vertical scrolling reaches every project in a single column", () => {
-  for (const column of [-1, 0, 1]) {
-    const indices = projects.map((row) =>
-      projectIndex({ column, row }, projects.length),
+test("vertical scrolling still reaches every project in every column", () => {
+  for (const column of [-2, -1, 0, 1, 2]) {
+    const { tiles } = gridLayout(
+      { column, row: 0 },
+      2,
+      projects.length,
+      projects.length,
     );
-    expect(indices.sort()).toEqual(projects);
+    const indices = tiles
+      .filter((cell) => cell.column === column)
+      .map((cell) => projectIndex(cell, projects.length));
+    expect([...new Set(indices)].sort()).toEqual(projects);
   }
 });
 

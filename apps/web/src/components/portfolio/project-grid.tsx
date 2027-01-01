@@ -34,7 +34,7 @@ export function ProjectGrid({
   const [zoom, setZoom] = useState(100);
   const [center, setCenter] = useState({ column: 0, row: 0 });
   const [range, setRange] = useState({ columns: 2, rows: 2 });
-  const { controls, tiles, primary } = gridLayout(
+  const { controls, nearestControl, tiles, primary } = gridLayout(
     center,
     range.columns,
     range.rows,
@@ -52,11 +52,11 @@ export function ProjectGrid({
     };
   }
 
-  function reset() {
+  function reset(cell: Cell) {
     setZoom(100);
-    motion.current?.recenter(controls);
+    motion.current?.recenter(cell);
   }
-  const onHome = useEffectEvent(reset);
+  const onHome = useEffectEvent(() => reset(nearestControl));
 
   useLayoutEffect(() => {
     const grid = plane.current!;
@@ -124,27 +124,31 @@ export function ProjectGrid({
             } as CSSProperties
           }
         >
-          <div
-            className="grid-cell grid-controls @container/tile"
-            style={position(controls)}
-            onFocus={(event) => {
-              // Tab can reach the controls even after they've moved offscreen.
-              if (
-                !isCurrent(controls) &&
-                event.target.matches(":focus-visible")
-              ) {
-                motion.current?.recenter(controls, 0);
-              }
-            }}
-          >
-            <GridControls
-              onOpen={onOpen}
-              onViewChange={onViewChange}
-              zoom={zoom}
-              onZoom={setZoom}
-              onReset={reset}
-            />
-          </div>
+          {controls.map((cell) => (
+            <div
+              key={`${cell.column}:${cell.row}`}
+              className="grid-cell grid-controls @container/tile"
+              style={position(cell)}
+              aria-hidden={cell !== nearestControl}
+              onFocus={(event) => {
+                if (
+                  !isCurrent(cell) &&
+                  event.target.matches(":focus-visible")
+                ) {
+                  motion.current?.recenter(cell, 0);
+                }
+              }}
+            >
+              <GridControls
+                primary={cell === nearestControl}
+                onOpen={onOpen}
+                onViewChange={onViewChange}
+                zoom={zoom}
+                onZoom={setZoom}
+                onReset={() => reset(cell)}
+              />
+            </div>
+          ))}
           {tiles.map((cell) => (
             <ProjectTile
               key={`${cell.column}:${cell.row}`}

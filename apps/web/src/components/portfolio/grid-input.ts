@@ -22,9 +22,10 @@ export function focusCurrentCell(plane: HTMLElement) {
   const project = plane.querySelector<HTMLButtonElement>(
     ".project-tile[tabindex='0']",
   );
-  if (!project && plane.querySelector(".grid-controls:focus-within")) return;
+  const controls = plane.querySelector(".grid-controls[aria-hidden='false']");
+  if (!project && controls?.matches(":focus-within")) return;
   const current =
-    project ?? plane.querySelector<HTMLButtonElement>(".profile-button");
+    project ?? controls?.querySelector<HTMLButtonElement>(".profile-button");
   current?.focus({ preventScroll: true });
 }
 
@@ -46,11 +47,12 @@ export function bindGridInput(
       skipClick = motion.isGliding();
       motion.stop();
       const target = event.target as HTMLElement;
+      if (target.closest(".grid-cell[aria-hidden='true']"))
+        event.preventDefault();
       if (target.closest(".grid-controls :is(button, a)")) {
         skipClick = false;
         return;
       }
-      if (target.ariaHidden === "true") event.preventDefault();
       target.setPointerCapture(event.pointerId);
       const { width, height } = plane.getBoundingClientRect();
       drag = {
