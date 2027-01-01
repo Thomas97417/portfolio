@@ -2,17 +2,19 @@
 
 ## Galeries des projets
 
-Les visuels de chaque fonctionnalité sont servis depuis `apps/web/public/portfolio/<slug>/<image>.webp`. Leur ordre et leurs légendes sont définis dans [project-features.ts](../apps/web/src/components/portfolio/project-features.ts) et les [catalogues français et anglais](../apps/web/messages). Les captures conservent la langue de l’interface d’origine.
+Chaque galerie commence par `hero.webp`, qui montre l’accueil du projet. Les vues suivantes illustrent chacune une fonctionnalité. Pour un élément précis, comme la palette de Clik, cadrer la capture sur l’outil et le résultat de son utilisation. Le format conseillé est de 8:5. La galerie conserve les proportions des images.
+
+Les visuels sont servis depuis `apps/web/public/portfolio/<slug>/<image>.webp`. Leur ordre et leurs légendes sont définis dans [project-features.ts](../apps/web/src/components/portfolio/project-features.ts) et les [catalogues français et anglais](../apps/web/messages). Les captures conservent la langue de l’interface d’origine.
 
 | Projet | Origine des visuels |
 | --- | --- |
-| Toma Stack | [Espace de travail de démonstration](images/premiers-projets.webp), puis écrans de connexion et palette de commandes de la version locale du starter. |
-| Clik | Atelier 3D, galerie et défi du jour sur [clik.build](https://clik.build/). |
-| Trame | [Illustrations originales](https://github.com/Thomas97417/easy-comics/tree/main/apps/web/public/comic/atelier) pour les cases, les bulles et la publication. |
-| Fugace | Étapes du partage et saisie du code de transfert sur [fugace.link](https://fugace.link/). |
-| Metadata Reader | Lecture et nettoyage sur [Metadata Reader](https://www.metadata-reader.com/), avec des images de démonstration contenant des paramètres d’exemple. |
-| KSCAN | Recherche d’offres et présentation publique de la comparaison avec le CV et du suivi des candidatures sur [KSCAN](https://kscan.io/fr). |
-| The Page | Composants de [The Page](https://github.com/Thomas97417/the-page) exécutés localement avec cinquante mots de démonstration, sans achat. |
+| Toma Stack | Accueil, services, connexion, édition et palette de commandes du starter local, avec un [espace de travail de démonstration](images/premiers-projets.webp). |
+| Clik | Accueil interactif, atelier 3D, choix de couleur, vue de dessus, galerie et défi sur [clik.build](https://clik.build/). |
+| Trame | Accueil, choix du format, scénario et essai guidé de « La Cité d’Apex » exécutés localement. Les [illustrations de l’atelier](https://github.com/Thomas97417/easy-comics/tree/main/apps/web/public/comic/atelier) montrent les cases, les calques et la publication. |
+| Fugace | Accueil et réception sur [fugace.link](https://fugace.link/). Les trois étapes du partage sont cadrées séparément à partir des composants de démonstration du site. |
+| Metadata Reader | Accueil, import, lecture et nettoyage sur [Metadata Reader](https://www.metadata-reader.com/), avec des images de démonstration contenant des paramètres d’exemple. |
+| KSCAN | Accueil, recherche, offre, profil d’entreprise et présentation publique de la comparaison avec le CV et du suivi des candidatures sur [KSCAN](https://kscan.io/fr). |
+| The Page | Le texte collectif constitue l’accueil de [The Page](https://github.com/Thomas97417/the-page). Les composants de lecture, de rédaction et de sélection du pays sont exécutés localement avec cinquante mots de démonstration, sans achat. |
 
 ## Couvertures et profil
 

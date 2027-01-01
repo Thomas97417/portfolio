@@ -5,7 +5,8 @@ import { m } from "@/paraglide/messages.js";
 import { getLocale } from "@/paraglide/runtime.js";
 import { kscan, type Project } from "./projects";
 
-type Mission = Pick<Project, "title" | "website" | "description" | "stack"> & {
+type Mission = Pick<Project, "title" | "website" | "description"> & {
+  stack: string[];
   start: string;
   end: string;
   logo: ReactNode;

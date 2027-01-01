@@ -19,10 +19,16 @@ test("freelance missions have chronological dates and bilingual descriptions", (
   }
 });
 
+test("gallery lengths vary with the project", () => {
+  const counts = projects.map(({ slug }) => projectFeatures[slug].length);
+  expect(new Set(counts).size).toBeGreaterThan(1);
+});
+
 for (const project of projects) {
   test(`${project.title} has distinct visuals and bilingual feature captions`, async () => {
     const features = projectFeatures[project.slug];
-    expect(features.length).toBeGreaterThan(1);
+    expect(features[0].image).toBe("hero");
+    expect(features.length).toBeGreaterThan(3);
     expect(new Set(features.map((feature) => feature.image)).size).toBe(
       features.length,
     );

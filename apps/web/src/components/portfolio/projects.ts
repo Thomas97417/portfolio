@@ -1,6 +1,7 @@
 import { appConfig } from "@/lib/app";
 import { m } from "@/paraglide/messages.js";
 import type { projectFeatures } from "./project-features";
+import type { Technology } from "./stack-icon";
 
 export const githubProfile = "https://github.com/Thomas97417";
 
@@ -8,17 +9,16 @@ interface Details {
   title: string;
   category: () => string;
   description: () => string;
+  stack: Technology[];
   github?: string;
   website?: string;
 }
 
 export type Project = Details & {
   slug: keyof typeof projectFeatures;
-  stack: string[];
 };
 type Profile = Details & {
   avatar: string;
-  stack: { name: string; icon: string }[];
 };
 export type PortfolioItem = Project | Profile;
 
@@ -27,12 +27,7 @@ export const profile: Profile = {
   avatar: "/portfolio/thomas.jpg",
   category: m.home_tagline,
   description: m.portfolio_profile_description,
-  stack: [
-    { name: "TypeScript", icon: "typescript" },
-    { name: "React", icon: "react_light" },
-    { name: "TanStack Start", icon: "tanstack" },
-    { name: "Convex", icon: "convex" },
-  ],
+  stack: ["TypeScript", "React", "TanStack Start", "Convex"],
   github: githubProfile,
 };
 
