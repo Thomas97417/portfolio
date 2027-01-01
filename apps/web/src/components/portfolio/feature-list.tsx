@@ -48,14 +48,14 @@ export function FeatureList({ features, index, onSelect }: FeatureListProps) {
           ref={i === index ? selected : null}
           aria-pressed={i === index}
           onClick={() => onSelect(i)}
-          className="feature-option group flex min-w-0 cursor-pointer items-center gap-3 rounded-lg text-left text-[0.9375rem] leading-tight font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground"
+          className="feature-option group relative flex min-w-0 cursor-pointer items-center gap-3 rounded-tl-md text-left text-[0.9375rem] leading-tight font-medium text-muted-foreground outline-offset-2 outline-foreground transition-colors hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground"
         >
           <img
             src={feature.src}
             alt=""
             draggable={false}
             fetchPriority="low"
-            className="aspect-8/5 w-full shrink-0 rounded-md bg-muted object-contain ring-1 ring-foreground/10 transition-shadow group-hover:ring-foreground/40 group-aria-pressed:ring-2 group-aria-pressed:ring-ring group-aria-pressed:ring-offset-2 group-aria-pressed:ring-offset-card"
+            className="aspect-8/5 w-full shrink-0 rounded-tl-[inherit] bg-muted object-contain opacity-75 -outline-offset-1 outline-1 outline-foreground/10 transition-opacity group-hover:opacity-100 group-aria-pressed:opacity-100"
           />
           <span className="max-[60rem]:sr-only">{feature.title}</span>
         </button>

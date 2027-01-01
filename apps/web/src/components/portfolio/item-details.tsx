@@ -6,42 +6,48 @@ import { buttonVariants } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages.js";
-import {
-  FreelanceTimeline,
-  ProfileHeading,
-  ProfileStack,
-} from "./profile-details";
+import { FreelanceTimeline, ProfileHeading } from "./profile-details";
 import type { PortfolioItem } from "./projects";
 import { StackIcon } from "./stack-icon";
 
 function ItemSummary({ item }: { item: PortfolioItem }) {
+  const isProfile = "avatar" in item;
+
   return (
     <div className="item-summary">
       <Dialog.Description className="text-[0.96875rem] leading-relaxed text-foreground/80">
         {item.description()}
       </Dialog.Description>
-      {"slug" in item ? (
-        <ul
-          aria-label={m.tech_stack()}
-          className={cn(
-            "mt-4 flex flex-wrap gap-2",
-            item.stack.length > 3 &&
-              "min-[22rem]:grid min-[22rem]:w-fit min-[22rem]:grid-cols-[auto_auto]",
-          )}
-        >
-          {item.stack.map((tech) => (
-            <li
-              className="inline-flex items-center gap-2 rounded-[0.5rem] border border-foreground/10 bg-foreground/4 py-1.5 pr-2.5 pl-2 text-[0.8125rem] leading-4 font-medium tracking-tight whitespace-nowrap"
-              key={tech}
-            >
-              <StackIcon name={tech} className="size-4 shrink-0" />
-              {tech}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <ProfileStack />
+      {isProfile && (
+        <h3 className="mt-7 hidden border-t border-input pt-6 text-[0.9375rem] font-semibold tracking-tight sm:block">
+          {m.tech_stack()}
+        </h3>
       )}
+      <ul
+        aria-label={m.tech_stack()}
+        className={cn(
+          "mt-4 flex-wrap gap-3 sm:gap-3.5",
+          item.stack.length > 3
+            ? "grid grid-cols-[repeat(2,minmax(max-content,1fr))]"
+            : "flex",
+          isProfile &&
+            "max-sm:grid-cols-2 max-sm:gap-1.5 min-[22.5rem]:max-sm:flex",
+        )}
+      >
+        {item.stack.map((name) => (
+          <li
+            key={name}
+            className={cn(
+              "flex items-center gap-2 text-sm font-medium sm:gap-2.5",
+              isProfile &&
+                "max-sm:justify-center max-sm:rounded-full max-sm:bg-muted max-sm:px-2 max-sm:py-1.5 max-sm:text-xs max-sm:*:hidden",
+            )}
+          >
+            <StackIcon name={name} className="size-4 shrink-0 sm:size-5" />
+            {name}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
