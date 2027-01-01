@@ -38,6 +38,7 @@ export function ProjectList({ onOpen, onViewChange }: ProjectListProps) {
               className="aspect-4/3 w-[clamp(4rem,9.5dvh,8rem)] rounded-xl transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
               src={`/portfolio/${project.slug}.webp`}
               alt=""
+              style={{ viewTransitionName: `project-${project.slug}` }}
             />
             <span className="flex flex-1 flex-col gap-1 md:flex-row md:items-center md:justify-between">
               <span className="text-xl font-semibold tracking-[-0.05em] sm:text-3xl">

@@ -36,11 +36,79 @@
     0 6px 18px #00000006;
 }
 
-.portfolio-list {
-  animation: list-in 360ms var(--ease-out);
+.project-grid[data-visible="true"] {
+  view-transition-name: portfolio-grid;
 }
 
-@keyframes list-in {
+.portfolio-list {
+  view-transition-name: portfolio-list;
+}
+
+.project-grid[data-visible="true"]
+  .grid-controls[aria-hidden="false"]
+  .profile-avatar,
+.portfolio-list .profile-avatar {
+  view-transition-name: portfolio-avatar;
+}
+
+.project-tile img {
+  view-transition-class: portfolio-cover;
+}
+
+.portfolio-list button > img {
+  view-transition-class: portfolio-cover list-cover;
+}
+
+::view-transition-group(portfolio-avatar),
+::view-transition-group(.portfolio-cover) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+::view-transition-group(portfolio-avatar) {
+  z-index: 2;
+}
+
+::view-transition-group(.portfolio-cover) {
+  z-index: 1;
+  clip-path: inset(0 round calc(var(--radius) * 1.25));
+}
+
+/* Use the larger grid snapshot while the cover travels in either direction. */
+::view-transition-old(.portfolio-cover),
+::view-transition-new(.portfolio-cover) {
+  animation-duration: 100ms;
+  animation-fill-mode: both;
+}
+
+::view-transition-old(.list-cover),
+::view-transition-new(.list-cover) {
+  animation-delay: 400ms;
+}
+
+::view-transition-old(portfolio-grid),
+::view-transition-old(portfolio-list) {
+  animation-duration: 160ms;
+}
+
+::view-transition-new(portfolio-grid),
+::view-transition-new(portfolio-list) {
+  animation: portfolio-view-in 300ms 180ms ease-out both;
+}
+
+@supports not (view-transition-name: none) {
+  .project-grid {
+    transition:
+      opacity 300ms,
+      visibility 300ms;
+  }
+
+  .portfolio-list {
+    animation: portfolio-view-in 360ms var(--ease-out);
+  }
+}
+
+@keyframes portfolio-view-in {
   from {
     opacity: 0;
     transform: translateY(0.75rem);

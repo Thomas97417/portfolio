@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { flushSync } from "react-dom";
 
 import { Dialog } from "@/components/ui/dialog";
 import { PortfolioDialog } from "./portfolio-dialog";
@@ -20,15 +21,29 @@ export function Portfolio() {
     setOpen(true);
   };
 
+  function changeView(nextList: boolean) {
+    if (list === nextList) return;
+    if (
+      !document.startViewTransition ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setList(nextList);
+      return;
+    }
+
+    // Commit the new layout before the browser captures the destination.
+    document.startViewTransition(() => flushSync(() => setList(nextList)));
+  }
+
   return (
     <div className="portfolio fixed inset-0 isolate overflow-clip bg-background text-foreground">
       <ProjectGrid
         visible={!list}
         paused={Boolean(selection)}
         onOpen={openItem}
-        onViewChange={setList}
+        onViewChange={changeView}
       />
-      {list && <ProjectList onOpen={openItem} onViewChange={setList} />}
+      {list && <ProjectList onOpen={openItem} onViewChange={changeView} />}
       <Dialog.Root
         open={open}
         onOpenChange={setOpen}
