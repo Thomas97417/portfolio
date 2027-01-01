@@ -46,14 +46,22 @@
   grid-area: caption;
 }
 
-.feature-list {
+.feature-scroll {
   grid-area: features;
-  position: relative;
   min-width: 0;
-  overflow: auto;
+}
+
+.feature-list {
+  position: relative;
   overscroll-behavior: contain;
   padding: 0.25rem;
   gap: 0.75rem;
+}
+
+.feature-option[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
 }
 
 /* Place the arrows on either side of the thumbnails on smaller screens. */
@@ -85,16 +93,23 @@
 
   .feature-list {
     display: flex;
+    padding-bottom: 0.5rem;
     overscroll-behavior-y: auto;
     scroll-snap-type: x proximity;
-    scrollbar-width: none;
   }
 
   .feature-option {
     /* Show three complete thumbnails at a time, with two gaps between them. */
     flex: 0 0 calc((100% - 1.5rem) / 3);
     min-height: 2.5rem;
+    justify-content: center;
     scroll-snap-align: center;
+  }
+
+  .feature-option::after {
+    bottom: -0.5rem;
+    width: 1.5rem;
+    height: 3px;
   }
 
   .project-caption {
@@ -190,21 +205,42 @@
     margin-inline: 0.25rem var(--inset);
   }
 
-  .feature-list {
-    /* Fill the features grid cell without letting more rows enlarge the dialog. */
-    position: absolute;
-    inset: 0;
+  .feature-scroll {
+    /* Fit four rows, their three gaps and space for the focus outline. */
+    --row-gap: 0.5rem;
+    contain: size;
+    align-self: center;
+    height: min(100%, 4 * 3.75rem + 3 * var(--row-gap) + 0.5rem);
     margin-inline: calc(var(--inset) - 0.25rem);
+  }
+
+  .feature-list {
     display: grid;
-    grid-auto-rows: minmax(2.375rem, 4rem);
+    height: 100%;
+    grid-auto-rows: calc((100% - 3 * var(--row-gap)) / 4);
     align-content: safe center;
-    gap: 0.4375rem;
-    scrollbar-width: thin;
-    scrollbar-color: var(--input) transparent;
+    gap: var(--row-gap);
+    scroll-padding-block: 0.25rem;
+    scroll-snap-type: y mandatory;
+  }
+
+  .feature-option {
+    padding-right: 1rem;
+    scroll-snap-align: start;
+  }
+
+  .feature-option[aria-pressed="true"] {
+    background: var(--muted);
+  }
+
+  .feature-option::after {
+    right: 0;
+    width: 3px;
+    height: 1.5rem;
   }
 
   .feature-option img {
-    height: calc(100% - 0.25rem);
+    height: 100%;
     width: auto;
   }
 }
