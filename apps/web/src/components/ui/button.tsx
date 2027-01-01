@@ -12,23 +12,14 @@ const buttonVariants = cva(
           "border-transparent bg-primary text-primary-foreground shadow-surface hover:bg-primary/90 hover:shadow-md",
         outline:
           "border-input bg-card hover:border-primary/40 hover:bg-accent aria-expanded:bg-accent",
-        secondary:
-          "border-transparent bg-secondary text-secondary-foreground hover:bg-primary/15",
         ghost:
           "border-transparent hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent",
-        destructive:
-          "border-transparent bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:outline-destructive",
-        link: "border-transparent text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "h-11 gap-2 px-5",
-        xs: "h-8 gap-1 px-3 text-xs",
         sm: "h-9 gap-1.5 px-4 text-[0.8125rem]",
-        lg: "h-12 gap-2.5 px-6 text-[0.9375rem]",
         icon: "size-10",
-        "icon-xs": "size-8",
         "icon-sm": "size-9",
-        "icon-lg": "size-12",
       },
     },
     defaultVariants: {

@@ -7,12 +7,7 @@
     "check-types": "tsc --noEmit"
   },
   "exports": {
-    "./backend": "./src/backend.ts",
     "./web": "./src/web.ts"
-  },
-  "dependencies": {
-    "@t3-oss/env-core": "^0.13.11",
-    "zod": "catalog:"
   },
   "devDependencies": {
     "@my-better-t-app/config": "workspace:*",

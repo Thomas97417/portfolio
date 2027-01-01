@@ -1,13 +1,11 @@
 :root {
   --scenery: url("/alpine-day.webp");
   --sky: #fff0d9;
-  --studio: url("/studio-day.webp");
 }
 
 .dark {
   --scenery: url("/alpine-night.webp");
   --sky: #092b34;
-  --studio: url("/studio-night.webp");
 }
 
 @layer components {
@@ -25,28 +23,6 @@
     background-position: 45% 50%;
   }
 
-  .landscape-compact {
-    background-position: right 47%;
-    background-size:
-      100% 100%,
-      auto 130%;
-    background-repeat: no-repeat;
-  }
-
-  .studio {
-    background: var(--sky) var(--studio) center 38% / cover no-repeat;
-  }
-
-  .landscape-detail {
-    background: var(--sky) var(--scenery) 84% center / cover no-repeat;
-  }
-
-  @media (max-width: 63.99rem) {
-    .studio {
-      background-position: center 28%;
-    }
-  }
-
   @media (max-width: 55rem) {
     .landscape {
       --scene-height: clamp(13rem, 54vw, 21rem);
@@ -58,9 +34,6 @@
         100% var(--scene-height),
         auto var(--scene-height);
       background-repeat: no-repeat;
-    }
-    .landscape-compact {
-      --scene-height: clamp(10rem, 45vw, 16rem);
     }
   }
 }

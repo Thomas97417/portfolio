@@ -1,4 +1,4 @@
-import { appConfig } from "@/lib/app";
+import { appConfig } from "@my-better-t-app/config/app";
 import { m } from "@/paraglide/messages.js";
 import type { projectFeatures } from "./project-features";
 import type { Technology } from "./stack-icon";

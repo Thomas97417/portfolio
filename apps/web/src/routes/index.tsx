@@ -1,7 +1,7 @@
+import { appConfig } from "@my-better-t-app/config/app";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Portfolio } from "@/components/portfolio/portfolio";
-import { appConfig } from "@/lib/app";
 import { publicMeta } from "@/lib/seo";
 import { m } from "@/paraglide/messages.js";
 

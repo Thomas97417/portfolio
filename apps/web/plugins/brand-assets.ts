@@ -95,14 +95,6 @@ export function brandAssets(): Plugin {
           .png()
           .toFile(join(output, `icon-${size}.png`));
       }
-      // Frame the cabin and the sun or moon in a wide, double-resolution banner.
-      for (const scene of ["day", "night"]) {
-        await sharp(join(publicDir, `alpine-${scene}.webp`))
-          .resize(1380, 552, { position: "right" })
-          .extract({ left: 276, top: 48, width: 1104, height: 414 })
-          .jpeg({ quality: 84 })
-          .toFile(join(output, `email-${scene}.jpg`));
-      }
       for (const [locale, catalog] of catalogs) {
         const suffix =
           locale === languageSettings.baseLocale ? "" : `-${locale}`;

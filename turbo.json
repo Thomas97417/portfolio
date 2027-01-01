@@ -3,13 +3,7 @@
   "ui": "tui",
   "tasks": {
     "build": {
-      "env": [
-        "VITE_CONVEX_URL",
-        "VITE_CONVEX_SITE_URL",
-        "VITE_SITE_URL",
-        "VITE_PUBLIC_POSTHOG_KEY",
-        "VITE_PUBLIC_POSTHOG_HOST"
-      ],
+      "env": ["VITE_SITE_URL"],
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**"]
@@ -18,11 +12,7 @@
       "dependsOn": ["^check-types"]
     },
     "dev": {
-      "passThroughEnv": ["VITE_*"],
-      "cache": false,
-      "persistent": true
-    },
-    "dev:setup": {
+      "passThroughEnv": ["VITE_SITE_URL"],
       "cache": false,
       "persistent": true
     }

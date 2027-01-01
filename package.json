@@ -7,27 +7,17 @@
       "packages/*"
     ],
     "catalog": {
-      "dotenv": "^18.0.10",
-      "zod": "^4.6.7",
-      "typescript": "^7.0.2",
-      "convex": "^1.51.2",
-      "better-auth": "1.7.30",
-      "@convex-dev/better-auth": "^0.13.1"
+      "typescript": "^7.0.2"
     }
   },
   "type": "module",
   "scripts": {
-    "setup": "bun scripts/setup.mjs",
     "dev": "turbo dev",
     "build": "turbo build",
     "start": "bun run --filter web start",
     "check-types": "turbo check-types",
     "dev:web": "turbo -F web dev",
-    "dev:server": "turbo -F @my-better-t-app/backend dev",
-    "dev:setup": "turbo -F @my-better-t-app/backend dev:setup"
-  },
-  "dependencies": {
-    "dotenv": "catalog:"
+    "test": "bun run --filter web test"
   },
   "devDependencies": {
     "@my-better-t-app/config": "workspace:*",

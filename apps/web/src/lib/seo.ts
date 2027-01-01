@@ -1,22 +1,21 @@
+import { appConfig } from "@my-better-t-app/config/app";
+import { parseSiteOrigin } from "@my-better-t-app/env/web";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestUrl } from "@tanstack/react-start/server";
-import { env } from "@my-better-t-app/env/web";
 import {
   baseLocale,
   getLocale,
   locales,
   localizeUrl,
 } from "@/paraglide/runtime.js";
-import { appConfig } from "./app";
 
+const configuredOrigin = parseSiteOrigin(import.meta.env.VITE_SITE_URL);
 const requestOrigin = createIsomorphicFn()
   .server(() => getRequestUrl().origin)
   .client(() => window.location.origin);
 
 export function siteOrigin() {
-  return env.VITE_SITE_URL
-    ? new URL(env.VITE_SITE_URL).origin
-    : requestOrigin();
+  return configuredOrigin ?? requestOrigin();
 }
 
 export function publicMeta(path: string, title: string, description: string) {
