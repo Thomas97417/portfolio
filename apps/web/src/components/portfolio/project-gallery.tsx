@@ -4,6 +4,7 @@ import { useRef, type Touch, type TouchEvent } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { m } from "@/paraglide/messages.js";
+import { FeatureList } from "./feature-list";
 import { GalleryControls } from "./gallery-controls";
 import { ImageViewer } from "./image-viewer";
 import { projectFeatures } from "./project-features";
@@ -51,7 +52,7 @@ export function ProjectGallery({
         <Dialog.Root>
           <Dialog.Trigger
             aria-label={m.portfolio_enlarge({ title: current.title })}
-            className="project-preview grid w-full touch-pan-y touch-pinch-zoom cursor-zoom-in items-center overflow-hidden bg-muted -outline-offset-4 select-none"
+            className="project-preview grid aspect-8/5 w-full touch-pan-y touch-pinch-zoom cursor-zoom-in overflow-hidden bg-muted -outline-offset-4 select-none"
             onTouchStart={(event) => {
               touch.current =
                 event.touches.length === 1 ? event.touches[0] : null;
@@ -65,7 +66,8 @@ export function ProjectGallery({
                 alt={feature.title}
                 aria-hidden={i !== index}
                 draggable={false}
-                className="col-start-1 row-start-1 aspect-[auto_8/5] w-full transition-opacity duration-200 aria-hidden:opacity-0"
+                fetchPriority={i === index ? "high" : "low"}
+                className="col-start-1 row-start-1 aspect-8/5 w-full object-contain transition-opacity duration-200 aria-hidden:opacity-0"
               />
             ))}
           </Dialog.Trigger>
@@ -94,9 +96,9 @@ export function ProjectGallery({
             <div
               key={feature.src}
               aria-hidden={i !== index}
-              className="col-start-1 row-start-1 transition-none aria-hidden:invisible"
+              className="col-start-1 row-start-1 transition-none *:transition-none aria-hidden:invisible"
             >
-              <h3 className="text-lg leading-tight font-semibold tracking-tight max-[60rem]:pr-10 sm:text-xl">
+              <h3 className="text-lg leading-tight font-semibold tracking-tight max-[60rem]:pr-21 sm:text-xl">
                 {feature.title}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/75">
@@ -106,29 +108,7 @@ export function ProjectGallery({
           ))}
         </figcaption>
       </figure>
-      <div
-        role="group"
-        aria-label={m.portfolio_features()}
-        className="feature-list"
-      >
-        {features.map((feature, i) => (
-          <button
-            type="button"
-            key={feature.src}
-            aria-pressed={i === index}
-            onClick={() => onSelect(i)}
-            className="feature-option group flex min-w-0 cursor-pointer items-center gap-4 rounded-lg text-left text-[clamp(0.875rem,1.05vw,1rem)] font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground"
-          >
-            <img
-              src={feature.src}
-              alt=""
-              draggable={false}
-              className="aspect-8/5 w-full shrink-0 rounded-[0.6rem] object-cover ring-1 ring-foreground/10 transition-shadow group-hover:ring-foreground/40 group-aria-pressed:ring-2 group-aria-pressed:ring-ring group-aria-pressed:ring-offset-2 group-aria-pressed:ring-offset-card min-[60rem]:w-[clamp(4.5rem,7.5vw,7.5rem)]"
-            />
-            <span className="max-[60rem]:sr-only">{feature.title}</span>
-          </button>
-        ))}
-      </div>
+      <FeatureList features={features} index={index} onSelect={onSelect} />
     </>
   );
 }

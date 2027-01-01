@@ -5,6 +5,7 @@ import { m } from "@/paraglide/messages.js";
 import { FreelanceMissions } from "./freelance-missions";
 import { ProfileAvatar } from "./profile-avatar";
 import { profile } from "./projects";
+import { StackIcon } from "./stack-icon";
 import "./profile-details.css";
 
 export function ProfileHeading() {
@@ -35,16 +36,12 @@ export function ProfileStack() {
         {m.tech_stack()}
       </h3>
       <ul className="mt-4 grid grid-cols-2 gap-1.5 min-[22.5rem]:max-sm:flex min-[22.5rem]:max-sm:flex-wrap sm:grid-cols-[minmax(max-content,1fr)_1fr] sm:gap-3.5">
-        {profile.stack.map(({ name, icon }) => (
+        {profile.stack.map((name) => (
           <li
             key={name}
             className="flex items-center justify-center gap-2.5 rounded-full bg-muted px-2 py-1.5 text-xs font-medium sm:justify-start sm:bg-transparent sm:p-0 sm:text-sm"
           >
-            <img
-              className="hidden size-5 object-contain sm:block"
-              src={`/logos/${icon}.svg`}
-              alt=""
-            />
+            <StackIcon name={name} className="hidden size-5 sm:block" />
             {name}
           </li>
         ))}

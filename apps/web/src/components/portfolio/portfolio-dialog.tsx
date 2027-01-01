@@ -72,7 +72,9 @@ export function PortfolioDialog({
         data-from-grid={fromGrid}
         data-has-cover={hasCover}
         onKeyDownCapture={hasCover ? navigate : undefined}
-        finalFocus={() => (trigger.ariaHidden === "true" ? false : trigger)}
+        finalFocus={() =>
+          trigger.closest('[aria-hidden="true"]') ? false : trigger
+        }
         className="portfolio portfolio-dialog fixed top-1/2 left-1/2 z-50 w-[min(52rem,100%-1.5rem)] -translate-1/2 overflow-hidden rounded-3xl bg-card text-card-foreground shadow-2xl outline-none"
       >
         <Dialog.Close

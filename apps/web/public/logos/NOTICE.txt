@@ -1,3 +1,4 @@
 The product marks identify the respective services and belong to their owners.
 TanStack artwork from @tanstack/router-devtools-core, see tanstack-LICENSE.txt.
+Next.js and Three.js marks from Simple Icons (https://simpleicons.org, CC0 1.0).
 Other marks sourced from the SVGL library (https://svgl.app).

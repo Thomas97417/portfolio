@@ -1,160 +1,112 @@
-import {
-  ArrowUpRight,
-  Hand,
-  LayoutGrid,
-  List,
-  Minus,
-  Plus,
-  Scan,
-} from "lucide-react";
+import { ArrowUpRight, Globe, LayoutGrid, List } from "lucide-react";
 
 import { GitHubIcon } from "@/components/github-icon";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { getLocale, localizeHref } from "@/paraglide/runtime.js";
 import { m } from "@/paraglide/messages.js";
+import { getLocale, localizeHref } from "@/paraglide/runtime.js";
 import { ProfileAvatar } from "./profile-avatar";
 import { githubProfile, profile, type OpenItem } from "./projects";
 
-export function PortfolioHeader({ onOpen }: { onOpen: OpenItem }) {
-  const language = getLocale() === "fr" ? "en" : "fr";
+interface ControlProps {
+  tabIndex?: number;
+}
 
+export function ProfileButton({
+  onOpen,
+  tabIndex,
+}: ControlProps & { onOpen: OpenItem }) {
   return (
-    <header className="portfolio-edge top-0">
-      <h1>
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          aria-label={m.portfolio_profile_open({ name: profile.title })}
-          className="group flex cursor-pointer items-center gap-2.5 rounded-xl text-left sm:gap-3"
-          onClick={(event) => onOpen(profile, event.currentTarget)}
-        >
-          <ProfileAvatar className="size-10 transition-transform group-hover:scale-105 sm:size-12" />
-          <span className="flex flex-col gap-1">
-            <span className="flex items-center gap-1 text-xl leading-none font-bold tracking-[-0.055em] sm:text-[1.4rem]">
-              {profile.title}
-              <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-            <span className="text-xs leading-none font-medium tracking-[-0.015em] text-muted-foreground sm:text-sm">
-              {profile.category()}
-            </span>
-          </span>
-        </button>
-      </h1>
-      <nav
-        className="flex items-center gap-2 sm:gap-5"
-        aria-label={m.navigation()}
+    <h1>
+      <button
+        type="button"
+        tabIndex={tabIndex}
+        aria-haspopup="dialog"
+        aria-label={m.portfolio_profile_open({ name: profile.title })}
+        className="profile-button group flex cursor-pointer items-center gap-2.5 rounded-xl text-left @xs/tile:flex-col @xs/tile:gap-[3cqw]"
+        onClick={(event) => onOpen(profile, event.currentTarget)}
       >
-        <a
-          href={localizeHref("/", { locale: language })}
-          hrefLang={language}
-          aria-label={language === "en" ? "English" : "Français"}
-          className="grid size-10 place-items-center rounded-full text-sm font-semibold uppercase transition-colors hover:bg-accent"
-        >
-          {language}
-        </a>
-        <a
-          className={buttonVariants({
-            className:
-              "h-10 gap-2 px-4 max-[24rem]:size-11 max-[24rem]:px-0 sm:h-11 sm:px-5",
-          })}
-          href={githubProfile}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <GitHubIcon className="size-[1.125rem]" />
-          <span className="max-[24rem]:sr-only">GitHub</span>
-          <ArrowUpRight className="size-4 max-sm:hidden" />
-        </a>
-      </nav>
-    </header>
+        <ProfileAvatar className="pointer-events-none size-10 transition-transform group-hover:scale-105 sm:size-12 @3xs/tile:size-[18cqw]" />
+        <span className="flex flex-col gap-1 @xs/tile:items-center">
+          <span className="flex items-center gap-1 text-xl leading-none font-bold tracking-[-0.055em] sm:text-[1.4rem] @xs/tile:text-[clamp(1.5rem,7cqw,2rem)]">
+            {profile.title}
+            <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+          <span className="text-xs leading-none font-medium tracking-[-0.015em] text-muted-foreground sm:text-sm">
+            {profile.category()}
+          </span>
+        </span>
+      </button>
+    </h1>
   );
 }
 
-interface ToolbarProps {
-  list: boolean;
-  setList: (value: boolean) => void;
-  zoom: number;
-  setZoom: (value: number) => void;
-  onReset: () => void;
+export function PortfolioLinks({ tabIndex }: ControlProps) {
+  const language = getLocale() === "fr" ? "en" : "fr";
+
+  return (
+    <nav className="flex items-center gap-2" aria-label={m.navigation()}>
+      <a
+        tabIndex={tabIndex}
+        className={buttonVariants({ size: "sm" })}
+        href={githubProfile}
+        target="_blank"
+        rel="noopener noreferrer"
+        draggable={false}
+      >
+        <GitHubIcon className="size-4" />
+        GitHub
+        <ArrowUpRight />
+      </a>
+      <a
+        tabIndex={tabIndex}
+        href={localizeHref("/", { locale: language })}
+        hrefLang={language}
+        aria-label={language === "en" ? "English" : "Français"}
+        draggable={false}
+        className={buttonVariants({
+          size: "sm",
+          variant: "outline",
+          className: "px-3 uppercase",
+        })}
+      >
+        <Globe />
+        {language}
+      </a>
+    </nav>
+  );
 }
 
-export const minZoom = 70;
-const maxZoom = 140;
+interface ViewSwitchProps extends ControlProps {
+  list: boolean;
+  onChange: (list: boolean) => void;
+}
 
-export function PortfolioToolbar({
-  list,
-  setList,
-  zoom,
-  setZoom,
-  onReset,
-}: ToolbarProps) {
+export function ViewSwitch({ list, onChange, tabIndex }: ViewSwitchProps) {
   return (
-    <footer className="portfolio-edge bottom-0">
-      {!list && (
-        <div className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground">
-          <Hand className="size-[1.125rem] -rotate-12" strokeWidth={1.75} />
-          <span className="hidden md:inline">{m.portfolio_drag()}</span>
-          <span className="md:hidden">{m.portfolio_swipe()}</span>
-        </div>
-      )}
-      <div
-        role="group"
-        aria-label={m.portfolio_view()}
-        className="portfolio-panel absolute left-1/2 -translate-x-1/2 gap-0.5 p-1"
-      >
-        {[
-          { label: m.portfolio_grid(), Icon: LayoutGrid, value: false },
-          { label: m.portfolio_list(), Icon: List, value: true },
-        ].map(({ label, Icon, value }) => (
-          <Button
-            key={label}
-            variant={list === value ? "default" : "ghost"}
-            aria-pressed={list === value}
-            onClick={() => setList(value)}
-            className="h-10 gap-2 px-4 max-sm:size-10 max-sm:px-0"
-          >
-            <Icon className="size-[1.05rem]" />
-            <span className="max-sm:sr-only">{label}</span>
-          </Button>
-        ))}
-      </div>
-      {!list && (
-        <div className="ml-auto flex items-center gap-2.5">
-          <div className="portfolio-panel hidden p-0.5 sm:flex">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={m.portfolio_zoom_out()}
-              disabled={zoom <= minZoom}
-              onClick={() => setZoom(zoom - 10)}
-            >
-              <Minus />
-            </Button>
-            <output className="w-12 text-center text-sm font-medium tabular-nums">
-              {zoom}%
-            </output>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={m.portfolio_zoom_in()}
-              disabled={zoom >= maxZoom}
-              onClick={() => setZoom(zoom + 10)}
-            >
-              <Plus />
-            </Button>
-          </div>
-          <Button
-            className="portfolio-panel size-[46px] bg-card hover:bg-accent"
-            variant="ghost"
-            size="icon"
-            aria-label={m.portfolio_reset()}
-            title={m.portfolio_reset()}
-            onClick={onReset}
-          >
-            <Scan className="size-[1.15rem]" />
-          </Button>
-        </div>
-      )}
-    </footer>
+    <div
+      role="group"
+      aria-label={m.portfolio_view()}
+      className="flex items-center gap-0.5 rounded-full bg-muted p-1 @max-[22rem]/tile:p-0.5"
+    >
+      {[
+        { label: m.portfolio_grid(), Icon: LayoutGrid, value: false },
+        { label: m.portfolio_list(), Icon: List, value: true },
+      ].map(({ label, Icon, value }) => (
+        <Button
+          key={label}
+          tabIndex={tabIndex}
+          variant={list === value ? "default" : "ghost"}
+          aria-pressed={list === value}
+          aria-label={label}
+          title={label}
+          onClick={() => onChange(value)}
+          size="sm"
+          className="px-3 @max-[22rem]/tile:h-8 @max-[22rem]/tile:px-2 @max-xs/tile:w-8 @max-xs/tile:px-0"
+        >
+          <Icon />
+          <span className="@max-xs/tile:hidden">{label}</span>
+        </Button>
+      ))}
+    </div>
   );
 }

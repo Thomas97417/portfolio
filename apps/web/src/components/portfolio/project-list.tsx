@@ -1,19 +1,30 @@
 import { ArrowUpRight } from "lucide-react";
 import { m } from "@/paraglide/messages.js";
+import { PortfolioLinks, ProfileButton, ViewSwitch } from "./controls";
 import { projects, type OpenItem } from "./projects";
 
-export function ProjectList({ onOpen }: { onOpen: OpenItem }) {
+interface ProjectListProps {
+  onOpen: OpenItem;
+  onViewChange: (list: boolean) => void;
+}
+
+export function ProjectList({ onOpen, onViewChange }: ProjectListProps) {
   return (
     <section
       aria-label={m.projects()}
-      className="portfolio-list absolute inset-x-0 overflow-y-auto overscroll-contain"
+      className="portfolio-list absolute inset-0 overflow-y-auto overscroll-contain"
     >
-      <div className="mx-auto flex min-h-full w-[min(90%,54rem)] flex-col justify-center py-3 sm:py-4">
+      <div className="mx-auto flex min-h-full w-[min(90%,54rem)] flex-col justify-center py-6 sm:py-10">
+        <div className="flex flex-wrap items-center justify-evenly gap-4 border-b border-foreground/15 pb-6 max-sm:flex-col md:justify-between">
+          <ProfileButton onOpen={onOpen} />
+          <PortfolioLinks />
+          <ViewSwitch list onChange={onViewChange} />
+        </div>
         {projects.map((project, index) => (
           <button
             key={project.slug}
             aria-haspopup="dialog"
-            className="group flex w-full cursor-pointer items-center gap-4 border-b border-foreground/15 py-[clamp(0.625rem,1.5dvh,1.5rem)] text-left first:border-t sm:gap-7"
+            className="group flex w-full cursor-pointer items-center gap-4 border-b border-foreground/15 py-[clamp(0.625rem,1.5dvh,1.5rem)] text-left sm:gap-7"
             onClick={(event) => onOpen(project, event.currentTarget)}
           >
             <span className="hidden font-mono text-xs text-muted-foreground sm:inline">

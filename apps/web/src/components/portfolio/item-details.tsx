@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { GitHubIcon } from "@/components/github-icon";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages.js";
 import {
   FreelanceTimeline,
@@ -11,6 +12,7 @@ import {
   ProfileStack,
 } from "./profile-details";
 import type { PortfolioItem } from "./projects";
+import { StackIcon } from "./stack-icon";
 
 function ItemSummary({ item }: { item: PortfolioItem }) {
   return (
@@ -19,12 +21,20 @@ function ItemSummary({ item }: { item: PortfolioItem }) {
         {item.description()}
       </Dialog.Description>
       {"slug" in item ? (
-        <ul className="mt-4 flex flex-wrap gap-1.5">
+        <ul
+          aria-label={m.tech_stack()}
+          className={cn(
+            "mt-4 flex flex-wrap gap-2",
+            item.stack.length > 3 &&
+              "min-[22rem]:grid min-[22rem]:w-fit min-[22rem]:grid-cols-[auto_auto]",
+          )}
+        >
           {item.stack.map((tech) => (
             <li
-              className="rounded-full bg-muted px-2.5 py-1.5 text-xs font-medium sm:px-3"
+              className="inline-flex items-center gap-2 rounded-[0.5rem] border border-foreground/10 bg-foreground/4 py-1.5 pr-2.5 pl-2 text-[0.8125rem] leading-4 font-medium tracking-tight whitespace-nowrap"
               key={tech}
             >
+              <StackIcon name={tech} className="size-4 shrink-0" />
               {tech}
             </li>
           ))}
@@ -90,7 +100,7 @@ export function ItemDetails({
         <div className="item-heading flex items-center">
           <img
             alt=""
-            className="project-cover size-14 shrink-0 rounded-sm object-cover"
+            className="project-cover aspect-4/3 min-w-14 max-w-18 flex-1 rounded-sm object-contain"
             src={`/portfolio/${item.slug}.webp`}
           />
           <div>

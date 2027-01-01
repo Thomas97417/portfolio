@@ -68,7 +68,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio-dialog .item-details,
+  /* Moving the contents inside the scroller would briefly extend its scroll range. */
+  .portfolio-dialog .portfolio-scroll,
   .portfolio-dialog .portfolio-close {
     transition:
       opacity 260ms 100ms,
@@ -77,13 +78,14 @@
 }
 
 .portfolio-dialog:is([data-starting-style], [data-ending-style])
-  :is(.item-details, .portfolio-close),
+  :is(.portfolio-scroll, .portfolio-close),
 .portfolio-backdrop:is([data-starting-style], [data-ending-style]) {
   opacity: 0;
   transition-delay: 0s;
 }
 
-.portfolio-dialog:is([data-starting-style], [data-ending-style]) .item-details {
+.portfolio-dialog:is([data-starting-style], [data-ending-style])
+  .portfolio-scroll {
   translate: 0 1rem;
 }
 

@@ -79,14 +79,8 @@ export function createGridMotion(
       const column = current.column + dx;
       moveTo(column, current.row + dy + stagger(column), 80);
     },
-    recenter(count: number) {
-      // An even number of columns preserves the stagger at equivalent origins.
-      const period = count % 2 === 0 ? count : 2 * count;
-      moveTo(
-        Math.round(x / period) * period,
-        Math.round(y / count) * count,
-        100,
-      );
+    recenter({ column, row }: Cell, decay = 100) {
+      moveTo(column, row + stagger(column), decay);
     },
     isGliding() {
       return Math.hypot(targetX - x, targetY - y) > 0.08;
