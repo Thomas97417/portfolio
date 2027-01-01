@@ -81,7 +81,8 @@
     animation: avatar-hop var(--bounce) both;
   }
 
-  .intro-avatar > img:last-child {
+  .intro-avatar > .profile-availability {
+    pointer-events: none;
     animation: badge-turn var(--bounce) both;
   }
 

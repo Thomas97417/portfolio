@@ -49,7 +49,7 @@ export function bindGridInput(
       const target = event.target as HTMLElement;
       if (target.closest(".grid-cell[aria-hidden='true']"))
         event.preventDefault();
-      if (target.closest(".grid-controls :is(button, a)")) {
+      if (target.closest(".grid-controls :is(button, a, input)")) {
         skipClick = false;
         return;
       }
@@ -150,6 +150,7 @@ export function bindGridInput(
     "keydown",
     (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || drag) return;
+      if (event.target instanceof HTMLInputElement) return;
       if (
         event.target !== document.body &&
         !viewport.contains(event.target as Node)

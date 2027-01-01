@@ -1,5 +1,5 @@
 .project-grid {
-  --tile: clamp(14.5rem, min(25vw, 40dvh), 34rem);
+  --tile: clamp(17rem, min(25vw, 40dvh), 34rem);
   --gap: calc(var(--tile) * 0.2);
   background: radial-gradient(circle, var(--dot) 0.8px, transparent 1px)
     center / 22px 22px;
@@ -90,20 +90,19 @@
 
 @media (max-aspect-ratio: 1/1) {
   .project-grid {
-    --tile: clamp(14rem, 45vw, 23rem);
+    --tile: clamp(17rem, 45vw, 23rem);
   }
 }
 
 @media (max-width: 40rem) {
   .project-grid {
-    --tile: clamp(14rem, min(62vw, 27dvh), 18rem);
+    --tile: clamp(17rem, min(74vw, 35dvh), 19rem);
     --gap: clamp(1.5rem, 3.5dvh, 2rem);
   }
 }
 
 @media (max-height: 31rem) and (orientation: landscape) {
   .project-grid {
-    --tile: 14rem;
     --gap: 2.25rem;
   }
 }

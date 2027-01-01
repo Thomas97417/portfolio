@@ -6,8 +6,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages.js";
+import { PortfolioLinks } from "./portfolio-links";
 import { FreelanceTimeline, ProfileHeading } from "./profile-details";
-import type { PortfolioItem } from "./projects";
+import type { PortfolioItem, Project } from "./projects";
 import { StackIcon } from "./stack-icon";
 
 function ItemSummary({ item }: { item: PortfolioItem }) {
@@ -52,7 +53,7 @@ function ItemSummary({ item }: { item: PortfolioItem }) {
   );
 }
 
-function ItemLinks({ item }: { item: PortfolioItem }) {
+function ProjectLinks({ item }: { item: Project }) {
   return (
     <div className="item-links flex flex-wrap items-center gap-2">
       {item.github && (
@@ -123,8 +124,14 @@ export function ItemDetails({
       )}
       {children}
       <ItemSummary item={item} />
-      {!isProject && <FreelanceTimeline />}
-      <ItemLinks item={item} />
+      {isProject ? (
+        <ProjectLinks item={item} />
+      ) : (
+        <>
+          <FreelanceTimeline />
+          <PortfolioLinks inProfile />
+        </>
+      )}
     </div>
   );
 }

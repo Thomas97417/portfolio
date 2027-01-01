@@ -4,26 +4,25 @@ import { Dialog } from "@/components/ui/dialog";
 import { m } from "@/paraglide/messages.js";
 import { FreelanceMissions } from "./freelance-missions";
 import { ProfileAvatar } from "./profile-avatar";
+import { ProfileLocation } from "./profile-info";
 import { profile } from "./projects";
 import "./profile-details.css";
 
 export function ProfileHeading() {
   return (
-    <div className="flex items-center gap-3 pr-10 sm:pr-0 md:gap-4">
-      <ProfileAvatar className="size-14 min-[23rem]:size-16 md:size-18" />
-      <div>
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <Dialog.Title className="text-3xl leading-tight font-bold tracking-[-0.055em]">
+    <div className="space-y-4">
+      <div className="flex items-center gap-3 md:gap-4">
+        <ProfileAvatar className="size-14 min-[23rem]:size-16 md:size-18" />
+        <div className="space-y-1">
+          <Dialog.Title className="pr-10 text-2xl leading-tight font-bold tracking-[-0.055em] sm:pr-0 md:text-3xl">
             {profile.title}
           </Dialog.Title>
-          <span className="rounded-full border border-input px-2 py-0.5 text-xs font-medium text-muted-foreground">
-            {m.portfolio_profile_status()}
-          </span>
+          <p className="text-xs font-medium text-balance text-muted-foreground md:text-sm">
+            {profile.category()}
+          </p>
         </div>
-        <p className="mt-1 text-sm font-medium text-balance text-muted-foreground">
-          {profile.category()}
-        </p>
       </div>
+      <ProfileLocation />
     </div>
   );
 }

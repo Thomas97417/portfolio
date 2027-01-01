@@ -1,85 +1,55 @@
-import { ArrowUpRight, Globe, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
+import { useId } from "react";
 
-import { GitHubIcon } from "@/components/github-icon";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { m } from "@/paraglide/messages.js";
-import { getLocale, localizeHref } from "@/paraglide/runtime.js";
 import { ProfileAvatar } from "./profile-avatar";
-import { githubProfile, profile, type OpenItem } from "./projects";
+import { ProfileLocation } from "./profile-info";
+import { profile, type OpenItem } from "./projects";
 
 interface ControlProps {
   tabIndex?: number;
 }
 
-export function ProfileButton({
+export function ProfileIntro({
   onOpen,
   tabIndex,
 }: ControlProps & { onOpen: OpenItem }) {
+  const roleId = useId();
+  const statusId = useId();
+
   return (
-    <h1>
-      <button
-        type="button"
-        tabIndex={tabIndex}
-        aria-haspopup="dialog"
-        aria-label={m.portfolio_profile_open({ name: profile.title })}
-        className="profile-button group flex cursor-pointer items-center gap-2.5 rounded-xl text-left @xs/tile:flex-col @xs/tile:gap-[3cqw]"
-        onClick={(event) => onOpen(profile, event.currentTarget)}
-      >
-        <ProfileAvatar className="profile-avatar pointer-events-none size-10 transition-transform group-hover:scale-105 sm:size-12 @3xs/tile:size-[18cqw]" />
-        <span
-          data-intro-reveal
-          className="flex flex-col gap-1 @xs/tile:items-center"
+    <div className="flex flex-col items-start gap-3 @3xs/tile:gap-[4cqw]">
+      <h1>
+        <button
+          type="button"
+          tabIndex={tabIndex}
+          aria-haspopup="dialog"
+          aria-label={m.portfolio_profile_open({ name: profile.title })}
+          aria-describedby={`${roleId} ${statusId}`}
+          className="profile-button group flex cursor-pointer items-center gap-3 rounded-xl text-left @max-xs/tile:gap-2.5 @md/tile:gap-4"
+          onClick={(event) => onOpen(profile, event.currentTarget)}
         >
-          <span className="flex items-center gap-1 text-xl leading-none font-bold tracking-[-0.055em] sm:text-[1.4rem] @xs/tile:text-[clamp(1.5rem,7cqw,2rem)]">
-            {profile.title}
-            <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ProfileAvatar
+            statusId={statusId}
+            className="profile-avatar pointer-events-none size-14 transition-transform group-hover:scale-105 @3xs/tile:size-[17cqw]"
+          />
+          <span data-intro-reveal className="flex flex-col gap-1.5">
+            <span className="flex items-center gap-1 text-2xl leading-none font-bold tracking-[-0.055em] @max-xs/tile:text-xl @xs/tile:text-[clamp(1.5rem,7cqw,2rem)]">
+              {profile.title}
+              <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+            <span
+              id={roleId}
+              className="text-sm leading-none font-medium tracking-[-0.015em] text-muted-foreground @max-xs/tile:text-xs"
+            >
+              {profile.category()}
+            </span>
           </span>
-          <span className="text-xs leading-none font-medium tracking-[-0.015em] text-muted-foreground sm:text-sm">
-            {profile.category()}
-          </span>
-        </span>
-      </button>
-    </h1>
-  );
-}
-
-export function PortfolioLinks({ tabIndex }: ControlProps) {
-  const language = getLocale() === "fr" ? "en" : "fr";
-
-  return (
-    <nav
-      data-intro-reveal
-      className="flex items-center gap-2"
-      aria-label={m.navigation()}
-    >
-      <a
-        tabIndex={tabIndex}
-        className={buttonVariants({ size: "sm" })}
-        href={githubProfile}
-        target="_blank"
-        rel="noopener noreferrer"
-        draggable={false}
-      >
-        <GitHubIcon className="size-4" />
-        GitHub
-        <ArrowUpRight />
-      </a>
-      <a
-        tabIndex={tabIndex}
-        href={localizeHref("/", { locale: language })}
-        hrefLang={language}
-        aria-label={language === "en" ? "English" : "Français"}
-        draggable={false}
-        className={buttonVariants({
-          size: "sm",
-          variant: "outline",
-          className: "px-3 uppercase",
-        })}
-      >
-        <Globe />
-        {language}
-      </a>
-    </nav>
+        </button>
+      </h1>
+      <ProfileLocation />
+    </div>
   );
 }
 
@@ -102,16 +72,16 @@ export function ViewSwitch({ list, onChange, tabIndex }: ViewSwitchProps) {
         <Button
           key={label}
           tabIndex={tabIndex}
-          variant={list === value ? "default" : "ghost"}
+          variant="ghost"
           aria-pressed={list === value}
           aria-label={label}
           title={label}
           onClick={() => onChange(value)}
           size="sm"
-          className="px-3 @max-[22rem]/tile:h-8 @max-[22rem]/tile:px-2 @max-xs/tile:w-8 @max-xs/tile:px-0"
+          className="px-3 text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm dark:aria-pressed:bg-white/15 @max-md/tile:w-9 @max-md/tile:px-0 @max-[22rem]/tile:size-8"
         >
           <Icon />
-          <span className="@max-xs/tile:hidden">{label}</span>
+          <span className="@max-md/tile:hidden">{label}</span>
         </Button>
       ))}
     </div>
