@@ -1,13 +1,14 @@
 import { X } from "lucide-react";
-import { useLayoutEffect, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { m } from "@/paraglide/messages.js";
 import { ItemDetails } from "./item-details";
+import { ProjectDock } from "./project-dock";
 import { projectFeatures } from "./project-features";
 import { ProjectGallery } from "./project-gallery";
-import type { PortfolioItem } from "./projects";
+import type { PortfolioItem, Project } from "./projects";
 import "./portfolio-dialog.css";
 
 interface PortfolioDialogProps {
@@ -17,13 +18,21 @@ interface PortfolioDialogProps {
 }
 
 export function PortfolioDialog({
-  item,
+  item: initialItem,
   trigger,
   fromGrid,
 }: PortfolioDialogProps) {
+  const [item, setItem] = useState(initialItem);
+  const scroll = useRef<HTMLDivElement>(null);
   const hasCover = "slug" in item;
   const [index, setIndex] = useState(0);
   const count = hasCover ? projectFeatures[item.slug].length : 0;
+
+  function showProject(project: Project) {
+    setItem(project);
+    setIndex(0);
+    scroll.current?.scrollTo(0, 0);
+  }
 
   function select(next: number) {
     setIndex((next + count) % count);
@@ -75,33 +84,44 @@ export function PortfolioDialog({
         finalFocus={() =>
           trigger.closest('[aria-hidden="true"]') ? false : trigger
         }
-        className="portfolio portfolio-dialog fixed top-1/2 left-1/2 z-50 w-[min(52rem,100%-1.5rem)] -translate-1/2 overflow-hidden rounded-3xl bg-card text-card-foreground shadow-2xl outline-none"
+        className="portfolio portfolio-dialog fixed inset-0 z-50 m-auto h-fit w-[min(52rem,100%-1.5rem)] text-card-foreground outline-none"
       >
-        <Dialog.Close
-          className={buttonVariants({
-            variant: "ghost",
-            size: "icon",
-            className:
-              "portfolio-close absolute top-4 right-4 z-10 bg-card/90 shadow-sm backdrop-blur-md",
-          })}
-          aria-label={m.close()}
-        >
-          <X className="size-[1.15rem]" />
-        </Dialog.Close>
-        <div className="portfolio-scroll max-h-[calc(100dvh-2rem)] overflow-auto overscroll-contain">
-          <ItemDetails item={item}>
-            {hasCover && (
-              <ProjectGallery project={item} index={index} onSelect={select} />
-            )}
-          </ItemDetails>
+        <div className="portfolio-card relative overflow-hidden rounded-3xl bg-card shadow-2xl">
+          <Dialog.Close
+            className={buttonVariants({
+              variant: "ghost",
+              size: "icon",
+              className:
+                "portfolio-close absolute top-4 right-4 z-10 bg-card/90 shadow-sm backdrop-blur-md",
+            })}
+            aria-label={m.close()}
+          >
+            <X className="size-[1.15rem]" />
+          </Dialog.Close>
+          <div
+            ref={scroll}
+            className="portfolio-scroll overflow-auto overscroll-contain"
+          >
+            <ItemDetails item={item}>
+              {hasCover && (
+                <ProjectGallery
+                  key={item.slug}
+                  project={item}
+                  index={index}
+                  onSelect={select}
+                />
+              )}
+            </ItemDetails>
+          </div>
+          {fromGrid && "slug" in initialItem && (
+            <img
+              alt=""
+              className="opening-cover pointer-events-none absolute top-0 left-0 object-cover"
+              src={`/portfolio/${initialItem.slug}.webp`}
+            />
+          )}
         </div>
-        {fromGrid && hasCover && (
-          <img
-            alt=""
-            className="opening-cover pointer-events-none absolute top-0 left-0 object-cover"
-            src={`/portfolio/${item.slug}.webp`}
-          />
-        )}
+        {hasCover && <ProjectDock project={item} onSelect={showProject} />}
       </Dialog.Popup>
     </Dialog.Portal>
   );
