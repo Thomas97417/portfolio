@@ -35,7 +35,10 @@ export function GridControls({
           <ProfileButton onOpen={onOpen} tabIndex={tabIndex} />
           <PortfolioLinks tabIndex={tabIndex} />
         </div>
-        <div className="flex w-full items-center justify-between border-t border-input p-[3cqw]">
+        <div
+          data-intro-reveal
+          className="flex w-full items-center justify-between border-t border-input p-[3cqw]"
+        >
           <ViewSwitch
             list={false}
             onChange={onViewChange}
@@ -81,7 +84,10 @@ export function GridControls({
           </Button>
         </div>
       </Card>
-      <span className="flex items-center justify-center gap-2 pt-3 text-sm leading-6 font-medium text-muted-foreground">
+      <span
+        data-intro-reveal
+        className="flex items-center justify-center gap-2 pt-3 text-sm leading-6 font-medium text-muted-foreground"
+      >
         <Hand className="size-[1.125rem] -rotate-12" strokeWidth={1.75} />
         {m.portfolio_drag()}
       </span>
