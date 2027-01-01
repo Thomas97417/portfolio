@@ -8,18 +8,6 @@ const parisTime = new Intl.DateTimeFormat("fr-FR", {
   timeZoneName: "shortOffset",
 });
 
-export function ProfileStatus() {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-1 text-xs leading-none font-medium tracking-normal text-emerald-700 dark:text-emerald-400">
-      <span
-        aria-hidden="true"
-        className="size-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"
-      />
-      {m.portfolio_profile_status()}
-    </span>
-  );
-}
-
 export function ProfileLocation() {
   const offset = parisTime
     .formatToParts()

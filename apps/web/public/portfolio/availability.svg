@@ -11,9 +11,9 @@
       <stop offset="1" stop-opacity=".25"/>
     </linearGradient>
   </defs>
-  <g mask="url(#grid)">
+  <g mask="url(#grid)" stroke-width="10">
     <rect width="120" height="70" fill="url(#fade)"/>
-    <!-- The portfolio asterisk, drawn one tile at a time. -->
-    <path d="M75 0v70M40 35h70M55 10v10m0 30v10M65 20v30M85 20v30M95 10v10m0 30v10" stroke="black" stroke-width="10"/>
+    <!-- The avatar reuses the asterisk without the timeline's fading grid. -->
+    <path id="star" d="M75 0v70M40 35h70M55 10v10m0 30v10M65 20v30M85 20v30M95 10v10m0 30v10" stroke="currentColor"/>
   </g>
 </svg>
