@@ -1,78 +1,49 @@
-import { ArrowUpRight, Globe, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
+import { useId } from "react";
 
-import { GitHubIcon } from "@/components/github-icon";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { m } from "@/paraglide/messages.js";
-import { getLocale, localizeHref } from "@/paraglide/runtime.js";
 import { ProfileAvatar } from "./profile-avatar";
-import { githubProfile, profile, type OpenItem } from "./projects";
+import { ProfileLocation, ProfileStatus } from "./profile-info";
+import { profile, type OpenItem } from "./projects";
 
 interface ControlProps {
   tabIndex?: number;
 }
 
-export function ProfileButton({
+export function ProfileIntro({
   onOpen,
   tabIndex,
 }: ControlProps & { onOpen: OpenItem }) {
-  return (
-    <h1>
-      <button
-        type="button"
-        tabIndex={tabIndex}
-        aria-haspopup="dialog"
-        aria-label={m.portfolio_profile_open({ name: profile.title })}
-        className="profile-button group flex cursor-pointer items-center gap-2.5 rounded-xl text-left @xs/tile:flex-col @xs/tile:gap-[3cqw]"
-        onClick={(event) => onOpen(profile, event.currentTarget)}
-      >
-        <ProfileAvatar className="pointer-events-none size-10 transition-transform group-hover:scale-105 sm:size-12 @3xs/tile:size-[18cqw]" />
-        <span className="flex flex-col gap-1 @xs/tile:items-center">
-          <span className="flex items-center gap-1 text-xl leading-none font-bold tracking-[-0.055em] sm:text-[1.4rem] @xs/tile:text-[clamp(1.5rem,7cqw,2rem)]">
-            {profile.title}
-            <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
-          <span className="text-xs leading-none font-medium tracking-[-0.015em] text-muted-foreground sm:text-sm">
-            {profile.category()}
-          </span>
-        </span>
-      </button>
-    </h1>
-  );
-}
-
-export function PortfolioLinks({ tabIndex }: ControlProps) {
-  const language = getLocale() === "fr" ? "en" : "fr";
+  const statusId = useId();
 
   return (
-    <nav className="flex items-center gap-2" aria-label={m.navigation()}>
-      <a
-        tabIndex={tabIndex}
-        className={buttonVariants({ size: "sm" })}
-        href={githubProfile}
-        target="_blank"
-        rel="noopener noreferrer"
-        draggable={false}
-      >
-        <GitHubIcon className="size-4" />
-        GitHub
-        <ArrowUpRight />
-      </a>
-      <a
-        tabIndex={tabIndex}
-        href={localizeHref("/", { locale: language })}
-        hrefLang={language}
-        aria-label={language === "en" ? "English" : "Français"}
-        draggable={false}
-        className={buttonVariants({
-          size: "sm",
-          variant: "outline",
-          className: "px-3 uppercase",
-        })}
-      >
-        <Globe />
-        {language}
-      </a>
-    </nav>
+    <div className="flex flex-col items-center gap-2 text-center @max-xs/tile:gap-1">
+      <h1>
+        <button
+          type="button"
+          tabIndex={tabIndex}
+          aria-haspopup="dialog"
+          aria-label={m.portfolio_profile_open({ name: profile.title })}
+          aria-describedby={statusId}
+          className="profile-button group flex cursor-pointer items-center gap-3 rounded-xl text-left @md/tile:flex-col @md/tile:gap-[2cqw]"
+          onClick={(event) => onOpen(profile, event.currentTarget)}
+        >
+          <ProfileAvatar className="pointer-events-none size-14 transition-transform group-hover:scale-105 @3xs/tile:size-[19cqw] @md/tile:size-[15cqw]" />
+          <span className="flex flex-col gap-1 @md/tile:items-center">
+            <span className="flex items-center gap-1 text-2xl leading-none font-bold tracking-[-0.055em] @max-xs/tile:text-xl @xs/tile:text-[clamp(1.5rem,7cqw,2rem)]">
+              {profile.title}
+              <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+            <span className="text-sm leading-none font-medium tracking-[-0.015em] text-muted-foreground @max-xs/tile:text-xs">
+              {profile.category()}
+            </span>
+            <ProfileStatus id={statusId} />
+          </span>
+        </button>
+      </h1>
+      <ProfileLocation centered />
+    </div>
   );
 }
 

@@ -3,22 +3,24 @@ import { m } from "@/paraglide/messages.js";
 import type { projectFeatures } from "./project-features";
 import type { Technology } from "./stack-icon";
 
-export const githubProfile = "https://github.com/Thomas97417";
-
 interface Details {
   title: string;
   category: () => string;
   description: () => string;
   stack: Technology[];
-  github?: string;
-  website?: string;
 }
 
 export type Project = Details & {
   slug: keyof typeof projectFeatures;
+  github?: string;
+  website?: string;
 };
 type Profile = Details & {
   avatar: string;
+  email: string;
+  github: string;
+  linkedin: string;
+  timeZone: string;
 };
 export type PortfolioItem = Project | Profile;
 
@@ -28,11 +30,14 @@ export const profile: Profile = {
   category: m.home_tagline,
   description: m.portfolio_profile_description,
   stack: ["TypeScript", "React", "TanStack Start", "Convex"],
-  github: githubProfile,
+  email: "throuquette@hotmail.fr",
+  github: "https://github.com/Thomas97417",
+  linkedin: "https://www.linkedin.com/in/thomas-rouquette-b2b98119b/",
+  timeZone: "Europe/Paris",
 };
 
 function githubProject(slug: Project["slug"]) {
-  return { slug, github: `${githubProfile}/${slug}` };
+  return { slug, github: `${profile.github}/${slug}` };
 }
 
 export const kscan = {

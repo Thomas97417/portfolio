@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { m } from "@/paraglide/messages.js";
-import { PortfolioLinks, ProfileButton, ViewSwitch } from "./controls";
+import { ProfileIntro, ViewSwitch } from "./controls";
+import { PortfolioLinks } from "./portfolio-links";
 import { projects, type OpenItem } from "./projects";
 
 interface ProjectListProps {
@@ -15,8 +16,8 @@ export function ProjectList({ onOpen, onViewChange }: ProjectListProps) {
       className="portfolio-list absolute inset-0 overflow-y-auto overscroll-contain"
     >
       <div className="mx-auto flex min-h-full w-[min(90%,54rem)] flex-col justify-center py-6 sm:py-10">
-        <div className="flex flex-wrap items-center justify-evenly gap-4 border-b border-foreground/15 pb-6 max-sm:flex-col md:justify-between">
-          <ProfileButton onOpen={onOpen} />
+        <div className="flex flex-col items-center justify-between gap-4 border-b border-foreground/15 pb-6 min-[52rem]:flex-row">
+          <ProfileIntro onOpen={onOpen} />
           <PortfolioLinks />
           <ViewSwitch list onChange={onViewChange} />
         </div>

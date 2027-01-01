@@ -3,7 +3,8 @@ import { Hand, Minus, Plus, Scan } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { m } from "@/paraglide/messages.js";
-import { PortfolioLinks, ProfileButton, ViewSwitch } from "./controls";
+import { ProfileIntro, ViewSwitch } from "./controls";
+import { PortfolioLinks } from "./portfolio-links";
 import type { OpenItem } from "./projects";
 
 export const minZoom = 70;
@@ -31,8 +32,8 @@ export function GridControls({
   return (
     <>
       <Card className="project-art aspect-4/3 w-full items-center gap-0 border-input p-0">
-        <div className="flex flex-1 flex-col items-center justify-center gap-[4cqw]">
-          <ProfileButton onOpen={onOpen} tabIndex={tabIndex} />
+        <div className="flex flex-1 flex-col items-center justify-center gap-[3cqw]">
+          <ProfileIntro onOpen={onOpen} tabIndex={tabIndex} />
           <PortfolioLinks tabIndex={tabIndex} />
         </div>
         <div className="flex w-full items-center justify-between border-t border-input p-[3cqw]">
