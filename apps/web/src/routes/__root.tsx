@@ -1,49 +1,18 @@
-import type { ConvexQueryClient } from "@convex-dev/react-query";
-import type { QueryClient } from "@tanstack/react-query";
-
-import { lazy } from "react";
+import { appConfig } from "@my-better-t-app/config/app";
 import {
+  createRootRoute,
   HeadContent,
   Outlet,
   Scripts,
-  createRootRouteWithContext,
-  useMatches,
-  useRouteContext,
 } from "@tanstack/react-router";
-import { createIsomorphicFn } from "@tanstack/react-start";
+import { ThemeProvider } from "next-themes";
 
-import { analytics, appConfig } from "@/lib/app";
-import { getInitialToken } from "@/lib/auth-server";
+import ErrorBoundary from "@/components/error-boundary";
+import NotFound from "@/components/not-found";
+import appCss from "@/index.css?url";
 import { baseLocale, getLocale } from "@/paraglide/runtime.js";
 
-import ErrorBoundary from "../components/error-boundary";
-import NotFound from "../components/not-found";
-import appCss from "../index.css?url";
-import { ThemeProvider } from "@/components/theme-provider";
-
-const AccountShell = lazy(() => import("@/components/account-shell"));
-const PostHogProvider = lazy(() =>
-  import("posthog-js/react").then(({ PostHogProvider }) => ({
-    default: PostHogProvider,
-  })),
-);
-
-// Only the initial document needs a server token. The provider owns it after hydration.
-const readInitialToken = createIsomorphicFn()
-  .server(() => getInitialToken())
-  .client(() => null);
-
-function Analytics({ children }: React.PropsWithChildren) {
-  if (!analytics) return children;
-  return <PostHogProvider {...analytics}>{children}</PostHogProvider>;
-}
-
-interface RouterAppContext {
-  queryClient: QueryClient;
-  convexQueryClient: ConvexQueryClient | null;
-}
-
-export const Route = createRootRouteWithContext<RouterAppContext>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
@@ -92,41 +61,9 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
   }),
 
   component: RootDocument,
-  beforeLoad: async ({ context, location }) => {
-    if (location.pathname === "/" || !context.convexQueryClient) {
-      return { initialToken: null };
-    }
-    const initialToken = await readInitialToken();
-    if (initialToken) {
-      context.convexQueryClient.serverHttpClient?.setAuth(initialToken);
-    }
-    return { initialToken };
-  },
   errorComponent: ErrorBoundary,
   notFoundComponent: NotFound,
 });
-
-function AppContent() {
-  const context = useRouteContext({ from: Route.id });
-  const isPortfolio = useMatches({
-    select: (matches) => matches.at(-1)?.routeId === "/",
-  });
-  const main = (
-    <main id="main">
-      <Outlet />
-    </main>
-  );
-  if (isPortfolio || !context.convexQueryClient) return main;
-
-  return (
-    <AccountShell
-      client={context.convexQueryClient.convexClient}
-      initialToken={context.initialToken}
-    >
-      {main}
-    </AccountShell>
-  );
-}
 
 function RootDocument() {
   return (
@@ -135,17 +72,17 @@ function RootDocument() {
         <HeadContent />
       </head>
       <body>
-        <Analytics>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme={appConfig.theme.default}
-            disableTransitionOnChange
-            storageKey={appConfig.theme.storageKey}
-          >
-            <AppContent />
-            <Scripts />
-          </ThemeProvider>
-        </Analytics>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme={appConfig.theme.default}
+          disableTransitionOnChange
+          storageKey={appConfig.theme.storageKey}
+        >
+          <main id="main">
+            <Outlet />
+          </main>
+          <Scripts />
+        </ThemeProvider>
       </body>
     </html>
   );

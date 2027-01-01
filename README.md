@@ -45,3 +45,16 @@ Pour créer l’effet de grille infinie, [le composant React](apps/web/src/compo
 - **Profil et projets** · [projects.ts](apps/web/src/components/portfolio/projects.ts) regroupe les liens, les technologies et l’ordre des projets. Les deux premières missions et toutes les dates du [parcours freelance](apps/web/src/components/portfolio/freelance-missions.tsx) sont fictives.
 - **Galeries** · [project-features.ts](apps/web/src/components/portfolio/project-features.ts) associe chaque visuel à sa légende. Le [guide des visuels](docs/portfolio-visuels.md) détaille les formats et la provenance des images.
 - **Traductions** · Modifiez les mêmes clés dans les catalogues [français](apps/web/messages/fr.json) et [anglais](apps/web/messages/en.json).
+
+## Lancer le portfolio
+
+Avec Bun 1.4.5 et Node.js 22.22.2 ou une version LTS plus récente, exécutez ces commandes à la racine du dépôt.
+
+```bash
+bun install --frozen-lockfile
+bun run dev
+```
+
+Le portfolio est disponible en [français](http://localhost:3001/) et en [anglais](http://localhost:3001/en). Le démarrage local ne nécessite ni fichier `.env` ni base de données.
+
+Exécutez `bun run check-types` pour vérifier les types et `bun run test` pour tester le portfolio et le rendu serveur. Le [guide de déploiement](docs/deploiement.md) décrit la mise en production.

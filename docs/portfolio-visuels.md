@@ -8,7 +8,7 @@ Les visuels sont servis depuis `apps/web/public/portfolio/<slug>/<image>.webp`. 
 
 | Projet | Origine des visuels |
 | --- | --- |
-| Toma Stack | Accueil, services, connexion, édition et palette de commandes du starter local, avec un [espace de travail de démonstration](images/premiers-projets.webp). |
+| Toma Stack | Accueil, services, connexion, édition et palette de commandes de [Toma Stack](https://github.com/Thomas97417/toma-stack), avec un [espace de travail de démonstration](../apps/web/public/portfolio/toma-stack/workspace.webp). |
 | Clik | Accueil interactif, atelier 3D, choix de couleur, vue de dessus, galerie et défi sur [clik.build](https://clik.build/). |
 | Trame | Accueil, choix du format, scénario et essai guidé de « La Cité d’Apex » exécutés localement. Les [illustrations de l’atelier](https://github.com/Thomas97417/easy-comics/tree/main/apps/web/public/comic/atelier) montrent les cases, les calques et la publication. |
 | Fugace | Accueil et réception sur [fugace.link](https://fugace.link/). Les trois étapes du partage sont cadrées séparément à partir des composants de démonstration du site. |

@@ -33,7 +33,4 @@ export default defineConfig({
   server: {
     port: appConfig.devPort,
   },
-  ssr: {
-    noExternal: ["@convex-dev/better-auth"],
-  },
 });
