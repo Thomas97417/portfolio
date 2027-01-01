@@ -30,18 +30,10 @@ export function ProfileHeading() {
 export function FreelanceTimeline() {
   return (
     <section className="freelance-timeline">
-      <div className="flex flex-wrap items-center gap-2.5 sm:pr-10">
-        <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight sm:max-md:text-base">
-          <GitBranch className="size-[1.125rem] text-muted-foreground" />
-          {m.portfolio_profile_timeline()}
-        </h3>
-        <span
-          title={m.portfolio_profile_sample_details()}
-          className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
-        >
-          {m.portfolio_profile_sample()}
-        </span>
-      </div>
+      <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight sm:pr-10 sm:max-md:text-base">
+        <GitBranch className="size-[1.125rem] text-muted-foreground" />
+        {m.portfolio_profile_timeline()}
+      </h3>
       <ol className="mt-4 md:mt-6">
         <FreelanceMissions />
         <li className="relative flex items-center justify-between gap-2 pl-6 md:pl-7">

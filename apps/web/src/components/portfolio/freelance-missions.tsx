@@ -1,21 +1,23 @@
 import { ArrowUpRight, AudioLines, Origami } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { formatMonthRange } from "@/lib/month-range";
 import { m } from "@/paraglide/messages.js";
-import { getLocale } from "@/paraglide/runtime.js";
-import { kscan, type Project } from "./projects";
+import { kscan, kscanPeriod, type Project } from "./projects";
 
 type Mission = Pick<Project, "title" | "website" | "description"> & {
   stack: string[];
   start: string;
   end: string;
   logo: ReactNode;
+  sample?: boolean;
 };
 
-// Draft timeline, oldest first. The first two clients and all dates are examples.
+// Oldest first, by start date.
 export const freelanceMissions: Mission[] = [
   {
     title: "Atelier Plissé",
+    sample: true,
     start: "2025-03",
     end: "2025-06",
     description: m.portfolio_profile_plisse,
@@ -25,19 +27,8 @@ export const freelanceMissions: Mission[] = [
     ),
   },
   {
-    title: "Studio Onde",
-    start: "2025-09",
-    end: "2025-12",
-    description: m.portfolio_profile_onde,
-    stack: ["React", "TypeScript", "Convex"],
-    logo: (
-      <AudioLines className="size-7 rounded-sm bg-indigo-600 p-1 text-white" />
-    ),
-  },
-  {
     ...kscan,
-    start: "2026-02",
-    end: "2026-11",
+    ...kscanPeriod,
     description: m.portfolio_profile_kscan,
     logo: (
       <img
@@ -47,15 +38,20 @@ export const freelanceMissions: Mission[] = [
       />
     ),
   },
+  {
+    title: "Studio Onde",
+    sample: true,
+    start: "2025-09",
+    end: "2025-12",
+    description: m.portfolio_profile_onde,
+    stack: ["React", "TypeScript", "Convex"],
+    logo: (
+      <AudioLines className="size-7 rounded-sm bg-indigo-600 p-1 text-white" />
+    ),
+  },
 ];
 
 export function FreelanceMissions() {
-  const dates = new Intl.DateTimeFormat(getLocale(), {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-
   return freelanceMissions.map((mission) => {
     const client = (
       <>
@@ -83,9 +79,17 @@ export function FreelanceMissions() {
             ) : (
               client
             )}
+            {mission.sample && (
+              <span
+                title={m.portfolio_profile_sample_details()}
+                className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
+              >
+                {m.portfolio_profile_sample()}
+              </span>
+            )}
           </h4>
           <span className="text-xs font-medium text-muted-foreground tabular-nums">
-            {dates.formatRange(new Date(mission.start), new Date(mission.end))}
+            {formatMonthRange(mission)}
           </span>
         </div>
         <p className="mt-1 text-sm leading-5 text-pretty text-foreground/80 sm:mt-1.5">

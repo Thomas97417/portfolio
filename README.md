@@ -31,10 +31,12 @@ La vue **Liste** affiche chaque projet une seule fois. Sur mobile, ouvrez la fic
   <a href="docs/images/portfolio/trame-mobile.webp"><img src="docs/images/portfolio/trame-mobile.webp" width="32%" alt="Fiche de Trame avec l’accueil de l’atelier de BD et les miniatures de sa galerie."></a>
 </p>
 
+Dans chaque fiche, sélectionnez la petite couverture à côté du titre pour ouvrir **Détails du projet**. Vous y trouverez mon rôle, la période, le statut, le défi technique et les résultats chiffrés disponibles. Les durées des projets personnels sont des estimations en semaines ou en mois, de la première à la dernière modification connue au 1ᵉʳ janvier 2027. Le [rapport de validation de Clik](https://github.com/Thomas97417/clik/blob/main/docs/VALIDATION.md) détaille la mesure du poids de la liste de projets.
+
 Dans les deux vues, sélectionnez mon avatar pour consulter mon profil ou **Me contacter** pour m’écrire.
 
 - **Dans la grille**, utilisez les flèches pour vous déplacer et **Entrée** pour ouvrir une fiche. **Début** ramène à la carte de profil et rétablit le zoom à 100 %.
-- **Dans une fiche**, **←** et **→** font défiler les visuels. **Échap** ferme l’image agrandie, puis la fiche.
+- **Dans une fiche**, **←** et **→** font défiler les visuels. **Échap** ferme le sous-menu ou l’image agrandie, puis la fiche.
 
 ## Dans le code
 
@@ -42,7 +44,7 @@ J’ai développé le site en **TypeScript** avec **React** et **TanStack Start*
 
 Pour créer l’effet de grille infinie, [le composant React](apps/web/src/components/portfolio/project-grid.tsx) ne garde que les cases visibles et une marge autour de l’écran. Quand une couverture se répète, [la grille](apps/web/src/lib/project-grid.ts) ne présente aux lecteurs d’écran que la copie la plus proche du centre.
 
-- **Profil et projets** · [projects.ts](apps/web/src/components/portfolio/projects.ts) regroupe les liens, les technologies et l’ordre des projets. Les deux premières missions et toutes les dates du [parcours freelance](apps/web/src/components/portfolio/freelance-missions.tsx) sont fictives.
+- **Profil et projets** · [projects.ts](apps/web/src/components/portfolio/projects.ts) regroupe les liens, les technologies et les détails des projets. Dans le [parcours freelance](apps/web/src/components/portfolio/freelance-missions.tsx), Atelier Plissé et Studio Onde sont des exemples fictifs. La mission KSCAN a eu lieu d’avril à novembre 2025.
 - **Galeries** · [project-features.ts](apps/web/src/components/portfolio/project-features.ts) associe chaque visuel à sa légende. Le [guide des visuels](docs/portfolio-visuels.md) détaille les formats et la provenance des images.
 - **Traductions** · Modifiez les mêmes clés dans les catalogues [français](apps/web/messages/fr.json) et [anglais](apps/web/messages/en.json).
 

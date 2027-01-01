@@ -41,10 +41,10 @@ export function PortfolioDialog({
   function navigate(event: KeyboardEvent) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    // Let the browser pan a zoomed image while its scroll area has focus.
+    // Keep arrow keys local to the details popup or a zoomed image.
     if (
       event.target instanceof Element &&
-      event.target.closest('[data-zoomed="true"]')
+      event.target.closest('[data-project-info], [data-zoomed="true"]')
     )
       return;
     event.preventDefault();
