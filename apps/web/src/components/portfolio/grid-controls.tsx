@@ -1,4 +1,5 @@
 import { Hand, Minus, Plus, Scan } from "lucide-react";
+import { memo } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -7,19 +8,21 @@ import { ProfileIntro, ViewSwitch } from "./controls";
 import { LanguageLink, PortfolioLinks } from "./portfolio-links";
 import type { OpenItem } from "./projects";
 
-export const minZoom = 70;
+const minZoom = 70;
 const maxZoom = 140;
 
 interface GridControlsProps {
+  slot: number;
   primary: boolean;
   onOpen: OpenItem;
   onViewChange: (list: boolean) => void;
   zoom: number;
   onZoom: (zoom: number) => void;
-  onReset: () => void;
+  onReset: (slot: number) => void;
 }
 
-export function GridControls({
+export const GridControls = memo(function GridControls({
+  slot,
   primary,
   onOpen,
   onViewChange,
@@ -78,7 +81,7 @@ export function GridControls({
               className="@max-[22rem]/tile:size-8"
               aria-label={m.portfolio_reset()}
               title={m.portfolio_reset()}
-              onClick={onReset}
+              onClick={() => onReset(slot)}
             >
               <Scan />
             </Button>
@@ -95,4 +98,4 @@ export function GridControls({
       </span>
     </>
   );
-}
+});

@@ -1,4 +1,4 @@
-import type { GridMotion } from "@/lib/grid-motion";
+import type { GridMotion, GridSize } from "@/lib/grid-motion";
 
 interface Drag {
   id: number;
@@ -34,6 +34,7 @@ export function bindGridInput(
   plane: HTMLElement,
   motion: GridMotion,
   onHome: () => void,
+  getCellSize: () => GridSize,
 ) {
   let drag: Drag | null = null;
   let skipClick = false;
@@ -54,7 +55,7 @@ export function bindGridInput(
         return;
       }
       target.setPointerCapture(event.pointerId);
-      const { width, height } = plane.getBoundingClientRect();
+      const { width, height } = getCellSize();
       drag = {
         id: event.pointerId,
         width,
@@ -132,7 +133,7 @@ export function bindGridInput(
       if (event.ctrlKey || event.metaKey) return;
       event.preventDefault();
       if (drag) return;
-      const { width, height } = plane.getBoundingClientRect();
+      const { width, height } = getCellSize();
       const unit =
         event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
       const horizontal = event.shiftKey && !event.deltaX;

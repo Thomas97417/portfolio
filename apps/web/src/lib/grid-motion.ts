@@ -1,5 +1,7 @@
 import { closestCell, stagger, type Cell } from "./project-grid";
 
+export type GridSize = Pick<DOMRectReadOnly, "width" | "height">;
+
 // Work in cell units so resizing or zooming keeps the same project in view.
 export function createGridMotion(
   plane: HTMLElement,
@@ -11,14 +13,22 @@ export function createGridMotion(
   let targetX = 0;
   let targetY = 0;
   let center = closestCell(0, 0);
+  let origin = center;
+  let size: GridSize = { width: 0, height: 0 };
   let frame = 0;
   let lastTime = 0;
   let easing = 0;
 
+  function translate() {
+    // WebKit can round the reference box for percentage transforms. Using
+    // the measured cell size avoids accumulating that error across many cells.
+    const dx = (origin.column - x) * size.width;
+    const dy = (origin.row - y) * size.height;
+    plane.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+  }
+
   function draw() {
-    // React only moves the window of tiles when we enter a different cell.
-    // Subtracting the same origin here keeps existing tiles perfectly still.
-    plane.style.transform = `translate3d(calc(var(--origin-x) - ${x * 100}%), calc(var(--origin-y) - ${y * 100}%), 0)`;
+    translate();
     const next = closestCell(x, y);
     if (next.column !== center.column || next.row !== center.row) {
       center = next;
@@ -27,6 +37,7 @@ export function createGridMotion(
   }
 
   function stop() {
+    if (!frame) return;
     cancelAnimationFrame(frame);
     frame = 0;
     targetX = x;
@@ -68,6 +79,15 @@ export function createGridMotion(
 
   return {
     stop,
+    resize(dimensions: GridSize) {
+      size = dimensions;
+      translate();
+    },
+    // Apply the new offset only once React has committed the matching cells.
+    setOrigin(cell: Cell) {
+      origin = cell;
+      translate();
+    },
     pan(dx: number, dy: number, decay = 0) {
       moveTo(targetX + dx, targetY + dy, decay);
     },

@@ -1,24 +1,25 @@
 import { ArrowUpRight } from "lucide-react";
-import type { CSSProperties } from "react";
+import { memo } from "react";
 
-import { projectIndex, type Cell } from "@/lib/project-grid";
+import { cellPosition, projectIndex, type Cell } from "@/lib/project-grid";
 import { projects, type OpenItem } from "./projects";
 
-interface ProjectTileProps {
-  cell: Cell;
-  style: CSSProperties;
+interface ProjectTileProps extends Cell {
+  origin: Cell;
   primary: boolean;
   current: boolean;
   onOpen: OpenItem;
 }
 
-export function ProjectTile({
-  cell,
-  style,
+export const ProjectTile = memo(function ProjectTile({
+  column,
+  row,
+  origin,
   primary,
   current,
   onOpen,
 }: ProjectTileProps) {
+  const cell = { column, row };
   const project = projects[projectIndex(cell, projects.length)];
   return (
     <button
@@ -27,7 +28,7 @@ export function ProjectTile({
       aria-hidden={!primary}
       tabIndex={current ? 0 : -1}
       className="grid-cell project-tile flex flex-col text-left outline-offset-6"
-      style={style}
+      style={cellPosition(cell, origin)}
       onClick={(event) => onOpen(project, event.currentTarget)}
     >
       <img
@@ -51,4 +52,4 @@ export function ProjectTile({
       </span>
     </button>
   );
-}
+});

@@ -1,19 +1,19 @@
 import {
-  type CSSProperties,
+  useCallback,
   useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
 
-import { createGridMotion, type GridMotion } from "@/lib/grid-motion";
-import { gridLayout, stagger, type Cell } from "@/lib/project-grid";
+import { cellPosition, gridLayout, type Cell } from "@/lib/project-grid";
 import { m } from "@/paraglide/messages.js";
-import { GridControls, minZoom } from "./grid-controls";
+import { GridControls } from "./grid-controls";
 import { bindGridInput, focusCurrentCell } from "./grid-input";
 import { GridIntro } from "./intro/grid-intro";
 import { ProjectTile } from "./project-tile";
 import { projects, type OpenItem } from "./projects";
+import { useGridMotion } from "./use-grid-motion";
 import "./project-grid.css";
 
 interface GridProps {
@@ -31,14 +31,15 @@ export function ProjectGrid({
 }: GridProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const plane = useRef<HTMLDivElement>(null);
-  const motion = useRef<GridMotion | null>(null);
   const [zoom, setZoom] = useState(100);
-  const [center, setCenter] = useState({ column: 0, row: 0 });
-  const [range, setRange] = useState({ columns: 2, rows: 2 });
-  const { controls, nearestControl, tiles, primary } = gridLayout(
+  // Keep the outside cards until the zoom-in transition has finished.
+  const [settledZoom, setSettledZoom] = useState(zoom);
+  const { motion, center, origin, columns, rows, width, height } =
+    useGridMotion(viewport, plane, Math.min(zoom, settledZoom));
+  const { slots, nearestControl, tiles, primary } = gridLayout(
     center,
-    range.columns,
-    range.rows,
+    columns,
+    rows,
     projects.length,
   );
 
@@ -46,39 +47,25 @@ export function ProjectGrid({
     return column === center.column && row === center.row;
   }
 
-  function position({ column, row }: Cell) {
-    return {
-      left: `${(column - center.column) * 100}%`,
-      top: `${(row - center.row + stagger(column)) * 100}%`,
-    };
-  }
-
-  function reset(cell: Cell) {
-    setZoom(100);
-    motion.current?.recenter(cell);
-  }
-  const onHome = useEffectEvent(() => reset(nearestControl));
-
+  // Only the wrapper moves. Resolve the card's position when it is clicked.
+  const controlCells = useRef(slots);
   useLayoutEffect(() => {
-    const grid = plane.current!;
-    const container = viewport.current!;
-    motion.current = createGridMotion(grid, setCenter);
-    const observer = new ResizeObserver(() => {
-      if (!grid.offsetWidth || !grid.offsetHeight) return;
-      const scale = minZoom / 100;
-      setRange({
-        columns: Math.ceil(
-          container.clientWidth / (2 * grid.offsetWidth * scale) + 1,
-        ),
-        rows: Math.ceil(
-          container.clientHeight / (2 * grid.offsetHeight * scale) + 1,
-        ),
-      });
-    });
-    observer.observe(container);
-    observer.observe(grid);
-    return () => observer.disconnect();
-  }, []);
+    controlCells.current = slots;
+  }, [slots]);
+  const reset = useCallback(
+    (slot = 0) => {
+      const cell = controlCells.current[slot];
+      if (!cell) return;
+      setZoom(100);
+      motion.current?.recenter(cell);
+    },
+    [motion],
+  );
+  const getCellSize = useEffectEvent(() =>
+    width && zoom === settledZoom
+      ? { width, height }
+      : plane.current!.getBoundingClientRect(),
+  );
 
   useLayoutEffect(() => {
     if (!visible || paused) return;
@@ -86,9 +73,10 @@ export function ProjectGrid({
       viewport.current!,
       plane.current!,
       motion.current!,
-      onHome,
+      reset,
+      getCellSize,
     );
-  }, [visible, paused]);
+  }, [visible, paused, reset, motion]);
 
   useLayoutEffect(() => {
     const grid = plane.current!;
@@ -115,25 +103,28 @@ export function ProjectGrid({
         {m.portfolio_help()}
       </p>
       <GridIntro />
-      <div className="grid-zoom" style={{ scale: zoom / 100 }}>
-        <div
-          ref={plane}
-          className="grid-plane"
-          style={
-            {
-              "--origin-x": `${center.column * 100}%`,
-              "--origin-y": `${center.row * 100}%`,
-            } as CSSProperties
-          }
-        >
-          {controls.map((cell) => (
+      <div
+        className="grid-zoom"
+        style={{ scale: zoom / 100 }}
+        onTransitionEnd={(event) => {
+          if (
+            event.target === event.currentTarget &&
+            event.propertyName === "scale"
+          )
+            setSettledZoom(zoom);
+        }}
+      >
+        <div ref={plane} className="grid-plane">
+          {slots.map((cell, slot) => (
             <div
-              key={`${cell.column}:${cell.row}`}
+              key={slot}
               className="grid-cell grid-controls @container/tile"
-              style={position(cell)}
+              hidden={!cell}
+              style={cell ? cellPosition(cell, origin) : undefined}
               aria-hidden={cell !== nearestControl}
               onFocus={(event) => {
                 if (
+                  cell &&
                   !isCurrent(cell) &&
                   event.target.matches(":focus-visible")
                 ) {
@@ -142,20 +133,22 @@ export function ProjectGrid({
               }}
             >
               <GridControls
+                slot={slot}
                 primary={cell === nearestControl}
                 onOpen={onOpen}
                 onViewChange={onViewChange}
                 zoom={zoom}
                 onZoom={setZoom}
-                onReset={() => reset(cell)}
+                onReset={reset}
               />
             </div>
           ))}
           {tiles.map((cell) => (
             <ProjectTile
               key={`${cell.column}:${cell.row}`}
-              cell={cell}
-              style={position(cell)}
+              column={cell.column}
+              row={cell.row}
+              origin={origin}
               primary={visible && primary.has(cell)}
               current={isCurrent(cell)}
               onOpen={onOpen}
