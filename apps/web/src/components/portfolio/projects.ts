@@ -8,13 +8,18 @@ interface Details {
   title: string;
   category: () => string;
   description: () => string;
-  stack: string[];
   github?: string;
   website?: string;
 }
 
-export type Project = Details & { slug: keyof typeof projectFeatures };
-type Profile = Details & { avatar: string };
+export type Project = Details & {
+  slug: keyof typeof projectFeatures;
+  stack: string[];
+};
+type Profile = Details & {
+  avatar: string;
+  stack: { name: string; icon: string }[];
+};
 export type PortfolioItem = Project | Profile;
 
 export const profile: Profile = {
@@ -22,13 +27,27 @@ export const profile: Profile = {
   avatar: "/portfolio/thomas.jpg",
   category: m.home_tagline,
   description: m.portfolio_profile_description,
-  stack: ["TypeScript", "React", "TanStack Start", "Convex"],
+  stack: [
+    { name: "TypeScript", icon: "typescript" },
+    { name: "React", icon: "react_light" },
+    { name: "TanStack Start", icon: "tanstack" },
+    { name: "Convex", icon: "convex" },
+  ],
   github: githubProfile,
 };
 
 function githubProject(slug: Project["slug"]) {
   return { slug, github: `${githubProfile}/${slug}` };
 }
+
+export const kscan = {
+  slug: "kscan",
+  title: "KSCAN",
+  category: m.portfolio_kscan_category,
+  description: m.portfolio_kscan_description,
+  stack: ["Next.js", "React", "Tailwind CSS"],
+  website: "https://kscan.io/",
+} satisfies Project;
 
 export const projects: Project[] = [
   {
@@ -69,14 +88,7 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Next.js", "React", "exifr"],
     website: "https://www.metadata-reader.com/",
   },
-  {
-    slug: "kscan",
-    title: "KSCAN",
-    category: m.portfolio_kscan_category,
-    description: m.portfolio_kscan_description,
-    stack: ["Next.js", "React", "Tailwind CSS"],
-    website: "https://kscan.io/",
-  },
+  kscan,
   {
     ...githubProject("the-page"),
     title: "The Page",
