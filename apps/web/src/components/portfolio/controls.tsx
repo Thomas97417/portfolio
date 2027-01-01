@@ -25,8 +25,11 @@ export function ProfileButton({
         className="profile-button group flex cursor-pointer items-center gap-2.5 rounded-xl text-left @xs/tile:flex-col @xs/tile:gap-[3cqw]"
         onClick={(event) => onOpen(profile, event.currentTarget)}
       >
-        <ProfileAvatar className="pointer-events-none size-10 transition-transform group-hover:scale-105 sm:size-12 @3xs/tile:size-[18cqw]" />
-        <span className="flex flex-col gap-1 @xs/tile:items-center">
+        <ProfileAvatar className="profile-avatar pointer-events-none size-10 transition-transform group-hover:scale-105 sm:size-12 @3xs/tile:size-[18cqw]" />
+        <span
+          data-intro-reveal
+          className="flex flex-col gap-1 @xs/tile:items-center"
+        >
           <span className="flex items-center gap-1 text-xl leading-none font-bold tracking-[-0.055em] sm:text-[1.4rem] @xs/tile:text-[clamp(1.5rem,7cqw,2rem)]">
             {profile.title}
             <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -44,7 +47,11 @@ export function PortfolioLinks({ tabIndex }: ControlProps) {
   const language = getLocale() === "fr" ? "en" : "fr";
 
   return (
-    <nav className="flex items-center gap-2" aria-label={m.navigation()}>
+    <nav
+      data-intro-reveal
+      className="flex items-center gap-2"
+      aria-label={m.navigation()}
+    >
       <a
         tabIndex={tabIndex}
         className={buttonVariants({ size: "sm" })}
