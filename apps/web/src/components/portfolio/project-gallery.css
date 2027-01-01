@@ -64,6 +64,12 @@
   background: currentColor;
 }
 
+@media (width < 40rem) {
+  .project-details {
+    row-gap: 0.625rem;
+  }
+}
+
 /* Place the arrows on either side of the thumbnails on smaller screens. */
 @media (width < 60rem) {
   .project-stage,

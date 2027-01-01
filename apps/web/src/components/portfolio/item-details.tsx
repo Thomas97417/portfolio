@@ -114,7 +114,10 @@ export function ItemDetails({
             <p className="text-sm font-medium text-muted-foreground">
               {item.category()}
             </p>
-            <Dialog.Title className="mt-1 font-bold tracking-[-0.055em]">
+            <Dialog.Title
+              aria-live="polite"
+              className="mt-1 font-bold tracking-[-0.055em]"
+            >
               {item.title}
             </Dialog.Title>
           </div>

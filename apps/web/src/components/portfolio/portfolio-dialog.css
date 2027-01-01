@@ -19,6 +19,39 @@
 
 .portfolio-dialog {
   --inset: clamp(1rem, 2vw, 2rem);
+  --dock-space: 0rem;
+  --available-height: calc(100dvh - var(--dock-space));
+  bottom: var(--dock-space);
+}
+
+.portfolio-dialog[data-has-cover="true"] {
+  --dock-bottom: max(1rem, env(safe-area-inset-bottom));
+  --dock-height: 3.375rem;
+  --dock-space: calc(var(--dock-height) + var(--dock-bottom));
+}
+
+.portfolio-scroll {
+  max-height: calc(var(--available-height) - 2rem);
+}
+
+.project-dock {
+  height: var(--dock-height);
+  bottom: var(--dock-bottom);
+}
+
+.portfolio-dialog:is(
+    [data-starting-style],
+    [data-ending-style],
+    [data-nested-dialog-open]
+  )
+  .project-dock {
+  opacity: 0;
+  translate: -50% 0.75rem;
+  pointer-events: none;
+  transition-delay: 0s;
+}
+
+.portfolio-card {
   transform-origin: top left;
   clip-path: inset(0 round 2rem);
   transition:
@@ -30,10 +63,11 @@
 .portfolio-dialog[data-from-grid="true"]:is(
     [data-starting-style],
     [data-ending-style]
-  ) {
+  )
+  .portfolio-card {
   transform: translate3d(
       calc(var(--from-x) - 50vw + 50%),
-      calc(var(--from-y) - 50dvh + 50%),
+      calc(var(--from-y) - var(--available-height) / 2 + 50%),
       0
     )
     scale(var(--from-scale));
@@ -43,14 +77,15 @@
   );
 }
 
-.portfolio-dialog[data-from-grid="false"] {
+.portfolio-dialog[data-from-grid="false"] .portfolio-card {
   transform-origin: center;
 }
 
 .portfolio-dialog[data-from-grid="false"]:is(
     [data-starting-style],
     [data-ending-style]
-  ) {
+  )
+  .portfolio-card {
   opacity: 0;
   transform: translateY(12px) scale(0.94);
 }
@@ -68,6 +103,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .project-dock {
+    transition:
+      opacity 220ms 100ms,
+      translate 320ms var(--ease-out) 100ms;
+  }
+
   /* Moving the contents inside the scroller would briefly extend its scroll range. */
   .portfolio-dialog .portfolio-scroll,
   .portfolio-dialog .portfolio-close {
@@ -89,12 +130,18 @@
   translate: 0 1rem;
 }
 
+/* Keep the dialog mounted until its card finishes animating back to the tile. */
 .portfolio-dialog[data-ending-style] {
+  visibility: hidden;
+  transition: visibility 340ms;
+}
+
+.portfolio-dialog[data-ending-style] .portfolio-card {
   transition-duration: 340ms;
 }
 
 /* Apply the measured origin immediately, before the opening transition. */
-.portfolio-dialog[data-starting-style] {
+.portfolio-dialog[data-starting-style] .portfolio-card {
   transition: none;
 }
 
@@ -105,7 +152,7 @@
     width: min(
       90rem,
       100% - 2.5rem,
-      max(57.5rem, 150dvh - 14.5rem + var(--info-width))
+      max(57.5rem, 1.5 * var(--available-height) - 14.5rem + var(--info-width))
     );
   }
 
