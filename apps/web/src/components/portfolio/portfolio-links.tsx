@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages.js";
 import { getLocale, localizeHref } from "@/paraglide/runtime.js";
-import { ContactButton } from "./contact-dialog";
+import { ContactButton } from "./contact-button";
 import { profile } from "./projects";
 
 const socials = [

@@ -59,6 +59,19 @@ test("the language switch follows the grid controls, outside the contact links",
   }
 });
 
+test("the card offers direct email and copy actions without a contact dialog", () => {
+  for (const [locale, copy] of [
+    ["fr", "Copier l’adresse"],
+    ["en", "Copy email address"],
+  ]) {
+    overwriteGetLocale(() => locale);
+    const links = renderCard().split("<nav")[1].split("</nav>")[0];
+    expect(links).toContain(`href="mailto:${profile.email}"`);
+    expect(links).toContain(`aria-label="${copy}"`);
+    expect(links).not.toContain('aria-haspopup="dialog"');
+  }
+});
+
 test("the card follows Paris daylight saving time", () => {
   setSystemTime(new Date("2027-01-15T12:00:00Z"));
   expect(renderCard()).toContain("UTC+1");

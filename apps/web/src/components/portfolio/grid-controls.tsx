@@ -31,8 +31,8 @@ export function GridControls({
   const tabIndex = primary ? 0 : -1;
   return (
     <>
-      <Card className="project-art aspect-4/3 w-full items-center gap-0 border-input p-0">
-        <div className="flex flex-1 flex-col items-center justify-center gap-[5cqw]">
+      <Card className="project-art aspect-4/3 w-full gap-0 border-input p-0">
+        <div className="flex flex-1 flex-col items-start justify-center gap-[5cqw] px-[6cqw] @max-xs/tile:px-[4.5cqw] @sm/tile:px-[7cqw]">
           <ProfileIntro onOpen={onOpen} tabIndex={tabIndex} />
           <PortfolioLinks tabIndex={tabIndex} />
         </div>

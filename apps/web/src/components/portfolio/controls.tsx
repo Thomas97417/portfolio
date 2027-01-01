@@ -19,7 +19,7 @@ export function ProfileIntro({
   const statusId = useId();
 
   return (
-    <div className="flex flex-col items-center gap-3 @3xs/tile:gap-[4cqw]">
+    <div className="flex flex-col items-start gap-3 @3xs/tile:gap-[4cqw]">
       <h1>
         <button
           type="button"
@@ -27,14 +27,14 @@ export function ProfileIntro({
           aria-haspopup="dialog"
           aria-label={m.portfolio_profile_open({ name: profile.title })}
           aria-describedby={`${roleId} ${statusId}`}
-          className="profile-button group flex cursor-pointer items-center gap-3 rounded-xl text-left @max-xs/tile:gap-2.5 @md/tile:flex-col @md/tile:gap-[2cqw]"
+          className="profile-button group flex cursor-pointer items-center gap-3 rounded-xl text-left @max-xs/tile:gap-2.5 @md/tile:gap-4"
           onClick={(event) => onOpen(profile, event.currentTarget)}
         >
           <ProfileAvatar
             statusId={statusId}
-            className="pointer-events-none size-14 transition-transform group-hover:scale-105 @3xs/tile:size-[17cqw] @md/tile:size-[15cqw]"
+            className="pointer-events-none size-14 transition-transform group-hover:scale-105 @3xs/tile:size-[17cqw]"
           />
-          <span className="flex flex-col gap-1.5 @md/tile:items-center">
+          <span className="flex flex-col gap-1.5">
             <span className="flex items-center gap-1 text-2xl leading-none font-bold tracking-[-0.055em] @max-xs/tile:text-xl @xs/tile:text-[clamp(1.5rem,7cqw,2rem)]">
               {profile.title}
               <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
