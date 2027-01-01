@@ -36,7 +36,10 @@ export function ProjectTile({
         draggable={false}
         className="project-art pointer-events-none aspect-4/3 w-full"
       />
-      <span className="pointer-events-none flex items-center gap-1.5 px-0.5 pt-3 font-semibold tracking-[-0.035em]">
+      <span
+        data-intro-reveal
+        className="pointer-events-none flex items-center gap-1.5 px-0.5 pt-3 font-semibold tracking-[-0.035em]"
+      >
         {project.title}
         <ArrowUpRight
           className="size-4 text-muted-foreground"

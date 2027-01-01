@@ -11,6 +11,7 @@ import { gridLayout, stagger, type Cell } from "@/lib/project-grid";
 import { m } from "@/paraglide/messages.js";
 import { GridControls, minZoom } from "./grid-controls";
 import { bindGridInput, focusCurrentCell } from "./grid-input";
+import { GridIntro } from "./intro/grid-intro";
 import { ProjectTile } from "./project-tile";
 import { projects, type OpenItem } from "./projects";
 import "./project-grid.css";
@@ -113,6 +114,7 @@ export function ProjectGrid({
       <p className="sr-only" id="grid-help">
         {m.portfolio_help()}
       </p>
+      <GridIntro />
       <div className="grid-zoom" style={{ scale: zoom / 100 }}>
         <div
           ref={plane}

@@ -29,7 +29,7 @@ export function ProfileAvatar({
       />
       <span
         title={m.portfolio_profile_available()}
-        className="pointer-events-auto absolute -right-[6%] -bottom-[6%] size-[42%] rounded-full bg-card p-[4%]"
+        className="profile-availability pointer-events-auto absolute -right-[6%] -bottom-[6%] size-[42%] rounded-full bg-card p-[4%]"
       >
         <svg
           aria-hidden="true"

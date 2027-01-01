@@ -46,6 +46,7 @@ export function PortfolioLinks({
 }) {
   return (
     <nav
+      data-intro-reveal
       className={
         inProfile
           ? "grid grid-cols-2 gap-2"

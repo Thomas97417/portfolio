@@ -21,7 +21,6 @@
   left: 50%;
   transform-origin: 0 0;
   transition: scale 400ms var(--ease-out);
-  animation: grid-in 600ms var(--ease-out);
 }
 
 .grid-plane {
@@ -105,13 +104,6 @@
 @media (max-height: 31rem) and (orientation: landscape) {
   .project-grid {
     --gap: 2.25rem;
-  }
-}
-
-@keyframes grid-in {
-  from {
-    opacity: 0;
-    transform: scale(1.08);
   }
 }
 

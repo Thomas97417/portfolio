@@ -32,9 +32,9 @@ export function ProfileIntro({
         >
           <ProfileAvatar
             statusId={statusId}
-            className="pointer-events-none size-14 transition-transform group-hover:scale-105 @3xs/tile:size-[17cqw]"
+            className="profile-avatar pointer-events-none size-14 transition-transform group-hover:scale-105 @3xs/tile:size-[17cqw]"
           />
-          <span className="flex flex-col gap-1.5">
+          <span data-intro-reveal className="flex flex-col gap-1.5">
             <span className="flex items-center gap-1 text-2xl leading-none font-bold tracking-[-0.055em] @max-xs/tile:text-xl @xs/tile:text-[clamp(1.5rem,7cqw,2rem)]">
               {profile.title}
               <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
