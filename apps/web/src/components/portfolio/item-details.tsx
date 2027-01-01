@@ -5,25 +5,33 @@ import { GitHubIcon } from "@/components/github-icon";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { m } from "@/paraglide/messages.js";
-import { ProfileAvatar } from "./profile-avatar";
+import {
+  FreelanceTimeline,
+  ProfileHeading,
+  ProfileStack,
+} from "./profile-details";
 import type { PortfolioItem } from "./projects";
 
 function ItemSummary({ item }: { item: PortfolioItem }) {
   return (
-    <div className={"slug" in item ? "item-summary" : "mt-3 mb-6"}>
+    <div className="item-summary">
       <Dialog.Description className="text-[0.96875rem] leading-relaxed text-foreground/80">
         {item.description()}
       </Dialog.Description>
-      <ul className="mt-4 flex flex-wrap gap-1.5">
-        {item.stack.map((tech) => (
-          <li
-            className="rounded-full bg-muted px-2.5 py-1.5 text-xs font-medium sm:px-3"
-            key={tech}
-          >
-            {tech}
-          </li>
-        ))}
-      </ul>
+      {"slug" in item ? (
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {item.stack.map((tech) => (
+            <li
+              className="rounded-full bg-muted px-2.5 py-1.5 text-xs font-medium sm:px-3"
+              key={tech}
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ProfileStack />
+      )}
     </div>
   );
 }
@@ -75,30 +83,31 @@ export function ItemDetails({
       className={
         isProject
           ? "item-details project-details"
-          : "item-details p-5 sm:p-7 md:p-6"
+          : "item-details profile-details"
       }
     >
-      <div className="item-heading flex items-center gap-3 pr-12 sm:gap-4">
-        {isProject ? (
+      {isProject ? (
+        <div className="item-heading flex items-center">
           <img
             alt=""
             className="project-cover size-14 shrink-0 rounded-sm object-cover"
             src={`/portfolio/${item.slug}.webp`}
           />
-        ) : (
-          <ProfileAvatar className="size-16 sm:size-20" />
-        )}
-        <div>
-          <p className="text-sm font-medium text-muted-foreground">
-            {item.category()}
-          </p>
-          <Dialog.Title className="mt-1 text-[1.875rem] leading-tight font-bold tracking-[-0.055em]">
-            {item.title}
-          </Dialog.Title>
+          <div>
+            <p className="text-sm font-medium text-muted-foreground">
+              {item.category()}
+            </p>
+            <Dialog.Title className="mt-1 font-bold tracking-[-0.055em]">
+              {item.title}
+            </Dialog.Title>
+          </div>
         </div>
-      </div>
+      ) : (
+        <ProfileHeading />
+      )}
       {children}
       <ItemSummary item={item} />
+      {!isProject && <FreelanceTimeline />}
       <ItemLinks item={item} />
     </div>
   );

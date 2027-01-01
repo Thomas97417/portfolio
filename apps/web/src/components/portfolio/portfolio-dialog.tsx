@@ -73,7 +73,7 @@ export function PortfolioDialog({
         data-has-cover={hasCover}
         onKeyDownCapture={hasCover ? navigate : undefined}
         finalFocus={() => (trigger.ariaHidden === "true" ? false : trigger)}
-        className="portfolio portfolio-dialog fixed top-1/2 left-1/2 z-50 w-[min(31rem,100%-2rem)] -translate-1/2 overflow-hidden rounded-3xl bg-card text-card-foreground shadow-2xl outline-none"
+        className="portfolio portfolio-dialog fixed top-1/2 left-1/2 z-50 w-[min(52rem,100%-1.5rem)] -translate-1/2 overflow-hidden rounded-3xl bg-card text-card-foreground shadow-2xl outline-none"
       >
         <Dialog.Close
           className={buttonVariants({

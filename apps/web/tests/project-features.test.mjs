@@ -1,6 +1,23 @@
 import { expect, test } from "bun:test";
+import { freelanceMissions } from "../src/components/portfolio/freelance-missions";
 import { projectFeatures } from "../src/components/portfolio/project-features";
 import { projects } from "../src/components/portfolio/projects";
+
+test("freelance missions have chronological dates and bilingual descriptions", () => {
+  let previousStart = -Infinity;
+  for (const { start, end, description } of freelanceMissions) {
+    const currentStart = Date.parse(start);
+    expect(currentStart).toBeGreaterThanOrEqual(previousStart);
+    expect(Date.parse(end)).toBeGreaterThanOrEqual(currentStart);
+    previousStart = currentStart;
+
+    const fr = description({}, { locale: "fr" });
+    const en = description({}, { locale: "en" });
+    expect(fr.trim()).not.toBe("");
+    expect(en.trim()).not.toBe("");
+    expect(fr).not.toBe(en);
+  }
+});
 
 for (const project of projects) {
   test(`${project.title} has distinct visuals and bilingual feature captions`, async () => {
