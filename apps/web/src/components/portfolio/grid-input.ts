@@ -18,10 +18,21 @@ const directions: Record<string, [number, number]> = {
   ArrowDown: [0, 1],
 };
 
+export function focusCurrentCell(plane: HTMLElement) {
+  const project = plane.querySelector<HTMLButtonElement>(
+    ".project-tile[tabindex='0']",
+  );
+  if (!project && plane.querySelector(".grid-controls:focus-within")) return;
+  const current =
+    project ?? plane.querySelector<HTMLButtonElement>(".profile-button");
+  current?.focus({ preventScroll: true });
+}
+
 export function bindGridInput(
   viewport: HTMLElement,
   plane: HTMLElement,
   motion: GridMotion,
+  onHome: () => void,
 ) {
   let drag: Drag | null = null;
   let skipClick = false;
@@ -35,6 +46,10 @@ export function bindGridInput(
       skipClick = motion.isGliding();
       motion.stop();
       const target = event.target as HTMLElement;
+      if (target.closest(".grid-controls :is(button, a)")) {
+        skipClick = false;
+        return;
+      }
       if (target.ariaHidden === "true") event.preventDefault();
       target.setPointerCapture(event.pointerId);
       const { width, height } = plane.getBoundingClientRect();
@@ -139,12 +154,11 @@ export function bindGridInput(
       )
         return;
       const step = directions[event.key];
-      if (!step) return;
+      if (!step && event.key !== "Home") return;
       event.preventDefault();
-      motion.step(...step);
-      plane
-        .querySelector<HTMLButtonElement>("button[tabindex='0']")
-        ?.focus({ preventScroll: true });
+      if (step) motion.step(...step);
+      else onHome();
+      focusCurrentCell(plane);
     },
     { signal },
   );

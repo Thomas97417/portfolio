@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import {
   closestCell,
   gridCells,
+  gridLayout,
   primaryCells,
   projectIndex,
   stagger,
@@ -9,7 +10,7 @@ import {
 
 const projects = [0, 1, 2, 3, 4, 5, 6];
 
-test("the seven pinned projects occupy the center and its six neighbors", () => {
+test("the project pattern keeps neighboring tiles distinct", () => {
   for (const center of gridCells({ column: 0, row: 0 }, 5, 5)) {
     const cells = gridCells(center, 3, 3);
     const primary = primaryCells(cells, center, projects.length);
@@ -20,8 +21,57 @@ test("the seven pinned projects occupy the center and its six neighbors", () => 
         Math.abs(row + stagger(column) - centerY) <= 1,
     );
     expect(primary).toEqual(new Set(neighbors));
-    const indices = neighbors.map((cell) => projectIndex(cell, projects.length));
+    const indices = neighbors.map((cell) =>
+      projectIndex(cell, projects.length),
+    );
     expect(indices.sort()).toEqual(projects);
+  }
+});
+
+test("the controls start in the center, leaving all seven projects accessible", () => {
+  const center = { column: 0, row: 0 };
+  const { controls, tiles, primary } = gridLayout(
+    center,
+    4,
+    3,
+    projects.length,
+  );
+  expect(controls).toEqual(center);
+  expect(tiles).toHaveLength(62);
+  expect(tiles).not.toContainEqual(controls);
+  expect(projectIndex({ column: 0, row: 1 }, projects.length)).toBe(0);
+  const indices = Array.from(primary, (cell) =>
+    projectIndex(cell, projects.length),
+  );
+  expect(indices.sort()).toEqual(projects);
+});
+
+test("the controls wrap offscreen without hiding a project on vertical scroll", () => {
+  for (const rows of [2, 3, 4, 5]) {
+    const indices = new Set();
+    let last;
+    for (let row = 0; row <= 24; row++) {
+      const center = { column: 0, row };
+      const { controls, tiles, primary } = gridLayout(
+        center,
+        3,
+        rows,
+        projects.length,
+      );
+      expect(tiles).not.toContainEqual(controls);
+      expect(primary.size).toBe(projects.length);
+      if (last && last.row !== controls.row) {
+        expect(Math.abs(last.row - (row - 1))).toBeGreaterThanOrEqual(rows);
+        expect(Math.abs(controls.row - row)).toBeGreaterThanOrEqual(rows);
+      }
+      if (controls.row === row) {
+        if (last) expect([...indices].sort()).toEqual(projects);
+        indices.clear();
+      } else {
+        indices.add(projectIndex(center, projects.length));
+      }
+      last = controls;
+    }
   }
 });
 

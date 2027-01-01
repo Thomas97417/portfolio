@@ -18,7 +18,7 @@ Les visuels de chaque fonctionnalité sont servis depuis `apps/web/public/portfo
 
 Les couvertures ont été créées avec l’outil intégré ImageGen, puis exportées en WebP à 1 120 × 840 pixels avec Sharp (qualité 87). La grille et les fiches réutilisent les mêmes fichiers. Le symbole orange est un [SVG](../apps/web/public/portfolio/mark.svg).
 
-L’[avatar de Thomas](../apps/web/public/portfolio/thomas.jpg) est une copie locale de sa [photo de profil GitHub](https://github.com/Thomas97417). L’en-tête et la fiche de profil utilisent le même fichier.
+L’[avatar de Thomas](../apps/web/public/portfolio/thomas.jpg) est une copie locale de sa [photo de profil GitHub](https://github.com/Thomas97417). La grille, la liste et la fiche de profil utilisent le même fichier.
 
 Les consignes d’origine sont reproduites ci-dessous en anglais. Chaque image a été générée séparément sur fond opaque.
 

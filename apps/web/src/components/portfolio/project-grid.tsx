@@ -1,54 +1,62 @@
-import { ArrowUpRight } from "lucide-react";
 import {
   type CSSProperties,
-  type Ref,
-  useImperativeHandle,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
 
 import { createGridMotion, type GridMotion } from "@/lib/grid-motion";
-import {
-  gridCells,
-  primaryCells,
-  projectIndex,
-  stagger,
-} from "@/lib/project-grid";
+import { gridLayout, stagger, type Cell } from "@/lib/project-grid";
 import { m } from "@/paraglide/messages.js";
-import { minZoom } from "./controls";
-import { bindGridInput } from "./grid-input";
+import { GridControls, minZoom } from "./grid-controls";
+import { bindGridInput, focusCurrentCell } from "./grid-input";
+import { ProjectTile } from "./project-tile";
 import { projects, type OpenItem } from "./projects";
 import "./project-grid.css";
 
-export interface GridControls {
-  recenter: () => void;
-}
-
 interface GridProps {
-  ref: Ref<GridControls>;
   visible: boolean;
   paused: boolean;
-  zoom: number;
   onOpen: OpenItem;
+  onViewChange: (list: boolean) => void;
 }
 
-export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
+export function ProjectGrid({
+  visible,
+  paused,
+  onOpen,
+  onViewChange,
+}: GridProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const plane = useRef<HTMLDivElement>(null);
   const motion = useRef<GridMotion | null>(null);
+  const [zoom, setZoom] = useState(100);
   const [center, setCenter] = useState({ column: 0, row: 0 });
   const [range, setRange] = useState({ columns: 2, rows: 2 });
-  const cells = gridCells(center, range.columns, range.rows);
-  const primary = primaryCells(cells, center, projects.length);
-
-  useImperativeHandle(
-    ref,
-    () => ({
-      recenter: () => motion.current?.recenter(projects.length),
-    }),
-    [],
+  const { controls, tiles, primary } = gridLayout(
+    center,
+    range.columns,
+    range.rows,
+    projects.length,
   );
+
+  function isCurrent({ column, row }: Cell) {
+    return column === center.column && row === center.row;
+  }
+
+  function position({ column, row }: Cell) {
+    return {
+      left: `${(column - center.column) * 100}%`,
+      top: `${(row - center.row + stagger(column)) * 100}%`,
+    };
+  }
+
+  function reset() {
+    setZoom(100);
+    motion.current?.recenter(controls);
+  }
+  const onHome = useEffectEvent(reset);
 
   useLayoutEffect(() => {
     const grid = plane.current!;
@@ -73,7 +81,12 @@ export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
 
   useLayoutEffect(() => {
     if (!visible || paused) return;
-    return bindGridInput(viewport.current!, plane.current!, motion.current!);
+    return bindGridInput(
+      viewport.current!,
+      plane.current!,
+      motion.current!,
+      onHome,
+    );
   }, [visible, paused]);
 
   useLayoutEffect(() => {
@@ -82,9 +95,7 @@ export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
       grid.contains(document.activeElement) &&
       document.activeElement?.matches(":focus-visible")
     ) {
-      grid
-        .querySelector<HTMLButtonElement>("button[tabindex='0']")
-        ?.focus({ preventScroll: true });
+      focusCurrentCell(grid);
     }
   }, [center]);
 
@@ -94,6 +105,7 @@ export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
       role="region"
       aria-label={m.projects()}
       aria-describedby="grid-help"
+      aria-hidden={!visible}
       className="project-grid absolute inset-0 cursor-grab overflow-clip select-none"
       inert={!visible}
       data-visible={visible}
@@ -112,40 +124,37 @@ export function ProjectGrid({ ref, visible, paused, zoom, onOpen }: GridProps) {
             } as CSSProperties
           }
         >
-          {cells.map((cell) => {
-            const { column, row } = cell;
-            const project = projects[projectIndex(cell, projects.length)];
-            const current = column === center.column && row === center.row;
-            return (
-              <button
-                key={`${column}:${row}`}
-                type="button"
-                aria-haspopup="dialog"
-                aria-hidden={!primary.has(cell)}
-                tabIndex={current ? 0 : -1}
-                className="project-tile absolute flex flex-col text-left outline-offset-6"
-                style={{
-                  left: `${(column - center.column) * 100}%`,
-                  top: `${(row - center.row + stagger(column)) * 100}%`,
-                }}
-                onClick={(event) => onOpen(project, event.currentTarget)}
-              >
-                <img
-                  src={`/portfolio/${project.slug}.webp`}
-                  alt=""
-                  draggable={false}
-                  className="project-art pointer-events-none aspect-4/3 w-full"
-                />
-                <span className="pointer-events-none flex items-center gap-1.5 px-0.5 pt-3 font-semibold tracking-[-0.035em]">
-                  {project.title}
-                  <ArrowUpRight
-                    className="size-4 text-muted-foreground"
-                    strokeWidth={2}
-                  />
-                </span>
-              </button>
-            );
-          })}
+          <div
+            className="grid-cell grid-controls @container/tile"
+            style={position(controls)}
+            onFocus={(event) => {
+              // Tab can reach the controls even after they've moved offscreen.
+              if (
+                !isCurrent(controls) &&
+                event.target.matches(":focus-visible")
+              ) {
+                motion.current?.recenter(controls, 0);
+              }
+            }}
+          >
+            <GridControls
+              onOpen={onOpen}
+              onViewChange={onViewChange}
+              zoom={zoom}
+              onZoom={setZoom}
+              onReset={reset}
+            />
+          </div>
+          {tiles.map((cell) => (
+            <ProjectTile
+              key={`${cell.column}:${cell.row}`}
+              cell={cell}
+              style={position(cell)}
+              primary={primary.has(cell)}
+              current={isCurrent(cell)}
+              onOpen={onOpen}
+            />
+          ))}
         </div>
       </div>
     </div>

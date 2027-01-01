@@ -9,7 +9,8 @@ export function stagger(column: number) {
 
 export function projectIndex({ column, row }: Cell, count: number) {
   // Alternate steps of three and two so a tile and its six neighbors are distinct.
-  const index = Math.ceil(2.5 * column) + row;
+  // The first project sits just below the controls at the origin.
+  const index = Math.ceil(2.5 * column) + row - 1;
   return ((index % count) + count) % count;
 }
 
@@ -44,4 +45,27 @@ export function gridCells(center: Cell, columns: number, rows: number) {
     }
   }
   return cells;
+}
+
+export function gridLayout(
+  center: Cell,
+  columns: number,
+  rows: number,
+  count: number,
+) {
+  // Wrap a single controls tile beyond the visible edges. Leave at least one
+  // complete run of projects between appearances, even on small screens.
+  function nearestSlot(position: number, radius: number) {
+    const period = Math.max(2 * radius + 1, count + 1);
+    return Math.round(position / period) * period;
+  }
+
+  const controls = {
+    column: nearestSlot(center.column, columns),
+    row: nearestSlot(center.row, rows),
+  };
+  const tiles = gridCells(center, columns, rows).filter(
+    ({ column, row }) => column !== controls.column || row !== controls.row,
+  );
+  return { controls, tiles, primary: primaryCells(tiles, center, count) };
 }
