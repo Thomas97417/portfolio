@@ -11,16 +11,18 @@ import "./profile-details.css";
 export function ProfileHeading() {
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3 pr-10 sm:pr-0 md:gap-4">
+      <div className="flex items-center gap-3 md:gap-4">
         <ProfileAvatar className="size-14 min-[23rem]:size-16 md:size-18" />
         <div className="space-y-1">
-          <Dialog.Title className="text-3xl leading-tight font-bold tracking-[-0.055em]">
-            {profile.title}
-          </Dialog.Title>
-          <p className="text-sm font-medium text-balance text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pr-10 sm:pr-0">
+            <Dialog.Title className="text-2xl leading-tight font-bold tracking-[-0.055em] md:text-3xl">
+              {profile.title}
+            </Dialog.Title>
+            <ProfileStatus />
+          </div>
+          <p className="text-xs font-medium text-balance text-muted-foreground md:text-sm">
             {profile.category()}
           </p>
-          <ProfileStatus />
         </div>
       </div>
       <ProfileLocation />

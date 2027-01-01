@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { m } from "@/paraglide/messages.js";
 import { ProfileIntro, ViewSwitch } from "./controls";
-import { PortfolioLinks } from "./portfolio-links";
+import { LanguageLink, PortfolioLinks } from "./portfolio-links";
 import type { OpenItem } from "./projects";
 
 export const minZoom = 70;
@@ -32,17 +32,17 @@ export function GridControls({
   return (
     <>
       <Card className="project-art aspect-4/3 w-full items-center gap-0 border-input p-0">
-        <div className="flex flex-1 flex-col items-center justify-center gap-[3cqw]">
+        <div className="flex flex-1 flex-col items-center justify-center gap-[5cqw]">
           <ProfileIntro onOpen={onOpen} tabIndex={tabIndex} />
           <PortfolioLinks tabIndex={tabIndex} />
         </div>
-        <div className="flex w-full items-center justify-between border-t border-input p-[3cqw]">
+        <div className="flex w-full items-center justify-between border-t border-input px-[3.5cqw] py-[2.5cqw]">
           <ViewSwitch
             list={false}
             onChange={onViewChange}
             tabIndex={tabIndex}
           />
-          <div className="flex items-center">
+          <div className="flex items-center text-muted-foreground">
             <Button
               tabIndex={tabIndex}
               variant="ghost"
@@ -68,18 +68,19 @@ export function GridControls({
             >
               <Plus />
             </Button>
+            <Button
+              tabIndex={tabIndex}
+              variant="ghost"
+              size="icon-sm"
+              className="@max-[22rem]/tile:size-8"
+              aria-label={m.portfolio_reset()}
+              title={m.portfolio_reset()}
+              onClick={onReset}
+            >
+              <Scan />
+            </Button>
           </div>
-          <Button
-            tabIndex={tabIndex}
-            variant="ghost"
-            size="icon-sm"
-            className="@max-[22rem]/tile:size-8"
-            aria-label={m.portfolio_reset()}
-            title={m.portfolio_reset()}
-            onClick={onReset}
-          >
-            <Scan />
-          </Button>
+          <LanguageLink tabIndex={tabIndex} />
         </div>
       </Card>
       <span className="flex items-center justify-center gap-2 pt-3 text-sm leading-6 font-medium text-muted-foreground">

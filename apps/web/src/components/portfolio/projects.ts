@@ -27,7 +27,7 @@ export type PortfolioItem = Project | Profile;
 export const profile: Profile = {
   title: appConfig.name,
   avatar: "/portfolio/thomas.jpg",
-  category: m.home_tagline,
+  category: m.portfolio_profile_role,
   description: m.portfolio_profile_description,
   stack: ["TypeScript", "React", "TanStack Start", "Convex"],
   email: "throuquette@hotmail.fr",

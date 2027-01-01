@@ -3,6 +3,7 @@ import { Globe } from "lucide-react";
 import { GitHubIcon } from "@/components/github-icon";
 import { LinkedInIcon } from "@/components/linkedin-icon";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages.js";
 import { getLocale, localizeHref } from "@/paraglide/runtime.js";
 import { ContactButton } from "./contact-dialog";
@@ -13,6 +14,29 @@ const socials = [
   { name: "LinkedIn", url: profile.linkedin, Icon: LinkedInIcon },
 ];
 
+export function LanguageLink({ tabIndex }: { tabIndex?: number }) {
+  const language = getLocale() === "fr" ? "en" : "fr";
+  const label = language === "en" ? "English" : "Français";
+
+  return (
+    <a
+      tabIndex={tabIndex}
+      href={localizeHref("/", { locale: language })}
+      hrefLang={language}
+      aria-label={label}
+      title={label}
+      draggable={false}
+      className={cn(
+        buttonVariants({ size: "sm", variant: "ghost" }),
+        "px-2.5 text-muted-foreground uppercase @max-xs/tile:size-8 @max-xs/tile:px-0",
+      )}
+    >
+      <Globe className="@max-xs/tile:hidden" />
+      {language}
+    </a>
+  );
+}
+
 export function PortfolioLinks({
   tabIndex,
   inProfile,
@@ -20,8 +44,6 @@ export function PortfolioLinks({
   tabIndex?: number;
   inProfile?: boolean;
 }) {
-  const language = getLocale() === "fr" ? "en" : "fr";
-
   return (
     <nav
       className={
@@ -52,24 +74,6 @@ export function PortfolioLinks({
           {inProfile && name}
         </a>
       ))}
-      {!inProfile && (
-        <a
-          tabIndex={tabIndex}
-          href={localizeHref("/", { locale: language })}
-          hrefLang={language}
-          aria-label={language === "en" ? "English" : "Français"}
-          draggable={false}
-          className={buttonVariants({
-            size: "sm",
-            variant: "outline",
-            className:
-              "px-3 uppercase @max-xs/tile:w-9 @max-xs/tile:px-0 @max-2xs/tile:size-8",
-          })}
-        >
-          <Globe className="max-[22rem]:hidden @max-[22rem]/tile:hidden" />
-          {language}
-        </a>
-      )}
     </nav>
   );
 }

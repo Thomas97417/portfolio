@@ -1,6 +1,5 @@
-import { Laptop, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
-import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages.js";
 import { profile } from "./projects";
 
@@ -9,45 +8,35 @@ const parisTime = new Intl.DateTimeFormat("fr-FR", {
   timeZoneName: "shortOffset",
 });
 
-export function ProfileStatus({ id }: { id?: string }) {
+export function ProfileStatus() {
   return (
-    <span
-      id={id}
-      className="flex items-center gap-2 text-xs leading-tight font-medium tracking-[-0.015em] text-emerald-700 dark:text-emerald-400"
-    >
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-1 text-xs leading-none font-medium tracking-normal text-emerald-700 dark:text-emerald-400">
       <span
         aria-hidden="true"
-        className="size-1.5 shrink-0 rounded-full bg-emerald-500 ring-3 ring-emerald-500/15 dark:bg-emerald-400"
+        className="size-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"
       />
       {m.portfolio_profile_status()}
     </span>
   );
 }
 
-export function ProfileLocation({ centered = false }: { centered?: boolean }) {
+export function ProfileLocation() {
   const offset = parisTime
     .formatToParts()
     .find((part) => part.type === "timeZoneName");
 
   return (
-    <div
-      className={cn(
-        "grid text-[0.8125rem] leading-snug text-muted-foreground @max-xs/tile:text-xs",
-        centered && "justify-items-center",
-      )}
-    >
-      <p className="flex items-center gap-1.5">
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] leading-snug text-muted-foreground @max-xs/tile:gap-x-1.5 @max-xs/tile:text-xs">
+      <span className="inline-flex items-center gap-1">
         <MapPin aria-hidden="true" className="size-3.5" />
         {m.portfolio_profile_region()}
-        <span aria-hidden="true">·</span>
-        <span title={m.portfolio_profile_timezone()}>
-          {offset?.value ?? m.portfolio_profile_timezone()}
-        </span>
-      </p>
-      <p className="flex items-center gap-1.5">
-        <Laptop aria-hidden="true" className="size-3.5" />
-        {m.portfolio_profile_work_mode()}
-      </p>
-    </div>
+      </span>
+      <span aria-hidden="true">·</span>
+      <span title={m.portfolio_profile_timezone()}>
+        {offset?.value ?? m.portfolio_profile_timezone()}
+      </span>
+      <span aria-hidden="true">·</span>
+      <span>{m.portfolio_profile_work_mode()}</span>
+    </p>
   );
 }

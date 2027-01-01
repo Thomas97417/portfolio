@@ -19,29 +19,43 @@ function renderCard(primary = true) {
 }
 
 test("the public card shows availability, work location and contact options in both languages", () => {
-  for (const [locale, status, region, workMode, contact] of [
+  for (const [locale, status, role, workMode, contact] of [
     [
       "fr",
-      "Freelance disponible",
-      "France métropolitaine",
+      "Disponible",
+      "Développeur full-stack freelance",
       "À distance et sur site",
       "Me contacter",
     ],
     [
       "en",
-      "Available for freelance work",
-      "Mainland France",
+      "Available",
+      "Freelance full-stack developer",
       "Remote and on-site",
       "Contact me",
     ],
   ]) {
     overwriteGetLocale(() => locale);
     const card = renderCard();
-    for (const text of [status, region, workMode, contact]) {
+    for (const text of [status, role, workMode, contact]) {
       expect(card).toContain(text);
     }
+    expect(card).toContain(">France</span>");
     expect(card).toContain(`href="${profile.github}"`);
     expect(card).toContain(`href="${profile.linkedin}"`);
+  }
+});
+
+test("the language switch follows the grid controls, outside the contact links", () => {
+  for (const [locale, target, url] of [
+    ["fr", "en", "/en"],
+    ["en", "fr", "/"],
+  ]) {
+    overwriteGetLocale(() => locale);
+    const [links, toolbar] = renderCard().split("</nav>");
+    expect(links).not.toMatch(/hreflang=/i);
+    expect(toolbar).toContain(`href="${url}"`);
+    expect(toolbar.toLowerCase()).toContain(`hreflang="${target}"`);
   }
 });
 
