@@ -1,6 +1,7 @@
 import { afterEach, expect, setSystemTime, test } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { CvButton } from "../src/components/portfolio/cv-button";
 import { GridControls } from "../src/components/portfolio/grid-controls";
 import { profile } from "../src/components/portfolio/projects";
 import { getLocale, overwriteGetLocale } from "../src/paraglide/runtime.js";
@@ -43,6 +44,34 @@ test("the public card shows availability, work location and contact options in b
     expect(card).toContain(">France</span>");
     expect(card).toContain(`href="${profile.github}"`);
     expect(card).toContain(`href="${profile.linkedin}"`);
+    const links = card.split("<nav")[1].split("</nav>")[0];
+    expect(links).toMatch(
+      /aria-label="LinkedIn".*?<\/a><(?:button|a)\b[^>]*>CV<\//,
+    );
+  }
+});
+
+test("the CV action only offers a download when the PDF is available", () => {
+  for (const [locale, label, message] of [
+    ["fr", "Télécharger mon CV (PDF)", "CV bientôt disponible"],
+    ["en", "Download my CV (PDF)", "CV coming soon"],
+  ]) {
+    overwriteGetLocale(() => locale);
+    const pending = renderToStaticMarkup(
+      createElement(CvButton, { url: null }),
+    );
+    expect(pending).toContain(`aria-label="${label}"`);
+    expect(pending).toContain('aria-disabled="true"');
+    expect(pending).toContain(`aria-description="${message}"`);
+    expect(pending).not.toContain("href=");
+
+    const ready = renderToStaticMarkup(
+      createElement(CvButton, { url: "/portfolio/cv.pdf", tabIndex: -1 }),
+    );
+    expect(ready).toContain(`aria-label="${label}"`);
+    expect(ready).toContain('href="/portfolio/cv.pdf"');
+    expect(ready).toContain('download="CV-Thomas-Rouquette.pdf"');
+    expect(ready).toContain('tabindex="-1"');
   }
 });
 

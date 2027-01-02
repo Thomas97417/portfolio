@@ -45,6 +45,7 @@ J’ai développé le site en **TypeScript** avec **React** et **TanStack Start*
 Pour créer l’effet de grille infinie, [le composant React](apps/web/src/components/portfolio/project-grid.tsx) ne garde que les cases visibles et une marge autour de l’écran. Quand une couverture se répète, [la grille](apps/web/src/lib/project-grid.ts) ne présente aux lecteurs d’écran que la copie la plus proche du centre.
 
 - **Profil et projets** · [projects.ts](apps/web/src/components/portfolio/projects.ts) regroupe les liens, les technologies et les détails des projets. Dans le [parcours freelance](apps/web/src/components/portfolio/freelance-missions.tsx), Atelier Plissé et Studio Onde sont des exemples fictifs. La mission KSCAN a eu lieu d’avril à novembre 2025.
+- **CV** · Placez le PDF dans `apps/web/public/portfolio/cv.pdf`, puis relancez le serveur de développement ou la compilation. En l’absence du fichier, le bouton affiche « CV bientôt disponible ».
 - **Galeries** · [project-features.ts](apps/web/src/components/portfolio/project-features.ts) associe chaque visuel à sa légende. Le [guide des visuels](docs/portfolio-visuels.md) détaille les formats et la provenance des images.
 - **Traductions** · Modifiez les mêmes clés dans les catalogues [français](apps/web/messages/fr.json) et [anglais](apps/web/messages/en.json).
 

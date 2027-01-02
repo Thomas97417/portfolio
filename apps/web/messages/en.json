@@ -10,6 +10,8 @@
   "portfolio_profile_timezone": "Paris time",
   "portfolio_profile_work_mode": "Remote and on-site",
   "portfolio_contact": "Contact me",
+  "portfolio_cv_download": "Download my CV (PDF)",
+  "portfolio_cv_pending": "CV coming soon",
   "portfolio_email_copy": "Copy email address",
   "portfolio_email_copied": "Email address copied",
   "portfolio_email_copy_error": "Copy the email address manually.",

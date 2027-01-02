@@ -30,7 +30,7 @@ export function ContactButton({ tabIndex }: { tabIndex?: number }) {
   }
 
   return (
-    <div className="relative col-span-full flex rounded-full shadow-surface">
+    <div className="relative col-span-full flex grow rounded-full shadow-surface">
       <a
         href={`mailto:${profile.email}`}
         tabIndex={tabIndex}
@@ -39,17 +39,17 @@ export function ContactButton({ tabIndex }: { tabIndex?: number }) {
         draggable={false}
         className={cn(
           buttonVariants({ size: "sm" }),
-          "grow rounded-r-none pr-3 shadow-none focus-visible:z-10 @max-xs/tile:px-2.5 @max-xs/tile:text-xs @max-2xs/tile:h-8",
+          "grow rounded-r-none pr-3 shadow-none focus-visible:z-10 @max-[19.5rem]/links:px-1 @max-[19.5rem]/links:text-xs @max-2xs/tile:h-8",
         )}
       >
-        <Mail />
+        <Mail className="@max-[17.5rem]/links:hidden" />
         {m.portfolio_contact()}
       </a>
       <Button
         ref={copyButton}
         tabIndex={tabIndex}
         size="icon-sm"
-        className="w-10 rounded-l-none border-l-primary-foreground/25 pr-0.5 shadow-none focus-visible:z-10 @max-xs/tile:w-9 @max-2xs/tile:size-8"
+        className="w-10 rounded-l-none border-l-primary-foreground/25 pr-0.5 shadow-none focus-visible:z-10 @max-[19.5rem]/links:w-9 @max-2xs/tile:size-8"
         aria-label={m.portfolio_email_copy()}
         title={copied ? m.portfolio_email_copied() : m.portfolio_email_copy()}
         onClick={copyEmail}

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { appConfig } from "@my-better-t-app/config/app";
 import tailwindcss from "@tailwindcss/vite";
@@ -6,7 +7,13 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { brandAssets } from "./plugins/brand-assets.ts";
 
+const cvUrl = "/portfolio/cv.pdf";
+const hasCv = existsSync(new URL(`./public${cvUrl}`, import.meta.url));
+
 export default defineConfig({
+  define: {
+    "import.meta.env.CV_URL": JSON.stringify(hasCv ? cvUrl : null),
+  },
   plugins: [
     paraglideVitePlugin({ project: "./project.inlang" }),
     brandAssets(),
