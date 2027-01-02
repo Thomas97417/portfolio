@@ -115,7 +115,7 @@ export const projects: Project[] = [
     website: "https://fugace.link/",
   },
   {
-    ...personalProject("metadata-reader", "2024–2026", { months: 23 }),
+    ...personalProject("metadata-reader", "2024–2027", { months: 31 }),
     title: "Metadata Reader",
     category: m.portfolio_metadata_category,
     description: m.portfolio_metadata_description,

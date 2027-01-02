@@ -17,7 +17,7 @@ Je suis développeur full-stack freelance. Ce portfolio présente six projets pe
 | **Clik** | Assembler des briques en 3D et modifier les créations de la communauté. | [Site](https://clik.build/) · [Code](https://github.com/Thomas97417/clik) |
 | **Trame** | Découper un scénario, composer des planches de BD et publier un chapitre. | [Code](https://github.com/Thomas97417/easy-comics) |
 | **Fugace** | Transférer des fichiers entre deux appareils par lien temporaire ou QR code. | [Site](https://fugace.link/) · [Code](https://github.com/Thomas97417/private-cloud) |
-| **Metadata Reader** | Lire ou effacer les paramètres de génération d’une image dans le navigateur. | [Site](https://www.metadata-reader.com/) · [Code](https://github.com/Thomas97417/metadata-reader) |
+| **Metadata Reader** | Lire les données EXIF et les réglages de génération par IA, puis nettoyer les images par lot dans le navigateur. | [Site](https://www.metadata-reader.com/) · [Code](https://github.com/Thomas97417/metadata-reader) |
 | **KSCAN** | Rechercher un emploi et suivre ses candidatures. | [Site](https://kscan.io/fr) |
 | **The Page** | Remplacer un mot dans un texte collectif de cinquante mots. | [Code](https://github.com/Thomas97417/the-page) |
 
@@ -31,7 +31,7 @@ La vue **Liste** affiche chaque projet une seule fois. Sur mobile, ouvrez la fic
   <a href="docs/images/portfolio/trame-mobile.webp"><img src="docs/images/portfolio/trame-mobile.webp" width="32%" alt="Fiche de Trame avec l’accueil de l’atelier de BD et les miniatures de sa galerie."></a>
 </p>
 
-Dans chaque fiche, sélectionnez la petite couverture à côté du titre pour ouvrir **Détails du projet**. Vous y trouverez mon rôle, la période, le statut, le défi technique et les résultats chiffrés disponibles. Les durées des projets personnels sont des estimations en semaines ou en mois, de la première à la dernière modification connue au 1ᵉʳ janvier 2027. Le [rapport de validation de Clik](https://github.com/Thomas97417/clik/blob/main/docs/VALIDATION.md) détaille la mesure du poids de la liste de projets.
+Dans chaque fiche, sélectionnez la petite couverture à côté du titre pour ouvrir **Détails du projet**. Vous y trouverez mon rôle, la période, le statut, le défi technique et les résultats chiffrés disponibles. Les durées des projets personnels sont des estimations en semaines ou en mois, de la première à la dernière modification connue au 2 janvier 2027. Le [rapport de validation de Clik](https://github.com/Thomas97417/clik/blob/main/docs/VALIDATION.md) détaille la mesure du poids de la liste de projets.
 
 Dans les deux vues, sélectionnez mon avatar pour consulter mon profil ou **Me contacter** pour m’écrire.
 

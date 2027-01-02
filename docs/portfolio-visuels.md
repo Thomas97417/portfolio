@@ -12,7 +12,7 @@ Les visuels sont servis depuis `apps/web/public/portfolio/<slug>/<image>.webp`. 
 | Clik | Accueil interactif, atelier 3D, choix de couleur, vue de dessus, galerie et défi sur [clik.build](https://clik.build/). |
 | Trame | Accueil, choix du format, scénario et essai guidé de « La Cité d’Apex » exécutés localement. Les [illustrations de l’atelier](https://github.com/Thomas97417/easy-comics/tree/main/apps/web/public/comic/atelier) montrent les cases, les calques et la publication. |
 | Fugace | Accueil et réception sur [fugace.link](https://fugace.link/). Les trois étapes du partage sont cadrées séparément à partir des composants de démonstration du site. |
-| Metadata Reader | Accueil, import, lecture et nettoyage sur [Metadata Reader](https://www.metadata-reader.com/), avec des images de démonstration contenant des paramètres d’exemple. |
+| Metadata Reader | Captures locales de [Metadata Reader](https://github.com/Thomas97417/metadata-reader) avec les [trois exemples du site](https://github.com/Thomas97417/metadata-reader/tree/master/public/artwork). L’[accueil](../apps/web/public/portfolio/metadata-reader/hero.webp) montre le voilier de DreamShaper XL. Les vues du Studio couvrent l’import, les réglages, le JSON, la vérification d’une copie et l’export ZIP. |
 | KSCAN | Accueil, recherche, offre, profil d’entreprise et présentation publique de la comparaison avec le CV et du suivi des candidatures sur [KSCAN](https://kscan.io/fr). |
 | The Page | Le texte collectif constitue l’accueil de [The Page](https://github.com/Thomas97417/the-page). Les composants de lecture, de rédaction et de sélection du pays sont exécutés localement avec cinquante mots de démonstration, sans achat. |
 

@@ -42,6 +42,7 @@ export const projectFeatures = {
     feature("drop", m.portfolio_metadata_drop, m.portfolio_metadata_drop_description),
     feature("settings", m.portfolio_metadata_settings, m.portfolio_metadata_settings_description),
     feature("raw", m.portfolio_metadata_raw, m.portfolio_metadata_raw_description),
+    feature("clean", m.portfolio_metadata_clean, m.portfolio_metadata_clean_description),
     feature("batch", m.portfolio_metadata_batch, m.portfolio_metadata_batch_description),
   ],
   kscan: [
