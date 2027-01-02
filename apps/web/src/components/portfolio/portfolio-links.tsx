@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages.js";
 import { getLocale, localizeHref } from "@/paraglide/runtime.js";
 import { ContactButton } from "./contact-button";
+import { CvButton } from "./cv-button";
 import { profile } from "./projects";
 
 const socials = [
@@ -44,13 +45,19 @@ export function PortfolioLinks({
   tabIndex?: number;
   inProfile?: boolean;
 }) {
+  const linkClass = buttonVariants({
+    variant: "outline",
+    size: inProfile ? "sm" : "icon-sm",
+    className: inProfile ? "px-2" : "@max-2xs/tile:size-8",
+  });
+
   return (
     <nav
       data-intro-reveal
       className={
         inProfile
           ? "grid grid-cols-2 gap-2"
-          : "flex items-center gap-2 @max-xs/tile:gap-1.5"
+          : "@container/links flex w-full max-w-[19.5rem] items-center gap-2 @max-xs/tile:gap-1.5"
       }
       aria-label={m.navigation()}
     >
@@ -62,11 +69,7 @@ export function PortfolioLinks({
           aria-label={name}
           title={name}
           tabIndex={tabIndex}
-          className={buttonVariants({
-            variant: "outline",
-            size: inProfile ? "sm" : "icon-sm",
-            className: inProfile ? "px-2" : "@max-2xs/tile:size-8",
-          })}
+          className={linkClass}
           target="_blank"
           rel="noopener noreferrer"
           draggable={false}
@@ -75,6 +78,13 @@ export function PortfolioLinks({
           {inProfile && name}
         </a>
       ))}
+      {!inProfile && (
+        <CvButton
+          url={import.meta.env.CV_URL}
+          tabIndex={tabIndex}
+          className={linkClass}
+        />
+      )}
     </nav>
   );
 }

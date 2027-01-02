@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { m } from "@/paraglide/messages.js";
 import { PortfolioLinks } from "./portfolio-links";
 import { FreelanceTimeline, ProfileHeading } from "./profile-details";
+import { ProjectInfo } from "./project-info";
 import type { PortfolioItem, Project } from "./projects";
 import { StackIcon } from "./stack-icon";
 
@@ -105,11 +106,7 @@ export function ItemDetails({
     >
       {isProject ? (
         <div className="item-heading flex items-center">
-          <img
-            alt=""
-            className="project-cover aspect-4/3 min-w-14 max-w-18 flex-1 rounded-sm object-contain"
-            src={`/portfolio/${item.slug}.webp`}
-          />
+          <ProjectInfo key={item.slug} project={item} />
           <div>
             <p className="text-sm font-medium text-muted-foreground">
               {item.category()}
